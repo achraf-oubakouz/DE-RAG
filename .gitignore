@@ -1,0 +1,12 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+data/processed/
+data/index/
