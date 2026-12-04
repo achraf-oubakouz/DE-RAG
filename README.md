@@ -8,8 +8,9 @@ métadonnées et leur état de collecte sont suivis dans
 
 ## État du projet
 
-Le corpus initial est collecté et vérifié. Le projet Python est initialisé, mais
-le pipeline RAG n'est pas encore implémenté.
+Le corpus initial est collecté et vérifié. L'extraction, le nettoyage du texte
+et son découpage en segments traçables sont implémentés. Les embeddings, la
+recherche et la génération de réponses restent à réaliser.
 
 ## Environnement de développement
 
@@ -18,11 +19,28 @@ le fichier de verrouillage et synchroniser l'environnement virtuel.
 
 ```powershell
 uv sync --locked
-uv run python -c "import de_rag_assistant; print('Import du paquet réussi')"
+uv run python -m unittest discover -s tests
 ```
 
-Les dépendances applicatives seront ajoutées au fur et à mesure de
-l'implémentation des phases correspondantes.
+PyMuPDF est utilisé pour extraire le texte des PDF et Beautiful Soup pour
+extraire le contenu principal des pages HTML. Le texte est normalisé sans
+effacer les retours à la ligne utiles, puis découpé par défaut en segments de
+1 200 caractères avec un chevauchement de 150 caractères. Les frontières de
+paragraphe, de phrase ou de ligne sont privilégiées. Les métadonnées du
+manifeste et les numéros de page des PDF sont conservés.
+
+Pour extraire le corpus et enregistrer le résultat dans
+`data/processed/documents.json`:
+
+```powershell
+uv run python -m de_rag_assistant.ingestion
+```
+
+Pour générer les segments dans `data/processed/chunks.json`:
+
+```powershell
+uv run python -m de_rag_assistant.chunking
+```
 
 ## Organisation
 
