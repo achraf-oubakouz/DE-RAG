@@ -8,9 +8,10 @@ métadonnées et leur état de collecte sont suivis dans
 
 ## État du projet
 
-Le corpus initial est collecté et vérifié. L'extraction, le nettoyage du texte
-et son découpage en segments traçables sont implémentés. Les embeddings, la
-recherche et la génération de réponses restent à réaliser.
+Le corpus initial est collecté et vérifié. L'extraction, le nettoyage, le
+découpage en segments traçables, la génération d'embeddings et l'indexation
+FAISS sont implémentés. La recherche, la génération de réponses et l'évaluation
+restent à réaliser.
 
 ## Environnement de développement
 
@@ -29,6 +30,12 @@ effacer les retours à la ligne utiles, puis découpé par défaut en segments d
 paragraphe, de phrase ou de ligne sont privilégiées. Les métadonnées du
 manifeste et les numéros de page des PDF sont conservés.
 
+Les embeddings utilisent `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`
+sur CPU. FAISS indexe les vecteurs normalisés avec `IndexFlatIP`; le produit
+scalaire correspond ainsi à la similarité cosinus. Les fichiers d'index
+conservent les métadonnées et le texte de chaque segment dans `data/index/`.
+Le premier lancement télécharge le modèle.
+
 Pour extraire le corpus et enregistrer le résultat dans
 `data/processed/documents.json`:
 
@@ -42,11 +49,17 @@ Pour générer les segments dans `data/processed/chunks.json`:
 uv run python -m de_rag_assistant.chunking
 ```
 
+Pour générer les embeddings et enregistrer l'index FAISS:
+
+```powershell
+uv run python -m de_rag_assistant.indexing
+```
+
 ## Organisation
 
 - `data/raw/html/` et `data/raw/pdf/` : documents sources collectés.
 - `data/processed/` : futurs documents extraits et nettoyés.
-- `data/index/` : futurs index de recherche persistés.
+- `data/index/` : index FAISS persisté et métadonnées des segments.
 - `src/de_rag_assistant/` : code source Python.
 - `tests/` : tests automatisés.
 
