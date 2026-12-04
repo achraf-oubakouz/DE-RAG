@@ -39,6 +39,9 @@ _IRRELEVANT_SELECTORS = (
     "footer",
     "#markdown-toc",
     ".headerlink",
+    ".navheader",
+    ".navfooter",
+    ".id_link",
 )
 
 

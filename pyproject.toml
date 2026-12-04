@@ -7,8 +7,10 @@ requires-python = ">=3.13"
 dependencies = [
     "beautifulsoup4>=4.15.0",
     "faiss-cpu>=1.16.0",
+    "google-genai>=3.7.0",
     "numpy>=2.5.5",
     "pymupdf>=1.26,<2",
+    "python-dotenv>=1.2.4",
     "sentence-transformers>=6.3.0",
 ]
 

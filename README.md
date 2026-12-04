@@ -9,9 +9,9 @@ métadonnées et leur état de collecte sont suivis dans
 ## État du projet
 
 Le corpus initial est collecté et vérifié. L'extraction, le nettoyage, le
-découpage en segments traçables, la génération d'embeddings et l'indexation
-FAISS sont implémentés. La recherche, la génération de réponses et l'évaluation
-restent à réaliser.
+découpage en segments traçables, la génération d'embeddings, l'indexation FAISS,
+la recherche sémantique et la génération de réponses sourcées sont implémentés.
+L'évaluation reste à réaliser.
 
 ## Environnement de développement
 
@@ -53,6 +53,27 @@ Pour générer les embeddings et enregistrer l'index FAISS:
 
 ```powershell
 uv run python -m de_rag_assistant.indexing
+```
+
+Pour rechercher les cinq segments les plus proches d'une question:
+
+```powershell
+uv run python -m de_rag_assistant.retrieval "Comment fonctionnent les transactions SQL ?"
+```
+
+Le seuil de similarité est désactivé par défaut afin de ne pas imposer une
+valeur arbitraire avant l'évaluation; il peut être fourni avec `--min-score`.
+
+La génération utilise le SDK `google-genai` et le modèle `gemini-3.8-flash` par
+défaut. La clé doit être ajoutée dans le fichier local `.env`, chargé via
+`python-dotenv`. Le fichier `.env` est ignoré par Git; ne partagez et ne
+commitez jamais sa valeur. `.env.example` indique les variables attendues.
+`GEMINI_MODEL` permet de remplacer le modèle sans modifier le code.
+
+Pour générer une réponse avec ses citations:
+
+```powershell
+uv run python -m de_rag_assistant.generation "Comment fonctionnent les transactions SQL ?"
 ```
 
 ## Organisation

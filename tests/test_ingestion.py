@@ -40,9 +40,11 @@ class IngestionTests(unittest.TestCase):
         html_path.write_text(
             "<html><head><title>Titre de la page</title></head><body>"
             "<nav>Navigation ignorée</nav><main>"
+            "<div class='navheader'>Prev Up Home Next</div>"
             "<ul id='markdown-toc'><li>Sommaire ignoré</li></ul>"
-            "<h1>Contenu utile<a class='headerlink'>¶</a></h1>"
-            "<script>Code ignoré</script><p>Texte extrait.</p></main></body></html>",
+            "<h1>Contenu utile<a class='headerlink'>¶</a><a class='id_link'>#</a></h1>"
+            "<script>Code ignoré</script><p>Texte extrait.</p>"
+            "<div class='navfooter'>Prev Up Next</div></main></body></html>",
             encoding="utf-8",
         )
         self._write_manifest(
@@ -67,6 +69,8 @@ class IngestionTests(unittest.TestCase):
         self.assertNotIn("Navigation ignorée", document.pages[0].text)
         self.assertNotIn("Sommaire ignoré", document.pages[0].text)
         self.assertNotIn("¶", document.pages[0].text)
+        self.assertNotIn("Prev Up", document.pages[0].text)
+        self.assertNotIn("#", document.pages[0].text)
         self.assertIsNone(document.pages[0].page_number)
 
     def test_extracts_pdf_text_with_one_based_page_numbers(self):
