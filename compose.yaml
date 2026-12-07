@@ -4,3 +4,8 @@ services:
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+  ui:
+    extends: assistant
+    command: ["python", "-m", "web.server", "--host", "0.0.0.0"]
+    ports:
+      - "127.0.0.1:8080:8080"

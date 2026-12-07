@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DE-RAG · Assistant de recherche</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:,">
+<header><div class="bar"><span class="brand"><i class="mark" aria-hidden="true"></i>DE-RAG</span><span class="lang">FR / EN</span></div></header>
+<main>
+  <section class="intro">
+    <h1>Assistant de<br><em>recherche.</em></h1>
+    <div class="lines" aria-hidden="true"></div>
+    <p>Interrogez le corpus d’ingénierie des données en français ou en anglais.</p>
+  </section>
+  <form>
+    <label for="question">Votre question</label>
+    <div class="composer">
+      <textarea id="question" name="question" rows="3" maxlength="2000" required placeholder="Comment annuler une transaction PostgreSQL ?"></textarea>
+      <div class="actions"><button type="submit">Rechercher <span aria-hidden="true">↗</span></button></div>
+    </div>
+  </form>
+  <p id="status" role="status"></p>
+  <article hidden><h2>Réponse</h2><div id="answer"></div><section id="sources" hidden><h3>Sources citées</h3><ul></ul></section></article>
+</main>
+<script src="/app.js" defer></script>
+</html>

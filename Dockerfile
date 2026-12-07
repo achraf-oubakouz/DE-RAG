@@ -15,4 +15,5 @@ ENV HF_HOME=/opt/huggingface
 RUN python -m de_rag_assistant.ingestion && python -m de_rag_assistant.chunking && python -m de_rag_assistant.indexing
 ENV HF_HUB_OFFLINE=1
 COPY tests tests
+COPY web web
 CMD ["python", "-m", "de_rag_assistant.demo"]

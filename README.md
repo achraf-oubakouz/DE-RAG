@@ -15,6 +15,12 @@ L'évaluation reste à réaliser.
 
 ## Démonstration Docker (L3)
 
+Pour utiliser l'interface web locale, renseigner `GEMINI_API_KEY` dans
+`.env`, puis lancer `docker compose up --build -d ui` et ouvrir
+[l’assistant](http://localhost:8080). Le formulaire utilise la même génération
+que la CLI et affiche les sources citées. Pour arrêter l'interface, exécuter
+`docker compose stop ui`.
+
 Depuis la racine d'un clone vierge, avec Docker et Compose en mode conteneurs
 Linux, lancer la démonstration en une commande :
 
