@@ -81,6 +81,16 @@ class RetrievalTests(unittest.TestCase):
             ["SQL-01-phtml-c0001", "PDF-01-p2-c0001"],
         )
 
+    def test_exact_identifier_outside_semantic_top_k(self):
+        self.chunks[0]["text"] = "spark.sql.shuffle.partitions.extra"
+        self.chunks[1]["text"] = "Use spark.sql.shuffle.partitions."
+        results = search_index(
+            self.loaded_index, np.array([1.0, 0.0]), top_k=1,
+            query_text="How to set SPARK.SQL.SHUFFLE.PARTITIONS?",
+        )
+        self.assertEqual(results[0].chunk_id, self.chunks[1]["chunk_id"])
+        self.assertEqual(results[0].score, 0.0)
+
     def test_rejects_invalid_search_parameters(self):
         with self.assertRaises(ValueError):
             search_index(self.loaded_index, np.array([1.0, 0.0]), top_k=0)

@@ -12,7 +12,16 @@ dependencies = [
     "pymupdf>=1.26,<2",
     "python-dotenv>=1.2.4",
     "sentence-transformers>=6.3.0",
+    "torch==2.15.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
 ]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }]
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]

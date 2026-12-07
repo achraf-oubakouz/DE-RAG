@@ -1,0 +1,12 @@
+name: Déploiement et démonstration
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  clean-clone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire et démontrer depuis le clone vierge
+        run: docker compose run --build --rm assistant
+      - name: Tester dans la même image
+        run: docker compose run --rm assistant python -m unittest discover -s tests

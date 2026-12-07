@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!README.md
+!pyproject.toml
+!uv.lock
+!src/
+!src/**
+!tests/
+!tests/**
+!data/
+!data/manifest.csv
+!data/raw/
+!data/raw/**
+**/__pycache__/

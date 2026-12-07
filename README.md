@@ -2,7 +2,7 @@
 
 Projet académique visant à créer un assistant de recherche bilingue (français
 et anglais) dans les domaines de l'ingénierie des données et du Big Data. Le
-corpus initial est limité à 15 documents sélectionnés. Les sources, leurs
+corpus comprend 17 documents sélectionnés. Les sources, leurs
 métadonnées et leur état de collecte sont suivis dans
 [`data/manifest.csv`](data/manifest.csv).
 
@@ -12,6 +12,35 @@ Le corpus initial est collecté et vérifié. L'extraction, le nettoyage, le
 découpage en segments traçables, la génération d'embeddings, l'indexation FAISS,
 la recherche sémantique et la génération de réponses sourcées sont implémentés.
 L'évaluation reste à réaliser.
+
+## Démonstration Docker (L3)
+
+Depuis la racine d'un clone vierge, avec Docker et Compose en mode conteneurs
+Linux, lancer la démonstration en une commande :
+
+```sh
+docker compose run --build --rm assistant
+```
+
+La première construction nécessite Internet. Elle installe les dépendances
+verrouillées, télécharge le modèle et construit l'index à partir du corpus.
+Les exécutions suivantes réutilisent l'image. Sans clé, la démo affiche le
+passage PostgreSQL qui explique `ROLLBACK`, puis vérifie qu'une question météo
+ne renvoie aucun passage avec un seuil de démonstration de 0,99.
+
+Pour la génération en direct, renseigner `GEMINI_API_KEY` dans l'environnement
+ou dans un fichier local `.env` (voir `.env.example`), puis relancer la même
+commande. La réponse PostgreSQL doit citer ses sources, puis l'assistant doit
+s'abstenir sur la météo. Seul l'appel à Gemini nécessite Internet à l'exécution.
+Pour poser une autre question dans l'image construite :
+
+```sh
+docker compose run --rm assistant python -m de_rag_assistant.generation "Comment fonctionne une transaction PostgreSQL ?"
+```
+
+La CI GitHub Actions construit l'image depuis un checkout propre, exécute
+la démonstration sans clé et lance les tests dans cette image. Le journal
+du job `clean-clone` conserve le résultat pour le commit testé.
 
 ## Environnement de développement
 
@@ -84,6 +113,3 @@ uv run python -m de_rag_assistant.generation "Comment fonctionnent les transacti
 - `src/de_rag_assistant/` : code source Python.
 - `tests/` : tests automatisés.
 
-La documentation du projet et les docstrings sont rédigées en français. Les
-titres originaux et les métadonnées des documents sources restent dans leur
-langue d'origine dans le manifeste.

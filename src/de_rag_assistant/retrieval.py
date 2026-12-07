@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Mapping
@@ -12,6 +13,9 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 from de_rag_assistant.indexing import DEFAULT_INDEX_DIR, LoadedIndex, load_faiss_index
+
+
+_IDENTIFIER = re.compile(r"\b[a-zA-Z][a-zA-Z0-9]*(?:[._][a-zA-Z0-9]+)+\b")
 
 
 @dataclass(frozen=True)
@@ -30,6 +34,7 @@ def search_index(
     query_embedding: np.ndarray,
     top_k: int = 5,
     min_score: float | None = None,
+    query_text: str = "",
 ) -> list[SearchResult]:
     """Recherche les vecteurs les plus proches et retourne leur provenance."""
     if isinstance(top_k, bool) or not isinstance(top_k, int) or top_k <= 0:
@@ -45,7 +50,9 @@ def search_index(
     if not np.allclose(np.linalg.norm(query, axis=1), 1.0, atol=1e-3):
         raise ValueError("L'embedding de la question doit être normalisé")
 
-    scores, positions = loaded_index.index.search(query, min(top_k, loaded_index.index.ntotal))
+    names = set(_IDENTIFIER.findall(query_text.casefold()))
+    candidate_count = loaded_index.index.ntotal if names else min(top_k, loaded_index.index.ntotal)
+    scores, positions = loaded_index.index.search(query, candidate_count)
     results = []
     for score, position in zip(scores[0], positions[0]):
         if position < 0:
@@ -64,7 +71,13 @@ def search_index(
                 score=score,
             )
         )
-    return results
+    if names:
+        # Le tri stable conserve l'ordre de similarité à nombre de noms égal.
+        results.sort(
+            key=lambda result: len(names.intersection(_IDENTIFIER.findall(result.text.casefold()))),
+            reverse=True,
+        )
+    return results[:top_k]
 
 
 class Retriever:
@@ -88,7 +101,7 @@ class Retriever:
             normalize_embeddings=True,
             show_progress_bar=False,
         )
-        return search_index(self._loaded_index, query_embedding, top_k, min_score)
+        return search_index(self._loaded_index, query_embedding, top_k, min_score, query)
 
 
 def main() -> None:
