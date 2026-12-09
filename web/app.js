@@ -8,8 +8,135 @@ const sources = document.querySelector("#sources");
 const characterCount = document.querySelector("#character-count");
 const submitLabel = submit.querySelector("span");
 const newSearch = document.querySelector("#new-search");
+const historyList = document.querySelector("#history-list");
+const historyEmpty = document.querySelector("#history-empty");
+const historyClear = document.querySelector("#history-clear");
+
+// L'historique reste dans ce navigateur : rouvrir une réponse n'appelle pas l'API.
+const HISTORY_KEY = "de-rag-history-v1";
+const HISTORY_LIMIT = 50;
+let history = loadHistory();
+let activeHistoryId = null;
+let busy = false;
+
+function loadHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    return Array.isArray(saved)
+      ? saved.filter(e => e && typeof e.question === "string" && typeof e.answer === "string"
+          && Array.isArray(e.citations))
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory() {
+  // Si le stockage est plein, on retire les entrées les plus anciennes.
+  while (true) {
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+      return;
+    } catch {
+      if (history.length <= 1) return;
+      history = history.slice(0, -1);
+    }
+  }
+}
+
+function addToHistory(text, result) {
+  const entry = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    question: text,
+    answer: result.answer,
+    citations: result.citations,
+    askedAt: new Date().toISOString(),
+  };
+  history = [entry, ...history.filter(e => e.question !== text)].slice(0, HISTORY_LIMIT);
+  activeHistoryId = entry.id;
+  saveHistory();
+  renderHistory();
+}
+
+const relativeTime = new Intl.RelativeTimeFormat("fr", {numeric: "auto"});
+
+function formatWhen(iso) {
+  const date = new Date(iso);
+  const minutes = Math.round((Date.now() - date.getTime()) / 60000);
+  if (!Number.isFinite(minutes)) return "";
+  if (minutes < 1) return "à l’instant";
+  if (minutes < 60) return relativeTime.format(-minutes, "minute");
+  if (minutes < 1440) return relativeTime.format(-Math.round(minutes / 60), "hour");
+  if (minutes < 10080) return relativeTime.format(-Math.round(minutes / 1440), "day");
+  return date.toLocaleDateString("fr-FR", {day: "numeric", month: "short", year: "numeric"});
+}
+
+function renderHistory() {
+  historyList.replaceChildren();
+  for (const entry of history) {
+    const item = document.createElement("li");
+    item.className = "history-item" + (entry.id === activeHistoryId ? " is-active" : "");
+
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "history-open";
+    open.disabled = busy;
+    const text = document.createElement("span");
+    text.className = "history-question";
+    text.textContent = entry.question;
+    const when = document.createElement("time");
+    when.className = "history-time";
+    when.dateTime = entry.askedAt;
+    when.textContent = formatWhen(entry.askedAt);
+    open.append(text, when);
+    open.addEventListener("click", () => openHistoryEntry(entry));
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "history-delete";
+    remove.disabled = busy;
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Supprimer de l’historique : " + entry.question);
+    remove.title = "Supprimer";
+    remove.addEventListener("click", () => {
+      history = history.filter(e => e.id !== entry.id);
+      if (activeHistoryId === entry.id) activeHistoryId = null;
+      saveHistory();
+      renderHistory();
+    });
+
+    item.append(open, remove);
+    historyList.append(item);
+  }
+  historyEmpty.hidden = history.length > 0;
+  historyClear.hidden = history.length === 0;
+  historyClear.disabled = busy;
+}
+
+function openHistoryEntry(entry) {
+  activeHistoryId = entry.id;
+  question.value = entry.question;
+  characterCount.textContent = question.value.length + " / 2000";
+  statusLine.classList.remove("is-error");
+  showAnswer(entry);
+  statusLine.textContent = "Réponse enregistrée " + formatWhen(entry.askedAt) + ".";
+  renderHistory();
+  article.scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+historyClear.addEventListener("click", () => {
+  if (!confirm("Effacer tout l’historique de ce navigateur ?")) return;
+  history = [];
+  activeHistoryId = null;
+  saveHistory();
+  renderHistory();
+});
+
+renderHistory();
 
 function resetSearch() {
+  activeHistoryId = null;
+  renderHistory();
   question.value = "";
   characterCount.textContent = "0 / 2000";
   article.hidden = true;
@@ -89,6 +216,10 @@ form.addEventListener("submit", async event => {
   if (submit.disabled || !question.value.trim()) return;
   submit.disabled = true;
   newSearch.disabled = true;
+  busy = true;
+  activeHistoryId = null;
+  renderHistory();
+  const asked = question.value.trim();
   document.querySelectorAll(".suggestion-card").forEach(card => {
     card.disabled = true;
   });
@@ -101,11 +232,12 @@ form.addEventListener("submit", async event => {
   try {
     const response = await fetch("/api/question", {
       method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({question: question.value.trim()})
+      body: JSON.stringify({question: asked})
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error);
     showAnswer(result);
+    addToHistory(asked, result);
     statusLine.textContent = "Réponse disponible.";
   } catch (error) {
     statusLine.textContent = error.message || "Impossible de joindre le service.";
@@ -113,6 +245,8 @@ form.addEventListener("submit", async event => {
   } finally {
     submit.disabled = false;
     newSearch.disabled = false;
+    busy = false;
+    renderHistory();
     document.querySelectorAll(".suggestion-card").forEach(card => {
       card.disabled = false;
     });
