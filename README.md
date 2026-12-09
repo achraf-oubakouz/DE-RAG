@@ -15,7 +15,7 @@ L'évaluation reste à réaliser.
 
 ## Démonstration Docker (L3)
 
-Pour utiliser l'interface web locale, renseigner `GEMINI_API_KEY` dans
+Pour utiliser l'interface web locale, renseigner `GROQ_API_KEY` dans
 `.env`, puis lancer `docker compose up --build -d ui` et ouvrir
 [l’assistant](http://localhost:8080). Le formulaire utilise la même génération
 que la CLI et affiche les sources citées. Pour arrêter l'interface, exécuter
@@ -34,10 +34,10 @@ Les exécutions suivantes réutilisent l'image. Sans clé, la démo affiche le
 passage PostgreSQL qui explique `ROLLBACK`, puis vérifie qu'une question météo
 ne renvoie aucun passage avec un seuil de démonstration de 0,99.
 
-Pour la génération en direct, renseigner `GEMINI_API_KEY` dans l'environnement
+Pour la génération en direct, renseigner `GROQ_API_KEY` dans l'environnement
 ou dans un fichier local `.env` (voir `.env.example`), puis relancer la même
 commande. La réponse PostgreSQL doit citer ses sources, puis l'assistant doit
-s'abstenir sur la météo. Seul l'appel à Gemini nécessite Internet à l'exécution.
+s'abstenir sur la météo. Seul l'appel à Groq nécessite Internet à l'exécution.
 Pour poser une autre question dans l'image construite :
 
 ```sh
@@ -99,11 +99,11 @@ uv run python -m de_rag_assistant.retrieval "Comment fonctionnent les transactio
 Le seuil de similarité est désactivé par défaut afin de ne pas imposer une
 valeur arbitraire avant l'évaluation; il peut être fourni avec `--min-score`.
 
-La génération utilise le SDK `google-genai` et le modèle `gemini-3.8-flash` par
-défaut. La clé doit être ajoutée dans le fichier local `.env`, chargé via
+La génération utilise le SDK `groq` et le modèle `openai/gpt-oss-120b` par
+défaut, via l'API Groq. La clé doit être ajoutée dans le fichier local `.env`, chargé via
 `python-dotenv`. Le fichier `.env` est ignoré par Git; ne partagez et ne
 commitez jamais sa valeur. `.env.example` indique les variables attendues.
-`GEMINI_MODEL` permet de remplacer le modèle sans modifier le code.
+`GROQ_MODEL` permet de remplacer le modèle sans modifier le code.
 
 Pour générer une réponse avec ses citations:
 

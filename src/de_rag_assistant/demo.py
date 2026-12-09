@@ -16,7 +16,7 @@ def main() -> None:
     if source is None:
         raise RuntimeError("Le passage attendu sur ROLLBACK est absent.")
     print(source.text, source.metadata["source_url"], sep="\n")
-    generator = AnswerGenerator(retriever=retriever) if os.getenv("GEMINI_API_KEY") else None
+    generator = AnswerGenerator(retriever=retriever) if os.getenv("GROQ_API_KEY") else None
     if generator:
         answer = generator.answer(question)
         print(answer.answer)
@@ -25,7 +25,7 @@ def main() -> None:
         for citation in answer.citations:
             print(citation.source_id, citation.source_url)
     else:
-        print("Mode recherche locale : clé Gemini absente.")
+        print("Mode recherche locale : clé Groq absente.")
 
     print("Cas dégradé : question hors corpus avec seuil de démonstration de 0,99.")
     degraded_question = "Quelle météo est prévue demain à Casablanca ?"

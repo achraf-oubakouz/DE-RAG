@@ -57,8 +57,8 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, UnicodeError):
             self.json_reply(400, {"error": "Saisissez une question de 1 à 2 000 caractères."})
             return
-        if not os.getenv("GEMINI_API_KEY"):
-            self.json_reply(503, {"error": "Ajoutez GEMINI_API_KEY dans le fichier .env puis relancez le service."})
+        if not os.getenv("GROQ_API_KEY"):
+            self.json_reply(503, {"error": "Ajoutez GROQ_API_KEY dans le fichier .env puis relancez le service."})
             return
         try:
             with self.server.pipeline_lock:
