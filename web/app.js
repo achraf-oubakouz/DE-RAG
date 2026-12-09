@@ -5,6 +5,39 @@ const statusLine = document.querySelector("#status");
 const article = document.querySelector("article");
 const answer = document.querySelector("#answer");
 const sources = document.querySelector("#sources");
+const characterCount = document.querySelector("#character-count");
+const submitLabel = submit.querySelector("span");
+const newSearch = document.querySelector("#new-search");
+
+function resetSearch() {
+  question.value = "";
+  characterCount.textContent = "0 / 2000";
+  article.hidden = true;
+  statusLine.textContent = "";
+  statusLine.classList.remove("is-error");
+  question.focus();
+}
+
+newSearch.addEventListener("click", resetSearch);
+
+document.querySelectorAll(".suggestion-card").forEach(card => {
+  card.addEventListener("click", () => {
+    question.value = card.dataset.prompt;
+    characterCount.textContent = question.value.length + " / 2000";
+    question.focus();
+  });
+});
+
+question.addEventListener("input", () => {
+  characterCount.textContent = question.value.length + " / 2000";
+});
+
+document.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    question.focus();
+  }
+});
 
 function sourceLink(citation, label) {
   const item = document.createElement(/^https?:\/\//i.test(citation.source_url || "") ? "a" : "span");
@@ -55,9 +88,16 @@ form.addEventListener("submit", async event => {
   event.preventDefault();
   if (submit.disabled || !question.value.trim()) return;
   submit.disabled = true;
+  newSearch.disabled = true;
+  document.querySelectorAll(".suggestion-card").forEach(card => {
+    card.disabled = true;
+  });
   question.readOnly = true;
   article.hidden = true;
+  statusLine.classList.remove("is-error");
   statusLine.textContent = "Recherche dans le corpus et rédaction de la réponse…";
+  statusLine.setAttribute("aria-busy", "true");
+  submitLabel.textContent = "Recherche…";
   try {
     const response = await fetch("/api/question", {
       method: "POST", headers: {"Content-Type": "application/json"},
@@ -69,8 +109,15 @@ form.addEventListener("submit", async event => {
     statusLine.textContent = "Réponse disponible.";
   } catch (error) {
     statusLine.textContent = error.message || "Impossible de joindre le service.";
+    statusLine.classList.add("is-error");
   } finally {
     submit.disabled = false;
+    newSearch.disabled = false;
+    document.querySelectorAll(".suggestion-card").forEach(card => {
+      card.disabled = false;
+    });
     question.readOnly = false;
+    submitLabel.textContent = "Rechercher";
+    statusLine.removeAttribute("aria-busy");
   }
 });

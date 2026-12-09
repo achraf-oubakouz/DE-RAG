@@ -1,26 +1,206 @@
 <!doctype html>
 <html lang="fr">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DE-RAG · Assistant de recherche</title>
-<link rel="stylesheet" href="/style.css">
-<link rel="icon" href="data:,">
-<header><div class="bar"><span class="brand"><i class="mark" aria-hidden="true"></i>DE-RAG</span><span class="lang">FR / EN</span></div></header>
-<main>
-  <section class="intro">
-    <h1>Assistant de<br><em>recherche.</em></h1>
-    <div class="lines" aria-hidden="true"></div>
-    <p>Interrogez le corpus d’ingénierie des données en français ou en anglais.</p>
-  </section>
-  <form>
-    <label for="question">Votre question</label>
-    <div class="composer">
-      <textarea id="question" name="question" rows="3" maxlength="2000" required placeholder="Comment annuler une transaction PostgreSQL ?"></textarea>
-      <div class="actions"><button type="submit">Rechercher <span aria-hidden="true">↗</span></button></div>
-    </div>
-  </form>
-  <p id="status" role="status"></p>
-  <article hidden><h2>Réponse</h2><div id="answer"></div><section id="sources" hidden><h3>Sources citées</h3><ul></ul></section></article>
-</main>
-<script src="/app.js" defer></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="description" content="Assistant de recherche bilingue pour l’ingénierie des données, avec réponses sourcées.">
+  <title>DE-RAG — Assistant de recherche</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Espace de recherche">
+      <a class="brand" href="/" aria-label="DE-RAG, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M7 8.5h8.5v7H7zM16.5 16.5H25v7h-8.5zM7 16.5h3.5M21 12v4.5" />
+            <circle cx="23.5" cy="8.5" r="2.5" />
+          </svg>
+        </span>
+        <span class="brand-name">DE<span>·</span>RAG</span>
+      </a>
+
+      <div class="workspace-label">ESPACE DE TRAVAIL</div>
+      <button class="new-search" type="button" id="new-search">
+        <span class="new-search-icon" aria-hidden="true">+</span>
+        Nouvelle recherche
+        <span class="shortcut">Ctrl K</span>
+      </button>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">VOTRE CORPUS</div>
+        <div class="collection-card">
+          <span class="collection-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 5.5h15v13h-15zM8 9h8M8 12h8M8 15h5" /></svg>
+          </span>
+          <span class="collection-copy">
+            <strong>Ingénierie des données</strong>
+            <span>Documentation &amp; guides</span>
+          </span>
+          <span class="online-dot" aria-label="Disponible"></span>
+        </div>
+      </div>
+
+      <div class="sidebar-section topics-section">
+        <div class="sidebar-heading">THÈMES EXPLORÉS</div>
+        <div class="topic-list">
+          <span><i class="topic-dot topic-blue"></i>Apache Spark</span>
+          <span><i class="topic-dot topic-orange"></i>Kafka</span>
+          <span><i class="topic-dot topic-violet"></i>PostgreSQL &amp; SQL</span>
+          <span><i class="topic-dot topic-green"></i>Airflow &amp; pipelines</span>
+          <span><i class="topic-dot topic-pink"></i>Python</span>
+          <span><i class="topic-dot topic-yellow"></i>Architecture data</span>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-bottom-icon" aria-hidden="true">i</div>
+        <p>Les réponses s’appuient sur les passages retrouvés dans le corpus.</p>
+        <span class="local-badge"><i></i> INDEX LOCAL ACTIF</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span>DE-RAG</span><span class="crumb-separator">/</span><strong>Assistant</strong></div>
+        <div class="topbar-meta">
+          <span class="language-badge">FR <i></i> EN</span>
+          <span class="topbar-divider"></span>
+          <span class="system-status"><i></i> Espace privé</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="welcome" aria-labelledby="welcome-title">
+          <div class="eyebrow"><span class="eyebrow-line"></span> VOTRE ASSISTANT DATA</div>
+          <h1 id="welcome-title">La connaissance,<br><span>sans le bruit.</span></h1>
+          <p>Posez une question technique. Explorez votre corpus en français ou en anglais et retrouvez chaque réponse à sa source.</p>
+        </section>
+
+        <section class="question-section" aria-labelledby="question-title">
+          <div class="section-title-row">
+            <div>
+              <h2 id="question-title">Par où commencer&nbsp;?</h2>
+              <p>Quelques idées pour explorer votre corpus</p>
+            </div>
+            <span class="suggestion-count">3 SUGGESTIONS</span>
+          </div>
+          <div class="suggestions">
+            <button class="suggestion-card" type="button" data-prompt="Comment fonctionne une transaction PostgreSQL et comment l’annuler ?">
+              <span class="suggestion-icon icon-sql" aria-hidden="true">SQL</span>
+              <span class="suggestion-copy"><strong>Transactions SQL</strong><span>Comprendre COMMIT et ROLLBACK</span></span>
+              <span class="suggestion-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="suggestion-card" type="button" data-prompt="How do Kafka producers and consumers work with topics?">
+              <span class="suggestion-icon icon-kafka" aria-hidden="true">K</span>
+              <span class="suggestion-copy"><strong>Kafka &amp; streaming</strong><span>Explore topics and event streams</span></span>
+              <span class="suggestion-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="suggestion-card" type="button" data-prompt="Comment créer un pipeline de données avec Apache Airflow ?">
+              <span class="suggestion-icon icon-flow" aria-hidden="true">↗</span>
+              <span class="suggestion-copy"><strong>Pipelines de données</strong><span>Découvrir les workflows Airflow</span></span>
+              <span class="suggestion-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </section>
+
+        <form class="composer" id="question-form">
+          <div class="composer-heading">
+            <label for="question">Votre question</label>
+            <span class="language-hint"><span class="language-spark" aria-hidden="true">✳</span> Français ou English</span>
+          </div>
+          <div class="input-shell">
+            <textarea id="question" name="question" rows="3" maxlength="2000" required placeholder="Ex. Comment améliorer les performances d’une requête Spark ?"></textarea>
+            <div class="composer-footer">
+              <span class="input-hint"><span aria-hidden="true">↵</span> Une question précise donne de meilleurs résultats</span>
+              <div class="composer-actions">
+                <span class="character-count" id="character-count">0 / 2000</span>
+                <button class="submit-button" type="submit">
+                  <span>Rechercher</span>
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="api-note"><span class="api-note-icon" aria-hidden="true">✳</span> La génération envoie votre question et les passages retenus à Gemini. Une clé API est requise.</p>
+        </form>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
+        <article class="answer-card" id="answer-card" hidden aria-labelledby="answer-heading">
+          <div class="answer-header">
+            <div class="answer-heading-group">
+              <span class="answer-icon" aria-hidden="true">✳</span>
+              <div><h2 id="answer-heading">Réponse</h2><p>Générée à partir de votre corpus</p></div>
+            </div>
+            <span class="answer-label"><i></i> SOURCES VÉRIFIABLES</span>
+          </div>
+          <div id="answer" class="answer-body"></div>
+          <section id="sources" class="sources" hidden aria-labelledby="sources-heading">
+            <div class="sources-heading">
+              <h3 id="sources-heading">Sources citées</h3>
+              <span>DOCUMENTATION DU CORPUS</span>
+            </div>
+            <ul></ul>
+          </section>
+        </article>
+
+        <footer class="page-footer">
+          <span>DE-RAG <i>·</i> Assistant de recherche documentaire</span>
+          <span>Recherche locale · génération via Gemini</span>
+        </footer>
+      </div>
+    </main>
+
+    <aside class="insights" aria-label="Informations sur le corpus">
+      <div class="insights-heading">
+        <span class="insights-overline">VOTRE ESPACE</span>
+        <span class="insights-menu" aria-hidden="true">···</span>
+      </div>
+      <section class="corpus-card">
+        <div class="corpus-visual">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-center">
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M10 11h20v18H10zM15 16h10M15 20h10M15 24h6" /><circle cx="30" cy="11" r="3" /></svg>
+          </div>
+          <span class="visual-node node-one"></span><span class="visual-node node-two"></span><span class="visual-node node-three"></span>
+        </div>
+        <div class="corpus-summary">
+          <span class="corpus-kicker">BASE DOCUMENTAIRE</span>
+          <h2>Ingénierie<br>des données</h2>
+          <p>Une sélection de références pour vos questions techniques.</p>
+        </div>
+        <div class="corpus-stats">
+          <div><strong>17</strong><span>documents</span></div>
+          <i></i>
+          <div><strong>777</strong><span>passages indexés</span></div>
+        </div>
+        <div class="corpus-languages">
+          <span>LANGUES</span>
+          <div><i class="flag-fr"></i> Français <i class="flag-en"></i> English</div>
+        </div>
+      </section>
+
+      <section class="how-it-works">
+        <span class="insights-overline">COMMENT ÇA MARCHE</span>
+        <ol>
+          <li><span>01</span><div><strong>Recherche ciblée</strong><p>Les passages pertinents sont retrouvés dans vos documents.</p></div></li>
+          <li><span>02</span><div><strong>Réponse documentée</strong><p>Chaque source citée renvoie à sa référence d’origine.</p></div></li>
+        </ol>
+      </section>
+
+      <div class="privacy-card">
+        <span class="privacy-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 16 5v4.2c0 3.8-2.6 6.6-6 8.3-3.4-1.7-6-4.5-6-8.3V5zM7.5 9.8l1.7 1.7 3.5-3.7" /></svg>
+        </span>
+        <div><strong>Recherche sur votre ordinateur</strong><p>La génération transmet la question et les passages retenus à Gemini.</p></div>
+      </div>
+      <div class="insights-footer"><span class="footer-pulse"></span> INDEX PRÊT À CONSULTER</div>
+    </aside>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
 </html>
