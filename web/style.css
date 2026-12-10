@@ -83,9 +83,10 @@ textarea:focus-visible {
   width: 35px;
   height: 35px;
   place-items: center;
-  border-radius: 11px;
-  background: linear-gradient(145deg, #8274f5, #5746d1);
-  box-shadow: 0 5px 12px #6959e536;
+  border: 1px solid #ffffff80;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #8474f4, #5c4bd5 60%, #4136a7);
+  box-shadow: 0 6px 15px #6959e540, inset 0 1px #ffffff40;
 }
 
 .brand-mark svg {
@@ -101,12 +102,11 @@ textarea:focus-visible {
   font-family: "Manrope", "Segoe UI", sans-serif;
   font-size: 19px;
   font-weight: 800;
-  letter-spacing: -.075em;
+  letter-spacing: -.065em;
 }
 
 .brand-name span {
-  padding: 0 1px;
-  color: var(--purple);
+  color: #e17d62;
 }
 
 .workspace-label,
@@ -472,7 +472,10 @@ textarea:focus-visible {
 
 .main {
   min-width: 0;
-  background: #fff;
+  background:
+    radial-gradient(ellipse at 90% 8%, #f5f0ff 0, transparent 30%),
+    radial-gradient(ellipse at 8% 35%, #fff8f2 0, transparent 24%),
+    #fff;
 }
 
 .topbar {
@@ -556,7 +559,7 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #8275e8;
+  color: #7466d9;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: .14em;
@@ -565,7 +568,7 @@ textarea:focus-visible {
 .eyebrow-line {
   width: 18px;
   height: 1px;
-  background: #8d7ff0;
+  background: linear-gradient(90deg, #8d7ff0, #e69b7a);
 }
 
 .welcome h1 {
@@ -579,7 +582,9 @@ textarea:focus-visible {
 }
 
 .welcome h1 span {
-  color: #7669df;
+  background: linear-gradient(100deg, #7464dc 5%, #a66bd0 56%, #df8569);
+  background-clip: text;
+  color: transparent;
 }
 
 .welcome > p {
@@ -636,17 +641,18 @@ textarea:focus-visible {
   min-height: 87px;
   padding: 12px 10px;
   border: 1px solid #ececf2;
-  border-radius: 9px;
+  border-radius: 11px;
   background: #fff;
   text-align: left;
   cursor: pointer;
-  transition: transform .18s, border-color .18s, box-shadow .18s;
+  transition: transform .18s, border-color .18s, box-shadow .18s, background .18s;
 }
 
 .suggestion-card:hover {
   transform: translateY(-2px);
-  border-color: #d8d2ff;
-  box-shadow: 0 6px 18px #3a326c0b;
+  border-color: #d8d0ff;
+  background: linear-gradient(145deg, #fff, #fcfaff);
+  box-shadow: 0 8px 20px #3a326c10;
 }
 
 .suggestion-icon {
@@ -730,7 +736,7 @@ textarea:focus-visible {
 .input-shell {
   padding: 14px 15px 11px;
   border: 1px solid #e6e5ed;
-  border-radius: 11px;
+  border-radius: 13px;
   background: #fff;
   box-shadow: 0 4px 16px #2c2d4610;
   transition: border-color .18s, box-shadow .18s;
@@ -1077,10 +1083,10 @@ textarea::placeholder {
 
 .corpus-card {
   overflow: hidden;
-  border: 1px solid #eae9f1;
-  border-radius: 11px;
+  border: 1px solid #e6e3f1;
+  border-radius: 14px;
   background: #fff;
-  box-shadow: 0 5px 18px #29294408;
+  box-shadow: 0 9px 26px #2929440b, 0 2px 6px #29294405;
 }
 
 .corpus-visual {
@@ -1090,8 +1096,10 @@ textarea::placeholder {
   overflow: hidden;
   place-items: center;
   background:
-    radial-gradient(ellipse at 50% 90%, #dcd7ff 0, #eeecff 38%, transparent 70%),
-    linear-gradient(145deg, #f8f6ff, #eeefff);
+    radial-gradient(ellipse at 20% 22%, #ffd1b766 0, transparent 35%),
+    radial-gradient(ellipse at 82% 76%, #a9eddf99 0, transparent 38%),
+    radial-gradient(ellipse at 50% 90%, #dcd7ff 0, #eeecff 42%, transparent 72%),
+    linear-gradient(145deg, #fbf7ff, #eef2ff);
 }
 
 .corpus-visual::before,
@@ -1133,8 +1141,8 @@ textarea::placeholder {
   place-items: center;
   border: 1px solid #ffffffd9;
   border-radius: 14px;
-  background: linear-gradient(145deg, #8578ef, #6555d4);
-  box-shadow: 0 7px 18px #6858dc4f;
+  background: linear-gradient(145deg, #8877f5, #6655d7 62%, #5042bc);
+  box-shadow: 0 8px 20px #6858dc59, inset 0 1px #ffffff50;
   transform: rotate(-6deg);
 }
 
@@ -1247,22 +1255,23 @@ textarea::placeholder {
   font-size: 8px;
 }
 
-.flag-fr,
-.flag-en {
-  width: 12px;
+.flag {
+  display: block;
+  flex: 0 0 auto;
   height: 9px;
   border: 1px solid #e7e7ed;
   border-radius: 2px;
+  box-shadow: 0 1px 2px #29294412;
 }
 
 .flag-fr {
+  width: 14px;
   margin-left: 2px;
-  background: linear-gradient(90deg, #536cc9 0 33%, #fff 33% 66%, #e66c78 66%);
 }
 
 .flag-en {
+  width: 17px;
   margin-left: 3px;
-  background: linear-gradient(0deg, #c65065 0 38%, #fff 38% 62%, #536cc9 62%);
 }
 
 .how-it-works {
