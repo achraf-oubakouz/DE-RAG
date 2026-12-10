@@ -1034,6 +1034,34 @@ textarea::placeholder {
   text-decoration: underline;
 }
 
+.summary-card {
+  margin-top: 16px;
+}
+
+.summarize-button {
+  margin-left: auto;
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border: 1px solid #e3dffb;
+  border-radius: 6px;
+  background: #faf9ff;
+  color: #6658d1;
+  font-size: 8.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+
+.summarize-button:hover {
+  border-color: #cfc8f7;
+  background: #f0edff;
+}
+
+.summarize-button:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
 .ref {
   flex: 0 0 auto;
   color: #9085dc;

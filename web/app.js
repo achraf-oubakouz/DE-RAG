@@ -140,6 +140,7 @@ function resetSearch() {
   question.value = "";
   characterCount.textContent = "0 / 2000";
   article.hidden = true;
+  summaryCard.hidden = true;
   statusLine.textContent = "";
   statusLine.classList.remove("is-error");
   question.focus();
@@ -177,57 +178,120 @@ function sourceLink(citation, label) {
   return item;
 }
 
-function showAnswer(result) {
-  const citations = new Map(result.citations.map(c => [c.source_id, c]));
-  answer.replaceChildren();
-  for (const token of result.answer.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*|\[S\d+(?:\s*,\s*S\d+)*\])/g)) {
-    if (token.startsWith("`") && token.endsWith("`")) {
+const summaryCard = document.querySelector("#summary-card");
+const summaryBody = document.querySelector("#summary");
+const summaryMeta = document.querySelector("#summary-meta");
+const summarySources = document.querySelector("#summary-sources");
+
+// Texte du modèle : `code`, **gras** et marqueurs [S1] cliquables, sans HTML injecté.
+function renderText(container, text, citations) {
+  container.replaceChildren();
+  for (const token of text.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*|\[S\d+(?:\s*,\s*S\d+)*\])/g)) {
+    if (token.startsWith("`") && token.endsWith("`") && token.length > 1) {
       const code = document.createElement("code");
       code.textContent = token.slice(1, -1);
-      answer.append(code);
-    } else if (token.startsWith("**") && token.endsWith("**")) {
+      container.append(code);
+    } else if (token.startsWith("**") && token.endsWith("**") && token.length > 3) {
       const strong = document.createElement("strong");
       strong.textContent = token.slice(2, -2);
-      answer.append(strong);
+      container.append(strong);
     } else if (/^\[S\d/.test(token)) {
       for (const id of token.match(/S\d+/g)) {
-        answer.append(citations.has(id) ? sourceLink(citations.get(id), "[" + id + "]") : "[" + id + "]");
+        container.append(citations.has(id) ? sourceLink(citations.get(id), "[" + id + "]") : "[" + id + "]");
       }
     } else {
-      answer.append(token);
+      container.append(token);
     }
   }
-  const list = sources.querySelector("ul");
+}
+
+function renderSources(section, citations, withSummaries) {
+  const list = section.querySelector("ul");
   list.replaceChildren();
+  const offered = new Set();
   for (const c of citations.values()) {
     const row = document.createElement("li");
     const ref = document.createElement("span");
     ref.className = "ref";
     ref.textContent = c.source_id + " · ";
     row.append(ref, sourceLink(c, c.title + (c.page_number ? " · p. " + c.page_number : "")));
+    if (withSummaries && c.document_id && !offered.has(c.document_id)) {
+      offered.add(c.document_id);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "summarize-button";
+      button.textContent = "Résumer";
+      button.disabled = busy;
+      button.setAttribute("aria-label", "Résumer le document : " + c.title);
+      button.addEventListener("click", () => summarizeDocument(c.document_id, c.title));
+      row.append(button);
+    }
     list.append(row);
   }
-  sources.hidden = citations.size === 0;
+  section.hidden = citations.size === 0;
+}
+
+function showAnswer(result) {
+  const citations = new Map(result.citations.map(c => [c.source_id, c]));
+  renderText(answer, result.answer, citations);
+  renderSources(sources, citations, true);
+  summaryCard.hidden = true;
   article.hidden = false;
+}
+
+function setBusy(value) {
+  busy = value;
+  submit.disabled = value;
+  newSearch.disabled = value;
+  question.readOnly = value;
+  document.querySelectorAll(".suggestion-card, .summarize-button").forEach(button => {
+    button.disabled = value;
+  });
+  if (value) statusLine.setAttribute("aria-busy", "true");
+  else statusLine.removeAttribute("aria-busy");
+  renderHistory();
+}
+
+async function summarizeDocument(documentId, title) {
+  if (busy) return;
+  setBusy(true);
+  statusLine.classList.remove("is-error");
+  statusLine.textContent = "Résumé de « " + title + " » en cours…";
+  try {
+    const response = await fetch("/api/summary", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({document_id: documentId})
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error);
+    const citations = new Map(result.citations.map(c => [c.source_id, c]));
+    renderText(summaryBody, result.summary, citations);
+    renderSources(summarySources, citations, false);
+    summaryMeta.textContent = result.title + " · " + result.passages_used + " passage"
+      + (result.passages_used > 1 ? "s" : "") + " sur " + result.passages_total;
+    summaryCard.hidden = false;
+    summaryCard.scrollIntoView({behavior: "smooth", block: "start"});
+    statusLine.textContent = result.cached
+      ? "Résumé disponible (déjà en cache : aucune requête envoyée)."
+      : "Résumé disponible.";
+  } catch (error) {
+    statusLine.textContent = error.message || "Impossible de joindre le service.";
+    statusLine.classList.add("is-error");
+  } finally {
+    setBusy(false);
+  }
 }
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (submit.disabled || !question.value.trim()) return;
-  submit.disabled = true;
-  newSearch.disabled = true;
-  busy = true;
   activeHistoryId = null;
-  renderHistory();
+  setBusy(true);
   const asked = question.value.trim();
-  document.querySelectorAll(".suggestion-card").forEach(card => {
-    card.disabled = true;
-  });
-  question.readOnly = true;
   article.hidden = true;
+  summaryCard.hidden = true;
   statusLine.classList.remove("is-error");
   statusLine.textContent = "Recherche dans le corpus et rédaction de la réponse…";
-  statusLine.setAttribute("aria-busy", "true");
   submitLabel.textContent = "Recherche…";
   try {
     const response = await fetch("/api/question", {
@@ -243,15 +307,14 @@ form.addEventListener("submit", async event => {
     statusLine.textContent = error.message || "Impossible de joindre le service.";
     statusLine.classList.add("is-error");
   } finally {
-    submit.disabled = false;
-    newSearch.disabled = false;
-    busy = false;
-    renderHistory();
-    document.querySelectorAll(".suggestion-card").forEach(card => {
-      card.disabled = false;
-    });
-    question.readOnly = false;
+    setBusy(false);
     submitLabel.textContent = "Rechercher";
-    statusLine.removeAttribute("aria-busy");
   }
 });
+
+fetch("/api/corpus").then(response => response.json()).then(stats => {
+  if (Number.isInteger(stats.documents)) document.querySelector("#stat-documents").textContent = stats.documents;
+  if (Number.isInteger(stats.passages)) {
+    document.querySelector("#stat-passages").textContent = stats.passages.toLocaleString("fr-FR");
+  }
+}).catch(() => {});

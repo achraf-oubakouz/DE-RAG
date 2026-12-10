@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from dataclasses import asdict, dataclass
 from pathlib import Path, PureWindowsPath
 from typing import Mapping
 
 import pymupdf
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString, Tag
 
 _REQUIRED_COLUMNS = {
     "document_id",
@@ -21,6 +22,8 @@ _REQUIRED_COLUMNS = {
     "local_path",
 }
 _CONTENT_SELECTORS = (
+    # Documentation PostgreSQL : le chapitre complet, sans le menu du site.
+    "div.sect1",
     '[role="main"]',
     "main",
     "article",
@@ -42,7 +45,33 @@ _IRRELEVANT_SELECTORS = (
     ".navheader",
     ".navfooter",
     ".id_link",
+    "button",
+    # Barre d'outils, bandeaux et pied d'article de Microsoft Learn.
+    "#ms--content-header",
+    "#article-header-page-actions",
+    "#article-metadata",
+    ".notification",
+    "[hidden]",
+    "template",
+    # Bandeau de version (Kafka) et fil d'Ariane (Airflow, Sphinx).
+    ".pageinfo",
+    ".taxonomy",
+    "#article-header",
+    ".breadcrumb",
+    ".breadcrumbs",
+    '[aria-label="breadcrumbs"]',
 )
+# Éléments de bloc : un retour à la ligne les sépare, le reste du texte reste sur sa ligne.
+_BLOCK_TAGS = {
+    "address", "article", "blockquote", "dd", "div", "dl", "dt", "figcaption", "figure",
+    "footer", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr", "li", "main", "ol",
+    "p", "pre", "section", "table", "tbody", "thead", "tr", "ul",
+}
+_CELL_TAGS = {"td", "th"}
+INTERNAL_DIR = Path("data/raw/internal")
+INTERNAL_EXTENSIONS = (".md", ".txt", ".docx", ".pdf")
+_FRENCH_HINTS = re.compile(r"\b(le|la|les|des|une|est|pour|avec|dans|que|sont)\b", re.IGNORECASE)
+_ENGLISH_HINTS = re.compile(r"\b(the|and|is|for|with|in|that|are|of|to)\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -115,12 +144,105 @@ def _extract_html(path: Path, metadata: Mapping[str, str]) -> IngestedDocument:
     for element in content.select(",".join(_IRRELEVANT_SELECTORS)):
         element.decompose()
 
-    text = content.get_text(separator="\n", strip=True)
     return IngestedDocument(
         metadata=dict(metadata),
         extracted_title=title,
-        pages=[ExtractedPage(text=text)],
+        pages=[ExtractedPage(text=_html_to_text(content))],
     )
+
+
+def _html_to_text(content: Tag) -> str:
+    """Convertit le HTML en texte sans couper les phrases ni le code en ligne.
+
+    Les espaces du source HTML sont réduits hors des blocs <pre>; les éléments de bloc
+    et les retours <br> deviennent des retours à la ligne, les cellules sont séparées.
+    """
+    for node in list(content.find_all(string=True)):
+        if type(node) is not NavigableString:
+            node.extract()  # commentaires, CDATA, déclarations
+        elif node.find_parent("pre") is None:
+            node.replace_with(re.sub(r"\s+", " ", str(node)))
+    for br in content.find_all("br"):
+        br.replace_with("\n")
+    for element in content.find_all(True):
+        if element.name in _BLOCK_TAGS:
+            element.insert_before(NavigableString("\n\n"))
+            element.append(NavigableString("\n\n"))
+        elif element.name in _CELL_TAGS:
+            element.append(NavigableString(" | "))
+    return content.get_text()
+
+
+def _guess_language(text: str) -> str:
+    sample = text[:5000]
+    return "fr" if len(_FRENCH_HINTS.findall(sample)) >= len(_ENGLISH_HINTS.findall(sample)) else "en"
+
+
+def ingest_internal_directory(directory: Path = INTERNAL_DIR) -> list[IngestedDocument]:
+    """Charge les documents internes (Markdown, texte, Word, PDF) avec LlamaIndex.
+
+    Aucun manifeste n'est nécessaire : l'identifiant, le titre et la langue sont
+    déduits du fichier. Les pages des PDF restent séparées pour les citations.
+    """
+    directory = Path(directory)
+    if not directory.is_dir():
+        return []
+    files = sorted(
+        path for path in directory.rglob("*")
+        if path.is_file() and path.suffix.lower() in INTERNAL_EXTENSIONS
+    )
+    if not files:
+        return []
+
+    from llama_index.core import SimpleDirectoryReader
+
+    documents = []
+    for path in files:
+        loaded = SimpleDirectoryReader(input_files=[str(path)]).load_data()
+        pages = []
+        for position, item in enumerate(loaded, start=1):
+            text = item.get_content()
+            if not text.strip():
+                continue
+            page_label = item.metadata.get("page_label")
+            page_number = None
+            if path.suffix.lower() == ".pdf":
+                page_number = int(page_label) if str(page_label).isdigit() else position
+            pages.append(ExtractedPage(text=text, page_number=page_number))
+        if not pages:
+            raise ValueError(f"Aucun texte exploitable dans le document interne {path}")
+
+        full_text = "\n".join(page.text for page in pages)
+        heading = next(
+            (line.lstrip("# ").strip() for line in full_text.splitlines() if line.strip()),
+            path.stem,
+        )
+        slug = re.sub(r"[^A-Za-z0-9]+", "-", path.stem).strip("-").upper()
+        metadata = {
+            "document_id": f"INTERNE-{slug}",
+            "title": heading[:120] or path.stem,
+            "subject": "Base interne",
+            "language": _guess_language(full_text),
+            "format": path.suffix.lstrip(".").upper(),
+            "source_url": "",
+            "local_path": path.as_posix(),
+            "source_type": "Internal document",
+        }
+        documents.append(IngestedDocument(metadata=metadata, extracted_title=metadata["title"], pages=pages))
+    return documents
+
+
+def ingest_corpus(
+    manifest_path: Path = Path("data/manifest.csv"),
+    internal_dir: Path = INTERNAL_DIR,
+) -> list[IngestedDocument]:
+    """Corpus complet : documents publics du manifeste et base documentaire interne."""
+    documents = ingest_manifest(manifest_path) + ingest_internal_directory(internal_dir)
+    identifiers = [document.metadata["document_id"] for document in documents]
+    duplicates = {identifier for identifier in identifiers if identifiers.count(identifier) > 1}
+    if duplicates:
+        raise ValueError(f"Identifiants de documents en double: {', '.join(sorted(duplicates))}")
+    return documents
 
 
 def _extract_pdf(path: Path, metadata: Mapping[str, str]) -> IngestedDocument:
@@ -171,9 +293,9 @@ def save_documents(documents: list[IngestedDocument], output_path: Path) -> None
 
 
 def main() -> None:
-    """Extrait le manifeste du projet et enregistre le résultat dans data/processed/."""
+    """Extrait le corpus du projet et enregistre le résultat dans data/processed/."""
     manifest_path = Path("data/manifest.csv")
-    documents = ingest_manifest(manifest_path)
+    documents = ingest_corpus(manifest_path)
     output_path = manifest_path.parent / "processed" / "documents.json"
     save_documents(documents, output_path)
     print(f"{len(documents)} documents extraits dans {output_path}")

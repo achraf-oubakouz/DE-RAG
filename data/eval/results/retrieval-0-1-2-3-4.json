@@ -1,0 +1,2642 @@
+[
+  {
+    "config": {
+      "name": "E5-small, 120 jetons",
+      "model_name": "intfloat/multilingual-e5-small",
+      "chunk_size": 120,
+      "chunk_overlap": 20,
+      "unit": "tokens"
+    },
+    "chunk_count": 2199,
+    "median_tokens": 106,
+    "max_tokens": 130,
+    "model_limit": 512,
+    "chunks_over_limit": 0,
+    "embedded_share": 1.0,
+    "metrics": {
+      "hit@1": 0.926829268292683,
+      "hit@3": 0.926829268292683,
+      "hit@5": 0.926829268292683,
+      "mrr@10": 0.9308943089430893
+    },
+    "metrics_same_language": {
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@10": 1.0
+    },
+    "metrics_cross_language": {
+      "hit@1": 0.8421052631578947,
+      "hit@3": 0.8421052631578947,
+      "hit@5": 0.8421052631578947,
+      "mrr@10": 0.8508771929824562
+    },
+    "seconds": 131.3,
+    "questions": [
+      {
+        "id": "Q01",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q02",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q03",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-01",
+          "SPARK-02"
+        ]
+      },
+      {
+        "id": "Q04",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-02",
+          "SPARK-01",
+          "SPARK-02",
+          "SPARK-01",
+          "SPARK-02"
+        ]
+      },
+      {
+        "id": "Q05",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03"
+        ]
+      },
+      {
+        "id": "Q06",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03"
+        ]
+      },
+      {
+        "id": "Q07",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04"
+        ]
+      },
+      {
+        "id": "Q08",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04",
+          "ARCH-03",
+          "SPARK-03"
+        ]
+      },
+      {
+        "id": "Q09",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01"
+        ]
+      },
+      {
+        "id": "Q10",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01",
+          "ARCH-03"
+        ]
+      },
+      {
+        "id": "Q11",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q12",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q13",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q14",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-02",
+          "AIRFLOW-01"
+        ]
+      },
+      {
+        "id": "Q15",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-01"
+        ]
+      },
+      {
+        "id": "Q16",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-02",
+          "AIRFLOW-01",
+          "AIRFLOW-02",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q17",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-01"
+        ]
+      },
+      {
+        "id": "Q18",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q19",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-01",
+          "POSTGRES-01",
+          "POSTGRES-01",
+          "POSTGRES-04",
+          "POSTGRES-01"
+        ]
+      },
+      {
+        "id": "Q20",
+        "rank": null,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-03",
+          "POSTGRES-02",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q21",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-02",
+          "ARCH-02",
+          "POSTGRES-04",
+          "POSTGRES-02",
+          "POSTGRES-02"
+        ]
+      },
+      {
+        "id": "Q22",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-02",
+          "POSTGRES-01",
+          "SPARK-04",
+          "POSTGRES-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q23",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "KAFKA-02",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q24",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-03",
+          "ARCH-03",
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "POSTGRES-03"
+        ]
+      },
+      {
+        "id": "Q25",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-04",
+          "SPARK-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q26",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q27",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01"
+        ]
+      },
+      {
+        "id": "Q28",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q29",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q30",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q31",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q32",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q33",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q34",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q35",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q36",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q37",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03"
+        ]
+      },
+      {
+        "id": "Q38",
+        "rank": 6,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q39",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-01",
+          "POSTGRES-01",
+          "POSTGRES-04",
+          "ARCH-03"
+        ]
+      },
+      {
+        "id": "Q40",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "INTERNE-GUIDE-INTERNE-DATALOOM",
+          "INTERNE-GUIDE-INTERNE-DATALOOM",
+          "INTERNE-GUIDE-INTERNE-DATALOOM",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q41",
+        "rank": null,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "KAFKA-02",
+          "POSTGRES-04",
+          "POSTGRES-04"
+        ]
+      }
+    ]
+  },
+  {
+    "config": {
+      "name": "E5-small, 250 jetons",
+      "model_name": "intfloat/multilingual-e5-small",
+      "chunk_size": 250,
+      "chunk_overlap": 40,
+      "unit": "tokens"
+    },
+    "chunk_count": 1029,
+    "median_tokens": 223,
+    "max_tokens": 254,
+    "model_limit": 512,
+    "chunks_over_limit": 0,
+    "embedded_share": 1.0,
+    "metrics": {
+      "hit@1": 0.9512195121951219,
+      "hit@3": 0.9512195121951219,
+      "hit@5": 0.9512195121951219,
+      "mrr@10": 0.9512195121951219
+    },
+    "metrics_same_language": {
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@10": 1.0
+    },
+    "metrics_cross_language": {
+      "hit@1": 0.8947368421052632,
+      "hit@3": 0.8947368421052632,
+      "hit@5": 0.8947368421052632,
+      "mrr@10": 0.8947368421052632
+    },
+    "seconds": 135.8,
+    "questions": [
+      {
+        "id": "Q01",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q02",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q03",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q04",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-02"
+        ]
+      },
+      {
+        "id": "Q05",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03"
+        ]
+      },
+      {
+        "id": "Q06",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03"
+        ]
+      },
+      {
+        "id": "Q07",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04"
+        ]
+      },
+      {
+        "id": "Q08",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-04",
+          "SPARK-04",
+          "POSTGRES-01",
+          "SPARK-04",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q09",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01"
+        ]
+      },
+      {
+        "id": "Q10",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-02",
+          "KAFKA-01"
+        ]
+      },
+      {
+        "id": "Q11",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q12",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q13",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q14",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q15",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-02",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q16",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-02",
+          "AIRFLOW-01",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q17",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-01",
+          "AIRFLOW-02",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q18",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q19",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-01",
+          "POSTGRES-01",
+          "POSTGRES-01",
+          "POSTGRES-01",
+          "POSTGRES-01"
+        ]
+      },
+      {
+        "id": "Q20",
+        "rank": null,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-02"
+        ]
+      },
+      {
+        "id": "Q21",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-02",
+          "POSTGRES-04",
+          "ARCH-02",
+          "ARCH-02",
+          "POSTGRES-02"
+        ]
+      },
+      {
+        "id": "Q22",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-02",
+          "POSTGRES-02",
+          "SPARK-04",
+          "SPARK-04",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q23",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "KAFKA-02",
+          "POSTGRES-03"
+        ]
+      },
+      {
+        "id": "Q24",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q25",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q26",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q27",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-02",
+          "PYTHON-01"
+        ]
+      },
+      {
+        "id": "Q28",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-02",
+          "PYTHON-01",
+          "PYTHON-01"
+        ]
+      },
+      {
+        "id": "Q29",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q30",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q31",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q32",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q33",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q34",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q35",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q36",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q37",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03"
+        ]
+      },
+      {
+        "id": "Q38",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-03",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-03",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q39",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-01",
+          "POSTGRES-01",
+          "POSTGRES-01",
+          "POSTGRES-01"
+        ]
+      },
+      {
+        "id": "Q40",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "INTERNE-GUIDE-INTERNE-DATALOOM",
+          "PYTHON-02",
+          "ARCH-01",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q41",
+        "rank": null,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "KAFKA-02",
+          "POSTGRES-04"
+        ]
+      }
+    ]
+  },
+  {
+    "config": {
+      "name": "E5-small, 480 jetons",
+      "model_name": "intfloat/multilingual-e5-small",
+      "chunk_size": 480,
+      "chunk_overlap": 70,
+      "unit": "tokens"
+    },
+    "chunk_count": 506,
+    "median_tokens": 452.0,
+    "max_tokens": 484,
+    "model_limit": 512,
+    "chunks_over_limit": 0,
+    "embedded_share": 1.0,
+    "metrics": {
+      "hit@1": 0.9024390243902439,
+      "hit@3": 0.9512195121951219,
+      "hit@5": 0.9512195121951219,
+      "mrr@10": 0.929539295392954
+    },
+    "metrics_same_language": {
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@10": 1.0
+    },
+    "metrics_cross_language": {
+      "hit@1": 0.7894736842105263,
+      "hit@3": 0.8947368421052632,
+      "hit@5": 0.8947368421052632,
+      "mrr@10": 0.847953216374269
+    },
+    "seconds": 119.2,
+    "questions": [
+      {
+        "id": "Q01",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q02",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "INTERNE-GUIDE-INTERNE-DATALOOM"
+        ]
+      },
+      {
+        "id": "Q03",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q04",
+        "rank": 2,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-01",
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-01",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q05",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03"
+        ]
+      },
+      {
+        "id": "Q06",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03"
+        ]
+      },
+      {
+        "id": "Q07",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04"
+        ]
+      },
+      {
+        "id": "Q08",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04",
+          "POSTGRES-01"
+        ]
+      },
+      {
+        "id": "Q09",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q10",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-02",
+          "PYTHON-01"
+        ]
+      },
+      {
+        "id": "Q11",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q12",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "SPARK-03",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q13",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q14",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01"
+        ]
+      },
+      {
+        "id": "Q15",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-02",
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01"
+        ]
+      },
+      {
+        "id": "Q16",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-02",
+          "AIRFLOW-01",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q17",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q18",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q19",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-01",
+          "POSTGRES-01",
+          "POSTGRES-01",
+          "INTERNE-GUIDE-INTERNE-DATALOOM",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q20",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-01",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q21",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-02",
+          "POSTGRES-02",
+          "ARCH-02",
+          "POSTGRES-04",
+          "SPARK-04"
+        ]
+      },
+      {
+        "id": "Q22",
+        "rank": 9,
+        "cross_lingual": true,
+        "top_documents": [
+          "PYTHON-02",
+          "PYTHON-01",
+          "SPARK-04",
+          "SPARK-04",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q23",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "KAFKA-02",
+          "POSTGRES-03"
+        ]
+      },
+      {
+        "id": "Q24",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "ARCH-01",
+          "ARCH-01",
+          "POSTGRES-03"
+        ]
+      },
+      {
+        "id": "Q25",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q26",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q27",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q28",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q29",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q30",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q31",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "AIRFLOW-01"
+        ]
+      },
+      {
+        "id": "Q32",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q33",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q34",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q35",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q36",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q37",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q38",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q39",
+        "rank": 2,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-01",
+          "POSTGRES-04",
+          "POSTGRES-01",
+          "POSTGRES-04",
+          "POSTGRES-01"
+        ]
+      },
+      {
+        "id": "Q40",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "INTERNE-GUIDE-INTERNE-DATALOOM",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "ARCH-03"
+        ]
+      },
+      {
+        "id": "Q41",
+        "rank": null,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04"
+        ]
+      }
+    ]
+  },
+  {
+    "config": {
+      "name": "Référence : MiniLM, 1 200 caractères",
+      "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "chunk_size": 1200,
+      "chunk_overlap": 150,
+      "unit": "chars"
+    },
+    "chunk_count": 744,
+    "median_tokens": 283.5,
+    "max_tokens": 498,
+    "model_limit": 128,
+    "chunks_over_limit": 723,
+    "embedded_share": 0.47894852541219235,
+    "metrics": {
+      "hit@1": 0.8780487804878049,
+      "hit@3": 0.975609756097561,
+      "hit@5": 1.0,
+      "mrr@10": 0.9288617886178863
+    },
+    "metrics_same_language": {
+      "hit@1": 0.9545454545454546,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@10": 0.9772727272727273
+    },
+    "metrics_cross_language": {
+      "hit@1": 0.7894736842105263,
+      "hit@3": 0.9473684210526315,
+      "hit@5": 1.0,
+      "mrr@10": 0.8728070175438596
+    },
+    "seconds": 40.9,
+    "questions": [
+      {
+        "id": "Q01",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q02",
+        "rank": 2,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-02",
+          "SPARK-01",
+          "SPARK-01",
+          "PYTHON-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q03",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-04",
+          "SPARK-02",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q04",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-04",
+          "SPARK-02",
+          "SPARK-04"
+        ]
+      },
+      {
+        "id": "Q05",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03"
+        ]
+      },
+      {
+        "id": "Q06",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03"
+        ]
+      },
+      {
+        "id": "Q07",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-02",
+          "SPARK-04",
+          "SPARK-04"
+        ]
+      },
+      {
+        "id": "Q08",
+        "rank": 4,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-02",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-04",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q09",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-02",
+          "KAFKA-01",
+          "KAFKA-01"
+        ]
+      },
+      {
+        "id": "Q10",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "KAFKA-01",
+          "KAFKA-02",
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01"
+        ]
+      },
+      {
+        "id": "Q11",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q12",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q13",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q14",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-02",
+          "AIRFLOW-01",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q15",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q16",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-02",
+          "AIRFLOW-01",
+          "AIRFLOW-01"
+        ]
+      },
+      {
+        "id": "Q17",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-01",
+          "AIRFLOW-01"
+        ]
+      },
+      {
+        "id": "Q18",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-01"
+        ]
+      },
+      {
+        "id": "Q19",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-01",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-01",
+          "POSTGRES-01"
+        ]
+      },
+      {
+        "id": "Q20",
+        "rank": 3,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-02",
+          "POSTGRES-04",
+          "POSTGRES-01",
+          "POSTGRES-02",
+          "POSTGRES-02"
+        ]
+      },
+      {
+        "id": "Q21",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-02",
+          "ARCH-02",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q22",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-02",
+          "POSTGRES-02",
+          "POSTGRES-01",
+          "POSTGRES-04",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q23",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "KAFKA-02",
+          "POSTGRES-03",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q24",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-03",
+          "KAFKA-02",
+          "POSTGRES-03",
+          "KAFKA-02",
+          "POSTGRES-03"
+        ]
+      },
+      {
+        "id": "Q25",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-04",
+          "SPARK-04",
+          "SPARK-04",
+          "POSTGRES-04",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q26",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "PYTHON-01",
+          "PYTHON-01"
+        ]
+      },
+      {
+        "id": "Q27",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q28",
+        "rank": 2,
+        "cross_lingual": true,
+        "top_documents": [
+          "PYTHON-02",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q29",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q30",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q31",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q32",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q33",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-03",
+          "ARCH-01",
+          "ARCH-03"
+        ]
+      },
+      {
+        "id": "Q34",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q35",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "SPARK-03",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q36",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q37",
+        "rank": 2,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-01",
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03"
+        ]
+      },
+      {
+        "id": "Q38",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-03",
+          "ARCH-01",
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03"
+        ]
+      },
+      {
+        "id": "Q39",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-01",
+          "POSTGRES-03",
+          "SPARK-04",
+          "POSTGRES-01"
+        ]
+      },
+      {
+        "id": "Q40",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "INTERNE-GUIDE-INTERNE-DATALOOM",
+          "PYTHON-02",
+          "AIRFLOW-01",
+          "INTERNE-GUIDE-INTERNE-DATALOOM",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q41",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "INTERNE-GUIDE-INTERNE-DATALOOM",
+          "PYTHON-02",
+          "PYTHON-02",
+          "INTERNE-GUIDE-INTERNE-DATALOOM",
+          "ARCH-03"
+        ]
+      }
+    ]
+  },
+  {
+    "config": {
+      "name": "MiniLM, 120 jetons",
+      "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "chunk_size": 120,
+      "chunk_overlap": 20,
+      "unit": "tokens"
+    },
+    "chunk_count": 2199,
+    "median_tokens": 104,
+    "max_tokens": 128,
+    "model_limit": 128,
+    "chunks_over_limit": 0,
+    "embedded_share": 1.0,
+    "metrics": {
+      "hit@1": 0.9024390243902439,
+      "hit@3": 0.9512195121951219,
+      "hit@5": 0.9512195121951219,
+      "mrr@10": 0.9262485481997677
+    },
+    "metrics_same_language": {
+      "hit@1": 0.9090909090909091,
+      "hit@3": 0.9545454545454546,
+      "hit@5": 0.9545454545454546,
+      "mrr@10": 0.9242424242424242
+    },
+    "metrics_cross_language": {
+      "hit@1": 0.8947368421052632,
+      "hit@3": 0.9473684210526315,
+      "hit@5": 0.9473684210526315,
+      "mrr@10": 0.9285714285714285
+    },
+    "seconds": 106.1,
+    "questions": [
+      {
+        "id": "Q01",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q02",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q03",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-04"
+        ]
+      },
+      {
+        "id": "Q04",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-02",
+          "SPARK-02",
+          "SPARK-01",
+          "SPARK-04",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q05",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03"
+        ]
+      },
+      {
+        "id": "Q06",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03",
+          "SPARK-03"
+        ]
+      },
+      {
+        "id": "Q07",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-04"
+        ]
+      },
+      {
+        "id": "Q08",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "SPARK-04",
+          "SPARK-02",
+          "SPARK-04",
+          "SPARK-04",
+          "SPARK-01"
+        ]
+      },
+      {
+        "id": "Q09",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-02",
+          "KAFKA-01"
+        ]
+      },
+      {
+        "id": "Q10",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01",
+          "KAFKA-01"
+        ]
+      },
+      {
+        "id": "Q11",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q12",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-01"
+        ]
+      },
+      {
+        "id": "Q13",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-02",
+          "KAFKA-01",
+          "KAFKA-02"
+        ]
+      },
+      {
+        "id": "Q14",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01"
+        ]
+      },
+      {
+        "id": "Q15",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-02",
+          "AIRFLOW-01",
+          "AIRFLOW-01",
+          "AIRFLOW-01"
+        ]
+      },
+      {
+        "id": "Q16",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-01",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-01",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q17",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q18",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02",
+          "AIRFLOW-02"
+        ]
+      },
+      {
+        "id": "Q19",
+        "rank": null,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "ARCH-02",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q20",
+        "rank": 7,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "SPARK-04",
+          "POSTGRES-04",
+          "POSTGRES-02"
+        ]
+      },
+      {
+        "id": "Q21",
+        "rank": 3,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-04",
+          "ARCH-02",
+          "POSTGRES-02",
+          "POSTGRES-04",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q22",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-02",
+          "POSTGRES-02",
+          "POSTGRES-01",
+          "POSTGRES-02",
+          "POSTGRES-02"
+        ]
+      },
+      {
+        "id": "Q23",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "POSTGRES-03"
+        ]
+      },
+      {
+        "id": "Q24",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-03",
+          "POSTGRES-03",
+          "KAFKA-02",
+          "POSTGRES-03",
+          "POSTGRES-03"
+        ]
+      },
+      {
+        "id": "Q25",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q26",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q27",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01"
+        ]
+      },
+      {
+        "id": "Q28",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q29",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-01",
+          "PYTHON-01",
+          "PYTHON-01",
+          "ARCH-02",
+          "PYTHON-01"
+        ]
+      },
+      {
+        "id": "Q30",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-01",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q31",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02"
+        ]
+      },
+      {
+        "id": "Q32",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q33",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q34",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q35",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "SPARK-03",
+          "SPARK-03",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q36",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q37",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "ARCH-03",
+          "ARCH-01",
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03"
+        ]
+      },
+      {
+        "id": "Q38",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-03",
+          "ARCH-01"
+        ]
+      },
+      {
+        "id": "Q39",
+        "rank": 2,
+        "cross_lingual": true,
+        "top_documents": [
+          "POSTGRES-03",
+          "POSTGRES-04",
+          "POSTGRES-01",
+          "POSTGRES-03",
+          "POSTGRES-04"
+        ]
+      },
+      {
+        "id": "Q40",
+        "rank": 1,
+        "cross_lingual": false,
+        "top_documents": [
+          "INTERNE-GUIDE-INTERNE-DATALOOM",
+          "INTERNE-GUIDE-INTERNE-DATALOOM",
+          "KAFKA-01",
+          "SPARK-03",
+          "ARCH-02"
+        ]
+      },
+      {
+        "id": "Q41",
+        "rank": 1,
+        "cross_lingual": true,
+        "top_documents": [
+          "INTERNE-GUIDE-INTERNE-DATALOOM",
+          "PYTHON-02",
+          "PYTHON-02",
+          "PYTHON-02",
+          "KAFKA-02"
+        ]
+      }
+    ]
+  }
+]

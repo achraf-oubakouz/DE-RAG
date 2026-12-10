@@ -156,6 +156,24 @@
           </section>
         </article>
 
+        <article class="answer-card summary-card" id="summary-card" hidden aria-labelledby="summary-heading">
+          <div class="answer-header">
+            <div class="answer-heading-group">
+              <span class="answer-icon" aria-hidden="true">≡</span>
+              <div><h2 id="summary-heading">Résumé du document</h2><p id="summary-meta"></p></div>
+            </div>
+            <span class="answer-label"><i></i> PASSAGES CITÉS</span>
+          </div>
+          <div id="summary" class="answer-body"></div>
+          <section id="summary-sources" class="sources" hidden aria-labelledby="summary-sources-heading">
+            <div class="sources-heading">
+              <h3 id="summary-sources-heading">Passages du document</h3>
+              <span>EXTRAITS UTILISÉS</span>
+            </div>
+            <ul></ul>
+          </section>
+        </article>
+
         <footer class="page-footer">
           <span>DataLoom <i>·</i> Assistant de recherche documentaire</span>
           <span>Recherche locale · génération via Groq</span>
@@ -183,9 +201,9 @@
           <p>Une sélection de références pour vos questions techniques.</p>
         </div>
         <div class="corpus-stats">
-          <div><strong>17</strong><span>documents</span></div>
+          <div><strong id="stat-documents">—</strong><span>documents</span></div>
           <i></i>
-          <div><strong>777</strong><span>passages indexés</span></div>
+          <div><strong id="stat-passages">—</strong><span>passages indexés</span></div>
         </div>
         <div class="corpus-languages">
           <span>LANGUES</span>

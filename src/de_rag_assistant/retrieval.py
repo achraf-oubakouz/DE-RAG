@@ -96,12 +96,24 @@ class Retriever:
         if not query.strip():
             raise ValueError("La question ne peut pas être vide")
         query_embedding = self._model.encode(
-            [query],
+            [self._loaded_index.query_prefix + query],
             convert_to_numpy=True,
             normalize_embeddings=True,
             show_progress_bar=False,
         )
         return search_index(self._loaded_index, query_embedding, top_k, min_score, query)
+
+    def document_passages(self, document_id: str) -> tuple[list[dict[str, Any]], np.ndarray]:
+        """Passages d'un document dans l'ordre du texte, avec leurs vecteurs indexés."""
+        loaded = self._loaded_index
+        positions = [
+            position for position, chunk in enumerate(loaded.chunks)
+            if chunk["metadata"].get("document_id") == document_id
+        ]
+        if not positions:
+            return [], np.empty((0, loaded.index.d), dtype=np.float32)
+        vectors = np.vstack([loaded.index.reconstruct(position) for position in positions])
+        return [loaded.chunks[position] for position in positions], vectors
 
 
 def main() -> None:

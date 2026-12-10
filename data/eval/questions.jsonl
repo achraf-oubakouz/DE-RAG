@@ -1,0 +1,41 @@
+{"id": "Q01", "question": "How do I start the interactive Spark shell in Python?", "language": "en", "expected_documents": ["SPARK-01"]}
+{"id": "Q02", "question": "Comment compter les mots d'un fichier texte avec Spark ?", "language": "fr", "expected_documents": ["SPARK-01"]}
+{"id": "Q03", "question": "What is a DataFrame in Spark SQL?", "language": "en", "expected_documents": ["SPARK-02"]}
+{"id": "Q04", "question": "Quelle est la différence entre un Dataset et un DataFrame dans Spark ?", "language": "fr", "expected_documents": ["SPARK-02"]}
+{"id": "Q05", "question": "Which stream processing frameworks are compared in the fault recovery benchmark?", "language": "en", "expected_documents": ["SPARK-03"]}
+{"id": "Q06", "question": "Comment Flink, Kafka Streams et Spark Structured Streaming se rétablissent-ils après la panne d'un worker ?", "language": "fr", "expected_documents": ["SPARK-03"]}
+{"id": "Q07", "question": "How can I force a broadcast join with a hint in Spark SQL?", "language": "en", "expected_documents": ["SPARK-04"]}
+{"id": "Q08", "question": "Qu'est-ce que l'exécution adaptative des requêtes (AQE) dans Spark ?", "language": "fr", "expected_documents": ["SPARK-04"]}
+{"id": "Q09", "question": "How do I write events into a Kafka topic with the console producer?", "language": "en", "expected_documents": ["KAFKA-01"]}
+{"id": "Q10", "question": "Comment télécharger Kafka et démarrer l'environnement pour la première fois ?", "language": "fr", "expected_documents": ["KAFKA-01"]}
+{"id": "Q11", "question": "How does Kafka replicate partitions and what is the set of in-sync replicas?", "language": "en", "expected_documents": ["KAFKA-02"]}
+{"id": "Q12", "question": "Qu'est-ce que le compactage des logs dans Kafka ?", "language": "fr", "expected_documents": ["KAFKA-02"]}
+{"id": "Q13", "question": "Why does Kafka rely on the filesystem and sequential disk access?", "language": "en", "expected_documents": ["KAFKA-02"]}
+{"id": "Q14", "question": "How do I set default arguments such as retries for the tasks of an Airflow DAG?", "language": "en", "expected_documents": ["AIRFLOW-01"]}
+{"id": "Q15", "question": "Comment définir les dépendances entre les tâches d'un DAG Airflow ?", "language": "fr", "expected_documents": ["AIRFLOW-01", "AIRFLOW-02"]}
+{"id": "Q16", "question": "How does Jinja templating work in Airflow?", "language": "en", "expected_documents": ["AIRFLOW-01"]}
+{"id": "Q17", "question": "What is the TaskFlow API and what does the @task decorator do?", "language": "en", "expected_documents": ["AIRFLOW-02"]}
+{"id": "Q18", "question": "Comment les tâches TaskFlow échangent-elles des données avec XCom ?", "language": "fr", "expected_documents": ["AIRFLOW-02"]}
+{"id": "Q19", "question": "Comment trier les résultats d'une requête SELECT ?", "language": "fr", "expected_documents": ["POSTGRES-01"]}
+{"id": "Q20", "question": "How do I remove duplicate rows from a query result in PostgreSQL?", "language": "en", "expected_documents": ["POSTGRES-01"]}
+{"id": "Q21", "question": "What is a left outer join?", "language": "en", "expected_documents": ["POSTGRES-02"]}
+{"id": "Q22", "question": "Comment joindre une table avec elle-même (auto-jointure) ?", "language": "fr", "expected_documents": ["POSTGRES-02"]}
+{"id": "Q23", "question": "How do I cancel a PostgreSQL transaction before it is committed?", "language": "en", "expected_documents": ["POSTGRES-03"]}
+{"id": "Q24", "question": "À quoi servent les points de sauvegarde (SAVEPOINT) dans une transaction ?", "language": "fr", "expected_documents": ["POSTGRES-03"]}
+{"id": "Q25", "question": "How do I read the cost estimates shown by EXPLAIN?", "language": "en", "expected_documents": ["POSTGRES-04"]}
+{"id": "Q26", "question": "Quelle est la différence entre EXPLAIN et EXPLAIN ANALYZE ?", "language": "fr", "expected_documents": ["POSTGRES-04"]}
+{"id": "Q27", "question": "Comment utiliser une liste comme une pile ou comme une file ?", "language": "fr", "expected_documents": ["PYTHON-01"]}
+{"id": "Q28", "question": "How do list comprehensions work in Python?", "language": "en", "expected_documents": ["PYTHON-01"]}
+{"id": "Q29", "question": "Comment créer un dictionnaire en Python et parcourir ses clés et valeurs ?", "language": "fr", "expected_documents": ["PYTHON-01"]}
+{"id": "Q30", "question": "Comment fonctionne l'instruction match en Python ?", "language": "fr", "expected_documents": ["PYTHON-02"]}
+{"id": "Q31", "question": "What are positional-only parameters in a Python function definition?", "language": "en", "expected_documents": ["PYTHON-02"]}
+{"id": "Q32", "question": "Qu'est-ce qu'Azure Data Factory et à quoi sert-il ?", "language": "fr", "expected_documents": ["ARCH-01"]}
+{"id": "Q33", "question": "What is an integration runtime in Azure Data Factory?", "language": "en", "expected_documents": ["ARCH-01"]}
+{"id": "Q34", "question": "What is a PCollection in Apache Beam?", "language": "en", "expected_documents": ["ARCH-02"]}
+{"id": "Q35", "question": "Comment fonctionne le fenêtrage (windowing) dans Apache Beam ?", "language": "fr", "expected_documents": ["ARCH-02"]}
+{"id": "Q36", "question": "What does a ParDo transform do in Beam?", "language": "en", "expected_documents": ["ARCH-02"]}
+{"id": "Q37", "question": "Comment activer le mode débogage d'un flux de données mappé ?", "language": "fr", "expected_documents": ["ARCH-03"]}
+{"id": "Q38", "question": "How do I add a source transformation in a mapping data flow?", "language": "en", "expected_documents": ["ARCH-03"]}
+{"id": "Q39", "question": "Comment PostgreSQL choisit-il un plan d'exécution pour une requête ?", "language": "fr", "expected_documents": ["POSTGRES-04"]}
+{"id": "Q40", "question": "Comment ajouter un document à la base documentaire interne ?", "language": "fr", "expected_documents": ["INTERNE-GUIDE-INTERNE-DATALOOM"]}
+{"id": "Q41", "question": "How are long documents summarized without exceeding the request budget?", "language": "en", "expected_documents": ["INTERNE-GUIDE-INTERNE-DATALOOM"]}

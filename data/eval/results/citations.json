@@ -1,0 +1,399 @@
+{
+  "summary": {
+    "model": "openai/gpt-oss-120b",
+    "questions": 12,
+    "llm_requests_sent": 0,
+    "answers_with_citations": 1.0,
+    "citations": 36,
+    "mean_support": 0.7600705277691003,
+    "supported_share": 0.8055555555555556,
+    "best_passage_share": 0.6944444444444444,
+    "expected_document_share": 0.9722222222222222
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "How do I start the interactive Spark shell in Python?",
+      "cited_sentences": 1,
+      "citations": [
+        {
+          "claim": "These commands start the interactive Spark shell in Python.",
+          "label": "S2",
+          "document_id": "SPARK-01",
+          "support": 0.9999464406307081,
+          "is_best_passage": true,
+          "expected_document": true
+        }
+      ],
+      "abstained": false
+    },
+    {
+      "id": "Q04",
+      "question": "Quelle est la différence entre un Dataset et un DataFrame dans Spark ?",
+      "cited_sentences": 2,
+      "citations": [
+        {
+          "claim": "L’API Dataset n’est disponible qu’en Scala et Java (pas en Python) .",
+          "label": "S1",
+          "document_id": "SPARK-02",
+          "support": 0.9999722013605965,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "L’API DataFrame est exposée dans tous les langages (Python, Scala, Java, R) .",
+          "label": "S2",
+          "document_id": "SPARK-02",
+          "support": 0.9998634594287761,
+          "is_best_passage": true,
+          "expected_document": true
+        }
+      ],
+      "abstained": false
+    },
+    {
+      "id": "Q07",
+      "question": "How can I force a broadcast join with a hint in Spark SQL?",
+      "cited_sentences": 4,
+      "citations": [
+        {
+          "claim": "The call to `hint(\"broadcast\")` tells Spark to prioritize a broadcast‑hash (or broadcast‑nested‑loop) join for `records`, even if its size exceeds the automatic broadcast threshold .",
+          "label": "S2",
+          "document_id": "SPARK-04",
+          "support": 0.9936720015430596,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "The optimizer comment `/*+ BROADCAST(r) */` marks table `r` (the `records` table) as the build side of a broadcast join .",
+          "label": "S2",
+          "document_id": "SPARK-04",
+          "support": 0.9357498609417049,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "The broadcast hint is one of the join‑strategy hints (BROADCAST, MERGE, SHUFFLE_HASH, SHUFFLE_REPLICATE_NL) that Spark respects, and it is given the highest priority over other hints .",
+          "label": "S1",
+          "document_id": "SPARK-04",
+          "support": 0.999911808834163,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "The broadcast hint is one of the join‑strategy hints (BROADCAST, MERGE, SHUFFLE_HASH, SHUFFLE_REPLICATE_NL) that Spark respects, and it is given the highest priority over other hints .",
+          "label": "S3",
+          "document_id": "SPARK-04",
+          "support": 0.9978605623873325,
+          "is_best_passage": false,
+          "expected_document": true
+        },
+        {
+          "claim": "Even with the hint, Spark may fall back to another strategy if the hinted one cannot be applied to the specific join type .",
+          "label": "S3",
+          "document_id": "SPARK-04",
+          "support": 0.9990433661733827,
+          "is_best_passage": true,
+          "expected_document": true
+        }
+      ],
+      "abstained": false
+    },
+    {
+      "id": "Q11",
+      "question": "How does Kafka replicate partitions and what is the set of in-sync replicas?",
+      "cited_sentences": 2,
+      "citations": [
+        {
+          "claim": "the followers continuously pull the leader’s log entries and append them to their own logs so that the follower logs are identical to the leader’s log (same offsets and order) — the leader may temporarily have a few un‑replicated messages at the end of its log .",
+          "label": "S1",
+          "document_id": "KAFKA-02",
+          "support": 0.9999442537326704,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "A write to a partition is not considered committed until **all** replicas in the ISR have received the write .",
+          "label": "S2",
+          "document_id": "KAFKA-02",
+          "support": 0.9999719945318886,
+          "is_best_passage": true,
+          "expected_document": true
+        }
+      ],
+      "abstained": false
+    },
+    {
+      "id": "Q14",
+      "question": "How do I set default arguments such as retries for the tasks of an Airflow DAG?",
+      "cited_sentences": 3,
+      "citations": [
+        {
+          "claim": "The `default_args` dictionary is supplied to the `DAG` constructor and “will get passed on to each operator”.",
+          "label": "S1",
+          "document_id": "AIRFLOW-01",
+          "support": 0.9975110433671968,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "You can still override a specific task’s arguments when you instantiate the operator, but the defaults apply automatically to all tasks in the DAG.",
+          "label": "S2",
+          "document_id": "AIRFLOW-01",
+          "support": 0.8511865400752419,
+          "is_best_passage": false,
+          "expected_document": true
+        },
+        {
+          "claim": "You can still override a specific task’s arguments when you instantiate the operator, but the defaults apply automatically to all tasks in the DAG.",
+          "label": "S3",
+          "document_id": "AIRFLOW-01",
+          "support": 0.9216979227970734,
+          "is_best_passage": false,
+          "expected_document": true
+        },
+        {
+          "claim": "You can still override a specific task’s arguments when you instantiate the operator, but the defaults apply automatically to all tasks in the DAG.",
+          "label": "S4",
+          "document_id": "AIRFLOW-01",
+          "support": 0.9163323553306699,
+          "is_best_passage": false,
+          "expected_document": true
+        },
+        {
+          "claim": "This decorator approach is mentioned in the TaskFlow tutorial.",
+          "label": "S5",
+          "document_id": "AIRFLOW-02",
+          "support": 0.11370672984376518,
+          "is_best_passage": true,
+          "expected_document": false
+        }
+      ],
+      "abstained": false
+    },
+    {
+      "id": "Q18",
+      "question": "Comment les tâches TaskFlow échangent-elles des données avec XCom ?",
+      "cited_sentences": 4,
+      "citations": [
+        {
+          "claim": "la tâche suivante reçoit cette valeur en la récupérant depuis l’XCom créé en arrière‑plan .",
+          "label": "S1",
+          "document_id": "AIRFLOW-02",
+          "support": 0.7743262638950672,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "un dictionnaire), cet objet entier est stocké dans un seul XCom et peut être récupéré tel quel par la tâche suivante .",
+          "label": "S2",
+          "document_id": "AIRFLOW-02",
+          "support": 0.8231479382712352,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "chaque clé devient ainsi une entrée XCom individuelle, ce qui facilite l’accès à des valeurs précises en aval .",
+          "label": "S2",
+          "document_id": "AIRFLOW-02",
+          "support": 0.9978340668871107,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "Ces XCom sont créés et gérés automatiquement par Airflow, mais il reste possible de les consulter dans l’interface (onglet “XCom”) ou de les récupérer manuellement avec `xcom_pull` si besoin .",
+          "label": "S4",
+          "document_id": "AIRFLOW-02",
+          "support": 0.9997339354192736,
+          "is_best_passage": true,
+          "expected_document": true
+        }
+      ],
+      "abstained": false
+    },
+    {
+      "id": "Q21",
+      "question": "What is a left outer join?",
+      "cited_sentences": 1,
+      "citations": [
+        {
+          "claim": "This “preserves” all rows of the left table while optionally extending them with matching data from the right table.",
+          "label": "S1",
+          "document_id": "POSTGRES-02",
+          "support": 0.06274927660558245,
+          "is_best_passage": true,
+          "expected_document": true
+        }
+      ],
+      "abstained": false
+    },
+    {
+      "id": "Q24",
+      "question": "À quoi servent les points de sauvegarde (SAVEPOINT) dans une transaction ?",
+      "cited_sentences": 3,
+      "citations": [
+        {
+          "claim": "Les changements antérieurs au savepoint restent conservés, ce qui permet de « garder » une partie de la transaction tout en « rejetant » le reste .",
+          "label": "S1",
+          "document_id": "POSTGRES-03",
+          "support": 0.9863407557413568,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "Un savepoint reste défini après un rollback, on peut donc y revenir plusieurs fois, ou le libérer (`RELEASE`) pour libérer les ressources .",
+          "label": "S1",
+          "document_id": "POSTGRES-03",
+          "support": 0.9996266107505735,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "En cas d’erreur qui met la transaction en état aborté, le seul moyen de reprendre le contrôle sans tout annuler est d’utiliser `ROLLBACK TO` sur un savepoint .",
+          "label": "S2",
+          "document_id": "POSTGRES-03",
+          "support": 0.9976292487289989,
+          "is_best_passage": true,
+          "expected_document": true
+        }
+      ],
+      "abstained": false
+    },
+    {
+      "id": "Q28",
+      "question": "How do list comprehensions work in Python?",
+      "cited_sentences": 2,
+      "citations": [
+        {
+          "claim": "The expression is evaluated for each element produced by the `for` loop(s) and the results are collected into a new list .",
+          "label": "S4",
+          "document_id": "PYTHON-01",
+          "support": 0.008254834123040991,
+          "is_best_passage": false,
+          "expected_document": true
+        },
+        {
+          "claim": "This syntax makes list construction concise and readable .",
+          "label": "S1",
+          "document_id": "PYTHON-01",
+          "support": 0.5604299866022896,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "This syntax makes list construction concise and readable .",
+          "label": "S2",
+          "document_id": "PYTHON-01",
+          "support": 0.018242689254860743,
+          "is_best_passage": false,
+          "expected_document": true
+        },
+        {
+          "claim": "This syntax makes list construction concise and readable .",
+          "label": "S4",
+          "document_id": "PYTHON-01",
+          "support": 0.005737828477684375,
+          "is_best_passage": false,
+          "expected_document": true
+        }
+      ],
+      "abstained": false
+    },
+    {
+      "id": "Q31",
+      "question": "What are positional-only parameters in a Python function definition?",
+      "cited_sentences": 3,
+      "citations": [
+        {
+          "claim": "The “/” tells the interpreter that all parameters to its left are positional‑only, while parameters after it may be positional‑or‑keyword (or, after a “*”, keyword‑only) .",
+          "label": "S1",
+          "document_id": "PYTHON-02",
+          "support": 0.5085219832050025,
+          "is_best_passage": false,
+          "expected_document": true
+        },
+        {
+          "claim": "When a caller tries to give a positional‑only parameter as a keyword, Python raises a `TypeError` .",
+          "label": "S3",
+          "document_id": "PYTHON-02",
+          "support": 0.46736272339057977,
+          "is_best_passage": false,
+          "expected_document": true
+        },
+        {
+          "claim": "Thus, positional‑only parameters are a way to restrict how arguments can be supplied, improving readability and sometimes performance, and they are identified by the “/” separator in the function signature.",
+          "label": "S1",
+          "document_id": "PYTHON-02",
+          "support": 0.9761139496456878,
+          "is_best_passage": true,
+          "expected_document": true
+        }
+      ],
+      "abstained": false
+    },
+    {
+      "id": "Q35",
+      "question": "Comment fonctionne le fenêtrage (windowing) dans Apache Beam ?",
+      "cited_sentences": 3,
+      "citations": [
+        {
+          "claim": "items | 'window' >> beam.WindowInto(window.SlidingWindows(30, 5)))",
+          "label": "S5",
+          "document_id": "ARCH-02",
+          "support": 0.9999734026089421,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "window.end.micros",
+          "label": "S1",
+          "document_id": "ARCH-02",
+          "support": 0.006008654457578683,
+          "is_best_passage": false,
+          "expected_document": true
+        },
+        {
+          "claim": "window.end.micros",
+          "label": "S2",
+          "document_id": "ARCH-02",
+          "support": 0.9194378231821605,
+          "is_best_passage": true,
+          "expected_document": true
+        },
+        {
+          "claim": "# pane_info.is_first, pane_info.timing, …",
+          "label": "S3",
+          "document_id": "ARCH-02",
+          "support": 0.9999301613382963,
+          "is_best_passage": true,
+          "expected_document": true
+        }
+      ],
+      "abstained": false
+    },
+    {
+      "id": "Q38",
+      "question": "How do I add a source transformation in a mapping data flow?",
+      "cited_sentences": 1,
+      "citations": [
+        {
+          "claim": "En résumé, pour ajouter une transformation source, il suffit de sélectionner **Ajouter une source** sur le graphique du flux de données, puis de configurer la source dans le panneau qui apparaît.",
+          "label": "S1",
+          "document_id": "ARCH-03",
+          "support": 0.5285360657389349,
+          "is_best_passage": false,
+          "expected_document": true
+        },
+        {
+          "claim": "En résumé, pour ajouter une transformation source, il suffit de sélectionner **Ajouter une source** sur le graphique du flux de données, puis de configurer la source dans le panneau qui apparaît.",
+          "label": "S4",
+          "document_id": "ARCH-03",
+          "support": 0.9962302603851243,
+          "is_best_passage": true,
+          "expected_document": true
+        }
+      ],
+      "abstained": false
+    }
+  ]
+}

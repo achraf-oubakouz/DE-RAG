@@ -7,11 +7,15 @@ import re
 import unicodedata
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
-from de_rag_assistant.ingestion import IngestedDocument, ingest_manifest
+from de_rag_assistant.ingestion import IngestedDocument, ingest_corpus
 
-_SENTENCE_BOUNDARY = re.compile(r"""[.!?]["')\]]*\s+""")
+# Fin de phrase suivie d'une majuscule, d'un chiffre ou d'une ouverture.
+_SENTENCE_BOUNDARY = re.compile(r"""[.!?]["')\]»]*\s+(?=[A-ZÀ-Ý0-9«"(\[])""")
+# Choix justifiés par l'évaluation (docs/evaluation.md) : jetons du modèle d'embeddings.
+DEFAULT_CHUNK_TOKENS = 250
+DEFAULT_OVERLAP_TOKENS = 40
 
 
 @dataclass(frozen=True)
@@ -41,66 +45,73 @@ def clean_text(text: str) -> str:
     return "\n".join(cleaned_lines).strip()
 
 
-def split_text(text: str, max_chars: int = 1200, overlap: int = 150) -> list[str]:
-    """Découpe un texte en segments bornés, en privilégiant les frontières naturelles."""
-    if max_chars <= 0:
-        raise ValueError("max_chars doit être supérieur à zéro")
-    if overlap < 0 or overlap >= max_chars:
-        raise ValueError("overlap doit être compris entre zéro et max_chars exclu")
+Tokenizer = Callable[[str], Sequence[Any]]
+
+
+def _characters(text: str) -> list[str]:
+    return list(text)
+
+
+def split_sentences(text: str) -> list[str]:
+    """Découpe en phrases (français et anglais) en gardant les espaces de chaque phrase.
+
+    Remplace le découpeur NLTK de LlamaIndex : même résultat sur toutes les machines,
+    sans fichier de données à télécharger.
+    """
+    sentences, start = [], 0
+    for match in _SENTENCE_BOUNDARY.finditer(text):
+        sentences.append(text[start:match.end()])
+        start = match.end()
+    if start < len(text):
+        sentences.append(text[start:])
+    return sentences
+
+
+def embedding_tokenizer(model_name: str) -> Tokenizer:
+    """Compte les jetons avec le tokenizer du modèle d'embeddings, sans jetons spéciaux."""
+    from transformers import AutoTokenizer
+
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    return lambda text: tokenizer.encode(text, add_special_tokens=False)
+
+
+def split_text(
+    text: str,
+    chunk_size: int = DEFAULT_CHUNK_TOKENS,
+    chunk_overlap: int = DEFAULT_OVERLAP_TOKENS,
+    tokenizer: Tokenizer | None = None,
+) -> list[str]:
+    """Découpe un texte avec le SentenceSplitter de LlamaIndex.
+
+    La taille est mesurée avec ``tokenizer`` (jetons du modèle d'embeddings) ou, à
+    défaut, en caractères. Les frontières de paragraphe puis de phrase sont privilégiées.
+    """
+    if chunk_size <= 0:
+        raise ValueError("chunk_size doit être supérieur à zéro")
+    if chunk_overlap < 0 or chunk_overlap >= chunk_size:
+        raise ValueError("chunk_overlap doit être compris entre zéro et chunk_size exclu")
 
     text = clean_text(text)
     if not text:
         return []
 
-    chunks = []
-    start = 0
-    while start < len(text):
-        hard_end = min(start + max_chars, len(text))
-        end = hard_end
+    from llama_index.core.node_parser import SentenceSplitter
 
-        if hard_end < len(text):
-            boundary_floor = start + int(max_chars * 0.7)
-            paragraph_end = text.rfind("\n\n", boundary_floor, hard_end)
-            if paragraph_end > boundary_floor:
-                end = paragraph_end
-            else:
-                sentence_matches = list(
-                    _SENTENCE_BOUNDARY.finditer(text, boundary_floor, hard_end)
-                )
-                if sentence_matches:
-                    end = sentence_matches[-1].end()
-                else:
-                    line_end = text.rfind("\n", boundary_floor, hard_end)
-                    word_end = text.rfind(" ", boundary_floor, hard_end)
-                    natural_end = max(line_end, word_end)
-                    if natural_end > boundary_floor:
-                        end = natural_end
-
-        chunk = text[start:end].strip()
-        if chunk:
-            chunks.append(chunk)
-
-        if end == len(text):
-            break
-
-        next_start = max(start + 1, end - overlap)
-        preceding_space = max(
-            text.rfind(" ", start, next_start),
-            text.rfind("\n", start, next_start),
-        )
-        if preceding_space >= start:
-            next_start = preceding_space + 1
-        while next_start < end and text[next_start].isspace():
-            next_start += 1
-        start = next_start
-
-    return chunks
+    splitter = SentenceSplitter(
+        chunk_size=chunk_size,
+        chunk_overlap=chunk_overlap,
+        tokenizer=tokenizer or _characters,
+        paragraph_separator="\n\n",
+        chunking_tokenizer_fn=split_sentences,
+    )
+    return [chunk.strip() for chunk in splitter.split_text(text) if chunk.strip()]
 
 
 def chunk_documents(
     documents: Sequence[IngestedDocument],
-    max_chars: int = 1200,
-    overlap: int = 150,
+    chunk_size: int = DEFAULT_CHUNK_TOKENS,
+    chunk_overlap: int = DEFAULT_OVERLAP_TOKENS,
+    tokenizer: Tokenizer | None = None,
 ) -> list[TextChunk]:
     """Nettoie et segmente les pages sans mélanger documents ni numéros de page."""
     chunks = []
@@ -111,7 +122,7 @@ def chunk_documents(
 
         document_chunks = []
         for page in document.pages:
-            page_chunks = split_text(page.text, max_chars=max_chars, overlap=overlap)
+            page_chunks = split_text(page.text, chunk_size, chunk_overlap, tokenizer)
             for chunk_number, text in enumerate(page_chunks, start=1):
                 page_label = str(page.page_number) if page.page_number is not None else "html"
                 document_chunks.append(
@@ -141,9 +152,11 @@ def save_chunks(chunks: Sequence[TextChunk], output_path: Path) -> None:
 
 def main() -> None:
     """Extrait et segmente le corpus dans data/processed/chunks.json."""
+    from de_rag_assistant.indexing import DEFAULT_MODEL
+
     manifest_path = Path("data/manifest.csv")
-    documents = ingest_manifest(manifest_path)
-    chunks = chunk_documents(documents)
+    documents = ingest_corpus(manifest_path)
+    chunks = chunk_documents(documents, tokenizer=embedding_tokenizer(DEFAULT_MODEL))
     output_path = manifest_path.parent / "processed" / "chunks.json"
     save_chunks(chunks, output_path)
     print(f"{len(chunks)} segments enregistrés dans {output_path}")

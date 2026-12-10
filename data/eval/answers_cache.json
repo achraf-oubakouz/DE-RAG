@@ -1,0 +1,458 @@
+{
+  "3f50704b5ca5d15a": {
+    "id": "Q01",
+    "question": "How do I start the interactive Spark shell in Python?",
+    "model": "openai/gpt-oss-120b",
+    "answer": "To launch Spark’s interactive Python shell (PySpark), run one of the following commands:\n\n* From the Spark installation directory:  \n\n  ```bash\n  ./bin/pyspark\n  ```\n\n* If you installed PySpark with pip in your current environment:  \n\n  ```bash\n  pyspark\n  ```\n\nThese commands start the interactive Spark shell in Python【S2】.",
+    "sources": [
+      {
+        "label": "S1",
+        "chunk_id": "SPARK-01-phtml-c0001",
+        "text": "Quick Start\n\nThis tutorial provides a quick introduction to using Spark. We will first introduce the API through Spark’s interactive shell (in Python or Scala), then show how to write applications in Java, Scala, and Python.\n\nTo follow along with this guide, first, download a packaged release of Spark from the Spark website. Since we won’t be using HDFS, you can download a package for any version of Hadoop.\n\nNote that, before Spark 2.0, the main programming interface of Spark was the Resilient Distributed Dataset (RDD). After Spark 2.0, RDDs are replaced by Dataset, which is strongly-typed like an RDD, but with richer optimizations under the hood. The RDD interface is still supported, and you can get a more detailed reference at the RDD programming guide. However, we highly recommend you to switch to use Dataset, which has better performance than RDD. See the SQL programming guide to get more information about Dataset.\n\nInteractive Analysis with the Spark Shell\n\nBasics",
+        "document_id": "SPARK-01"
+      },
+      {
+        "label": "S2",
+        "chunk_id": "SPARK-01-phtml-c0002",
+        "text": "Interactive Analysis with the Spark Shell\n\nBasics\n\nSpark’s shell provides a simple way to learn the API, as well as a powerful tool to analyze data interactively. It is available in either Scala (which runs on the Java VM and is thus a good way to use existing Java libraries) or Python. Start it by running the following in the Spark directory:\n\n./bin/pyspark\n\nOr if PySpark is installed with pip in your current environment:\n\npyspark\n\nSpark’s primary abstraction is a distributed collection of items called a Dataset. Datasets can be created from Hadoop InputFormats (such as HDFS files) or by transforming other Datasets. Due to Python’s dynamic nature, we don’t need the Dataset to be strongly-typed in Python. As a result, all Datasets in Python are Dataset[Row], and we call it DataFrame to be consistent with the data frame concept in Pandas and R. Let’s make a new DataFrame from the text of the README file in the Spark source directory:",
+        "document_id": "SPARK-01"
+      },
+      {
+        "label": "S3",
+        "chunk_id": "SPARK-01-phtml-c0014",
+        "text": "If you have PySpark pip installed into your environment (e.g., pip install pyspark), you can run your application with the regular Python interpreter or use the provided ‘spark-submit’ as you prefer.\n\n# Use the Python interpreter to run your application\n$ python SimpleApp.py\n...\nLines with a: 46, Lines with b: 23\n\nWe’ll create a very simple Spark application in Scala–so simple, in fact, that it’s named SimpleApp.scala:\n\n/* SimpleApp.scala */\nimport org.apache.spark.sql.SparkSession",
+        "document_id": "SPARK-01"
+      },
+      {
+        "label": "S4",
+        "chunk_id": "SPARK-01-phtml-c0011",
+        "text": "scala> linesWithSpark.count()\nres8: Long = 15\n\nscala> linesWithSpark.count()\nres9: Long = 15\n\nIt may seem silly to use Spark to explore and cache a 100-line text file. The interesting part is that these same functions can be used on very large data sets, even when they are striped across tens or hundreds of nodes. You can also do this interactively by connecting bin/spark-shell to a cluster, as described in the RDD programming guide.\n\nSelf-Contained Applications\n\nSuppose we wish to write a self-contained application using the Spark API. We will walk through a simple application in Scala (with sbt), Java (with Maven), and Python (pip).\n\nNow we will show how to write an application using the Python API (PySpark).\n\nIf you are building a packaged PySpark application or library you can add it to your setup.py file as:\n\ninstall_requires=[\n'pyspark==4.0.1'\n]\n\nAs an example, we’ll create a simple Spark application, SimpleApp.py:",
+        "document_id": "SPARK-01"
+      },
+      {
+        "label": "S5",
+        "chunk_id": "SPARK-01-phtml-c0020",
+        "text": "System.out.println(\"Lines with a: \" + numAs + \", lines with b: \" + numBs);\n\nspark.stop();\n}\n}\n\nThis program just counts the number of lines containing ‘a’ and the number containing ‘b’ in the Spark README. Note that you’ll need to replace YOUR_SPARK_HOME with the location where Spark is installed. Unlike the earlier examples with the Spark shell, which initializes its own SparkSession, we initialize a SparkSession as part of the program.\n\nTo build the program, we also write a Maven pom.xml file that lists Spark as a dependency. Note that Spark artifacts are tagged with a Scala version.",
+        "document_id": "SPARK-01"
+      }
+    ]
+  },
+  "a4f9e14d9cf2ea3a": {
+    "id": "Q04",
+    "question": "Quelle est la différence entre un Dataset et un DataFrame dans Spark ?",
+    "model": "openai/gpt-oss-120b",
+    "answer": "**Différence principale**\n\n- **Dataset** : c’est une collection distribuée d’éléments qui peut être fortement typée. Il apporte les avantages des RDD (typage fort, fonctions lambda) tout en bénéficiant du moteur d’exécution optimisé de Spark SQL. Un Dataset peut être construit à partir d’objets JVM et manipulé avec des transformations fonctionnelles (map, flatMap, filter, …). L’API Dataset n’est disponible qu’en Scala et Java (pas en Python) [S1].\n\n- **DataFrame** : c’est un Dataset organisé en colonnes nommées, comparable à une table relationnelle ou à un *data frame* de R/Python. En Scala/Java, un DataFrame n’est qu’un alias du type `Dataset[Row]` ; il représente donc un Dataset dont chaque ligne est un `Row`. L’API DataFrame est exposée dans tous les langages (Python, Scala, Java, R) [S2].  \n\n**En résumé** : un DataFrame est un cas particulier de Dataset (un `Dataset[Row]` avec des colonnes nommées), tandis que le Dataset général peut contenir tout type d’objet JVM et offrir un typage fort.",
+    "sources": [
+      {
+        "label": "S1",
+        "chunk_id": "SPARK-02-phtml-c0003",
+        "text": "Datasets and DataFrames\n\nA Dataset is a distributed collection of data. Dataset is a new interface added in Spark 1.6 that provides the benefits of RDDs (strong typing, ability to use powerful lambda functions) with the benefits of Spark SQL’s optimized execution engine. A Dataset can be constructed from JVM objects and then manipulated using functional transformations (map, flatMap, filter, etc.). The Dataset API is available in Scala and Java. Python does not have the support for the Dataset API. But due to Python’s dynamic nature, many of the benefits of the Dataset API are already available (i.e. you can access the field of a row by name naturally row.columnName). The case for R is similar.",
+        "document_id": "SPARK-02"
+      },
+      {
+        "label": "S2",
+        "chunk_id": "SPARK-02-phtml-c0004",
+        "text": "A DataFrame is a Dataset organized into named columns. It is conceptually equivalent to a table in a relational database or a data frame in R/Python, but with richer optimizations under the hood. DataFrames can be constructed from a wide array of sources such as: structured data files, tables in Hive, external databases, or existing RDDs. The DataFrame API is available in Python, Scala, Java and R. In Scala and Java, a DataFrame is represented by a Dataset of Rows. In the Scala API, DataFrame is simply a type alias of Dataset[Row]. While, in Java API, users need to use Dataset<Row> to represent a DataFrame.\n\nThroughout this document, we will often refer to Scala/Java Datasets of Rows as DataFrames.",
+        "document_id": "SPARK-02"
+      },
+      {
+        "label": "S3",
+        "chunk_id": "SPARK-01-phtml-c0004",
+        "text": "./bin/spark-shell\n\nSpark’s primary abstraction is a distributed collection of items called a Dataset. Datasets can be created from Hadoop InputFormats (such as HDFS files) or by transforming other Datasets. Let’s make a new Dataset from the text of the README file in the Spark source directory:\n\nscala> val textFile = spark.read.textFile(\"README.md\")\ntextFile: org.apache.spark.sql.Dataset[String] = [value: string]\n\nYou can get values from Dataset directly, by calling some actions, or transform the Dataset to get a new one. For more details, please read the API doc.\n\nscala> textFile.count() // Number of items in this Dataset\nres0: Long = 126 // May be different from yours as README.md will change over time, similar to other outputs\n\nscala> textFile.first() // First item in this Dataset\nres1: String = # Apache Spark",
+        "document_id": "SPARK-01"
+      },
+      {
+        "label": "S4",
+        "chunk_id": "SPARK-01-phtml-c0002",
+        "text": "Interactive Analysis with the Spark Shell\n\nBasics\n\nSpark’s shell provides a simple way to learn the API, as well as a powerful tool to analyze data interactively. It is available in either Scala (which runs on the Java VM and is thus a good way to use existing Java libraries) or Python. Start it by running the following in the Spark directory:\n\n./bin/pyspark\n\nOr if PySpark is installed with pip in your current environment:\n\npyspark\n\nSpark’s primary abstraction is a distributed collection of items called a Dataset. Datasets can be created from Hadoop InputFormats (such as HDFS files) or by transforming other Datasets. Due to Python’s dynamic nature, we don’t need the Dataset to be strongly-typed in Python. As a result, all Datasets in Python are Dataset[Row], and we call it DataFrame to be consistent with the data frame concept in Pandas and R. Let’s make a new DataFrame from the text of the README file in the Spark source directory:",
+        "document_id": "SPARK-01"
+      },
+      {
+        "label": "S5",
+        "chunk_id": "SPARK-02-phtml-c0001",
+        "text": "Spark SQL, DataFrames and Datasets Guide\n\nSpark SQL is a Spark module for structured data processing. Unlike the basic Spark RDD API, the interfaces provided by Spark SQL provide Spark with more information about the structure of both the data and the computation being performed. Internally, Spark SQL uses this extra information to perform extra optimizations. There are several ways to interact with Spark SQL including SQL and the Dataset API. When computing a result, the same execution engine is used, independent of which API/language you are using to express the computation. This unification means that developers can easily switch back and forth between different APIs based on which provides the most natural way to express a given transformation.\n\nAll of the examples on this page use sample data included in the Spark distribution and can be run in the spark-shell, pyspark shell, or sparkR shell.\n\nSQL",
+        "document_id": "SPARK-02"
+      }
+    ]
+  },
+  "e996796f3e96d4a2": {
+    "id": "Q07",
+    "question": "How can I force a broadcast join with a hint in Spark SQL?",
+    "model": "openai/gpt-oss-120b",
+    "answer": "You can force Spark to use a broadcast join by applying the **BROADCAST** hint to the side that should be broadcast.\n\n**DataFrame / Dataset API**\n\n```scala\nval src      = spark.table(\"src\")\nval records  = spark.table(\"records\")\n\n// Apply the broadcast hint to the “records” table\nval result = src.join(records.hint(\"broadcast\"), \"key\")\nresult.show()\n```\n\nThe call to `hint(\"broadcast\")` tells Spark to prioritize a broadcast‑hash (or broadcast‑nested‑loop) join for `records`, even if its size exceeds the automatic broadcast threshold [S2].\n\n**SQL API**\n\n```sql\nSELECT /*+ BROADCAST(r) */ *\nFROM records r\nJOIN src s\nON r.key = s.key\n```\n\nThe optimizer comment `/*+ BROADCAST(r) */` marks table `r` (the `records` table) as the build side of a broadcast join [S2].\n\n**Notes**\n\n* The broadcast hint is one of the join‑strategy hints (BROADCAST, MERGE, SHUFFLE_HASH, SHUFFLE_REPLICATE_NL) that Spark respects, and it is given the highest priority over other hints [S1][S3].\n* Even with the hint, Spark may fall back to another strategy if the hinted one cannot be applied to the specific join type [S3].\n\nSo, to force a broadcast join, add the `BROADCAST` hint either via `.hint(\"broadcast\")` in the DataFrame API or via the `/*+ BROADCAST(alias) */` comment in SQL.",
+    "sources": [
+      {
+        "label": "S1",
+        "chunk_id": "SPARK-04-phtml-c0011",
+        "text": "spark.sql.broadcastTimeout | 300 |\n\nTimeout in seconds for the broadcast wait time in broadcast joins\n\n| 1.3.0 |\n\nJoin Strategy Hints\n\nThe join strategy hints, namely BROADCAST, MERGE, SHUFFLE_HASH and SHUFFLE_REPLICATE_NL, instruct Spark to use the hinted strategy on each specified relation when joining them with another relation. For example, when the BROADCAST hint is used on table ‘t1’, broadcast join (either broadcast hash join or broadcast nested loop join depending on whether there is any equi-join key) with ‘t1’ as the build side will be prioritized by Spark even if the size of table ‘t1’ suggested by the statistics is above the configuration spark.sql.autoBroadcastJoinThreshold.",
+        "document_id": "SPARK-04"
+      },
+      {
+        "label": "S2",
+        "chunk_id": "SPARK-04-phtml-c0013",
+        "text": "spark.table(\"src\").join(spark.table(\"records\").hint(\"broadcast\"), \"key\").show();\n\nsrc <- sql(\"SELECT * FROM src\")\nrecords <- sql(\"SELECT * FROM records\")\nhead(join(src, hint(records, \"broadcast\"), src$key == records$key))\n\n-- We accept BROADCAST, BROADCASTJOIN and MAPJOIN for broadcast hint\nSELECT /*+ BROADCAST(r) */ * FROM records r JOIN src s ON r.key = s.key\n\nFor more details please refer to the documentation of Join Hints.\n\nAdaptive Query Execution\n\nAdaptive Query Execution (AQE) is an optimization technique in Spark SQL that makes use of the runtime statistics to choose the most efficient query execution plan, which is enabled by default since Apache Spark 3.2.0. Spark SQL can turn on and off AQE by spark.sql.adaptive.enabled as an umbrella configuration.",
+        "document_id": "SPARK-04"
+      },
+      {
+        "label": "S3",
+        "chunk_id": "SPARK-04-phtml-c0012",
+        "text": "When different join strategy hints are specified on both sides of a join, Spark prioritizes the BROADCAST hint over the MERGE hint over the SHUFFLE_HASH hint over the SHUFFLE_REPLICATE_NL hint. When both sides are specified with the BROADCAST hint or the SHUFFLE_HASH hint, Spark will pick the build side based on the join type and the sizes of the relations.\n\nNote that there is no guarantee that Spark will choose the join strategy specified in the hint since a specific strategy may not support all join types.\n\nspark.table(\"src\").join(spark.table(\"records\").hint(\"broadcast\"), \"key\").show()\n\nspark.table(\"src\").join(spark.table(\"records\").hint(\"broadcast\"), \"key\").show()\n\nspark.table(\"src\").join(spark.table(\"records\").hint(\"broadcast\"), \"key\").show();",
+        "document_id": "SPARK-04"
+      },
+      {
+        "label": "S4",
+        "chunk_id": "SPARK-04-phtml-c0010",
+        "text": "Optimizing the Join Strategy\n\nAutomatically Broadcasting Joins\n\nProperty Name | Default | Meaning | Since Version |\n\nspark.sql.autoBroadcastJoinThreshold | 10485760 (10 MB) | Configures the maximum size in bytes for a table that will be broadcast to all worker nodes when performing a join. By setting this value to -1, broadcasting can be disabled. | 1.1.0 |\n\nspark.sql.broadcastTimeout | 300 |\n\nTimeout in seconds for the broadcast wait time in broadcast joins\n\n| 1.3.0 |\n\nJoin Strategy Hints",
+        "document_id": "SPARK-04"
+      },
+      {
+        "label": "S5",
+        "chunk_id": "SPARK-04-phtml-c0020",
+        "text": "Property Name | Default | Meaning | Since Version |\n\nspark.sql.adaptive.autoBroadcastJoinThreshold | (none) | Configures the maximum size in bytes for a table that will be broadcast to all worker nodes when performing a join. By setting this value to -1, broadcasting can be disabled. The default value is the same as spark.sql.autoBroadcastJoinThreshold. Note that, this config is used only in adaptive framework. | 3.2.0 |\n\nspark.sql.adaptive.localShuffleReader.enabled | true | When true and spark.sql.adaptive.enabled is true, Spark tries to use local shuffle reader to read the shuffle data when the shuffle partitioning is not needed, for example, after converting sort-merge join to broadcast-hash join. | 3.0.0 |\n\nConverting sort-merge join to shuffled hash join",
+        "document_id": "SPARK-04"
+      }
+    ]
+  },
+  "cb29fc37029aa3d3": {
+    "id": "Q11",
+    "question": "How does Kafka replicate partitions and what is the set of in-sync replicas?",
+    "model": "openai/gpt-oss-120b",
+    "answer": "Kafka replicates each **topic partition** by assigning one broker to be the **leader** and one or more other brokers to be **followers**.  \nAll producers write only to the leader; the followers continuously pull the leader’s log entries and append them to their own logs so that the follower logs are identical to the leader’s log (same offsets and order) — the leader may temporarily have a few un‑replicated messages at the end of its log [S1].\n\nThe **in‑sync replica set (ISR)** is a dynamically‑maintained group of replicas that are caught‑up to the leader.  \nOnly replicas that are fully caught up belong to the ISR, and only members of this set are eligible to be elected as the new leader. A write to a partition is not considered committed until **all** replicas in the ISR have received the write [S2]. The ISR is stored in the cluster metadata and changes whenever a replica falls behind or catches up.  \n\nThus, Kafka’s replication works by leader‑to‑follower log copying, and the ISR is the current set of replicas that are synchronously up‑to‑date with the leader and can participate in leader election and commit acknowledgment.",
+    "sources": [
+      {
+        "label": "S1",
+        "chunk_id": "KAFKA-02-phtml-c0043",
+        "text": "The unit of replication is the topic partition. Under non-failure conditions, each partition in Kafka has a single leader and zero or more followers. The total number of replicas including the leader constitute the replication factor. All writes go to the leader of the partition, and reads can go to the leader or the followers of the partition. Typically, there are many more partitions than brokers and the leaders are evenly distributed among brokers. The logs on the followers are identical to the leader’s log–all have the same offsets and messages in the same order (though, of course, at any given time the leader may have a few as-yet unreplicated messages at the end of its log).\n\nFollowers consume messages from the leader just as a normal Kafka consumer would and apply them to their own log. Having the followers pull from the leader has the nice property of allowing the follower to naturally batch together log entries they are applying to their log.",
+        "document_id": "KAFKA-02"
+      },
+      {
+        "label": "S2",
+        "chunk_id": "KAFKA-02-phtml-c0054",
+        "text": "Kafka takes a slightly different approach to choosing its quorum set. Instead of majority vote, Kafka dynamically maintains a set of in-sync replicas (ISR) that are caught-up to the leader. Only members of this set are eligible for election as leader. A write to a Kafka partition is not considered committed until all in-sync replicas have received the write. This ISR set is persisted in the cluster metadata whenever it changes. Because of this, any replica in the ISR is eligible to be elected leader. This is an important factor for Kafka’s usage model where there are many partitions and ensuring leadership balance is important. With this ISR model and f+1 replicas, a Kafka topic can tolerate f failures without losing committed messages.",
+        "document_id": "KAFKA-02"
+      },
+      {
+        "label": "S3",
+        "chunk_id": "KAFKA-02-phtml-c0048",
+        "text": "The guarantee that Kafka offers is that a committed message will not be lost, as long as there is at least one in sync replica alive, at all times.\n\nKafka will remain available in the presence of node failures after a short fail-over period, but may not remain available in the presence of network partitions.\n\nReplicated Logs: Quorums, ISRs, and State Machines (Oh my!)\n\nAt its heart a Kafka partition is a replicated log. The replicated log is one of the most basic primitives in distributed data systems, and there are many approaches for implementing one. A replicated log can be used by other systems as a primitive for implementing other distributed systems in the state-machine style.",
+        "document_id": "KAFKA-02"
+      },
+      {
+        "label": "S4",
+        "chunk_id": "KAFKA-02-phtml-c0047",
+        "text": "This preference is controlled by the acks setting that the producer uses. Note that topics have a setting for the minimum number of in-sync replicas (min.insync.replicas) that is checked when the producer requests acknowledgment that a message has been written to the full set of in-sync replicas. If a less stringent acknowledgment is requested by the producer, then the message is committed asynchronously across the set of in-sync replicas if acks=0, or synchronously only on the leader if acks=1. Regardless of the acks setting, the messages will not be visible to the consumers until all the following conditions are met:\n\nThe messages are replicated to all the in-sync replicas.\n\nThe number of the in-sync replicas is no less than the min.insync.replicas setting.\n\nThe guarantee that Kafka offers is that a committed message will not be lost, as long as there is at least one in sync replica alive, at all times.",
+        "document_id": "KAFKA-02"
+      },
+      {
+        "label": "S5",
+        "chunk_id": "KAFKA-02-phtml-c0058",
+        "text": "Choose the first replica (not necessarily in the ISR) that comes back to life as the leader.\n\nThis is a simple tradeoff between availability and consistency. If we wait for replicas in the ISR, then we will remain unavailable as long as those replicas are down. If such replicas were destroyed or their data was lost, then we are permanently down. If, on the other hand, a non-in-sync replica comes back to life and we allow it to become leader, then its log becomes the source of truth even though it is not guaranteed to have every committed message. By default from version 0.11.0.0, Kafka chooses the first strategy and favor waiting for a consistent replica. This behavior can be changed using configuration property unclean.leader.election.enable, to support use cases where uptime is preferable to consistency.",
+        "document_id": "KAFKA-02"
+      }
+    ]
+  },
+  "84bdfed9f04072af": {
+    "id": "Q14",
+    "question": "How do I set default arguments such as retries for the tasks of an Airflow DAG?",
+    "model": "openai/gpt-oss-120b",
+    "answer": "To give every task in a DAG the same default settings (for example, a retry count), define a **default‑args dictionary** and pass it to the `DAG` object when you create the DAG.  \nAll operators instantiated inside that DAG will inherit the values unless you override them on the individual task.\n\n```python\nfrom datetime import timedelta\nfrom airflow.sdk import DAG\nfrom airflow.providers.standard.operators.bash import BashOperator\n\ndefault_args = {\n    \"depends_on_past\": False,\n    \"retries\": 1,                     # ← default number of retries\n    \"retry_delay\": timedelta(minutes=5),\n    # other optional defaults …\n}\n\nwith DAG(\n    dag_id=\"my_dag\",\n    default_args=default_args,\n    schedule_interval=\"@daily\",\n) as dag:\n\n    task1 = BashOperator(\n        task_id=\"task1\",\n        bash_command=\"echo hello\",\n    )\n    # task2, task3 … will also get retries=1 unless you set a different value\n```\n\nKey points from the documentation:\n\n* The `default_args` dictionary is supplied to the `DAG` constructor and “will get passed on to each operator”【S1】.  \n* You can still override a specific task’s arguments when you instantiate the operator, but the defaults apply automatically to all tasks in the DAG【S2】【S3】【S4】.  \n\nIf you are using the TaskFlow API (decorator‑based tasks), you can also set retries directly on the decorator, which works the same way for that single task:\n\n```python\nfrom airflow.decorators import task\n\n@task(retries=3)          # overrides the DAG‑wide default for this task\ndef my_task():\n    ...\n```\n\nThis decorator approach is mentioned in the TaskFlow tutorial【S5】.  \n\nSo, to set defaults such as `retries` for all tasks, create a `default_args` dict with the desired values and pass it to the `DAG` when you instantiate it. Individual tasks can still override the defaults if needed.",
+    "sources": [
+      {
+        "label": "S1",
+        "chunk_id": "AIRFLOW-01-phtml-c0007",
+        "text": "For more details on how Python and Airflow handle modules, check out Modules Management.\n\nSetting Default Arguments\n\nWhen creating a DAG and its tasks, you can either pass arguments directly to each task or define a set of default parameters in a dictionary. The latter approach is usually more efficient and cleaner.\n\nairflow/example_dags/tutorial.py[source]\n\n# These args will get passed on to each operator\n# You can override them on a per-task basis during operator initialization\ndefault_args={\n\"depends_on_past\": False,\n\"retries\": 1,\n\"retry_delay\": timedelta(minutes=5),\n# 'queue': 'bash_queue',\n# 'pool': 'backfill',\n# 'priority_weight': 10,\n# 'end_date': datetime(2016, 1, 1),\n# 'wait_for_downstream': False,\n# 'execution_timeout': timedelta(seconds=300),",
+        "document_id": "AIRFLOW-01"
+      },
+      {
+        "label": "S2",
+        "chunk_id": "AIRFLOW-01-phtml-c0019",
+        "text": "# The DAG object; we'll need this to instantiate a DAG\nfrom airflow.sdk import DAG\nwith DAG(\n\"tutorial\",\n# These args will get passed on to each operator\n# You can override them on a per-task basis during operator initialization\ndefault_args={\n\"depends_on_past\": False,\n\"retries\": 1,\n\"retry_delay\": timedelta(minutes=5),\n# 'queue': 'bash_queue',\n# 'pool': 'backfill',\n# 'priority_weight': 10,\n# 'end_date': datetime(2016, 1, 1),\n# 'wait_for_downstream': False,\n# 'execution_timeout': timedelta(seconds=300),\n# 'on_failure_callback': some_function, # or list of functions\n# 'on_success_callback': some_other_function, # or list of functions\n# 'on_retry_callback': another_function,",
+        "document_id": "AIRFLOW-01"
+      },
+      {
+        "label": "S3",
+        "chunk_id": "AIRFLOW-01-phtml-c0009",
+        "text": "Creating a DAG\n\nNext, we’ll need to create a DAG object to house our tasks. We’ll provide a unique identifier for the DAG, known as the dag_id, and specify the default arguments we just defined. We’ll also set a schedule for our DAG to run every day.\n\nairflow/example_dags/tutorial.py[source]\n\nwith DAG(\n\"tutorial\",\n# These args will get passed on to each operator\n# You can override them on a per-task basis during operator initialization\ndefault_args={\n\"depends_on_past\": False,\n\"retries\": 1,\n\"retry_delay\": timedelta(minutes=5),\n# 'queue': 'bash_queue',\n# 'pool': 'backfill',\n# 'priority_weight': 10,\n# 'end_date': datetime(2016, 1, 1),\n# 'wait_for_downstream': False,\n# 'execution_timeout': timedelta(seconds=300),",
+        "document_id": "AIRFLOW-01"
+      },
+      {
+        "label": "S4",
+        "chunk_id": "AIRFLOW-01-phtml-c0002",
+        "text": "# Operators; we need this to operate!\nfrom airflow.providers.standard.operators.bash import BashOperator\n\n# The DAG object; we'll need this to instantiate a DAG\nfrom airflow.sdk import DAG\nwith DAG(\n\"tutorial\",\n# These args will get passed on to each operator\n# You can override them on a per-task basis during operator initialization\ndefault_args={\n\"depends_on_past\": False,\n\"retries\": 1,\n\"retry_delay\": timedelta(minutes=5),\n# 'queue': 'bash_queue',\n# 'pool': 'backfill',\n# 'priority_weight': 10,\n# 'end_date': datetime(2016, 1, 1),\n# 'wait_for_downstream': False,\n# 'execution_timeout': timedelta(seconds=300),\n# 'on_failure_callback': some_function,",
+        "document_id": "AIRFLOW-01"
+      },
+      {
+        "label": "S5",
+        "chunk_id": "AIRFLOW-02-phtml-c0015",
+        "text": "Airflow still uses XComs and builds a dependency graph — it’s just abstracted away so you can focus on your business logic.\n\nHow XComs Work\n\nTaskFlow return values are stored as XComs automatically. These values can be inspected in the UI under the “XCom” tab. Manual xcom_pull() is still possible for traditional operators.\n\nError Handling and Retries\n\nYou can easily configure retries for your tasks using decorators. For example, you can set a maximum number of retries directly in the task decorator:\n\n@task(retries=3)\ndef my_task(): ...\n\nThis helps ensure that transient failures do not lead to task failure.\n\nTask Parameterization\n\nYou can reuse decorated tasks in multiple DAGs and override parameters like task_id or retries.\n\nstart = add_task.override(task_id=\"start\")(1, 2)\n\nYou can even import decorated tasks from a shared module.\n\nWhat to Explore Next",
+        "document_id": "AIRFLOW-02"
+      }
+    ]
+  },
+  "215a8371c8e3c96e": {
+    "id": "Q18",
+    "question": "Comment les tâches TaskFlow échangent-elles des données avec XCom ?",
+    "model": "openai/gpt-oss-120b",
+    "answer": "Les tâches décorées avec **@task** du TaskFlow n’ont plus besoin d’appeler explicitement `xcom_push` ou `xcom_pull`.  \nLorsque la fonction d’une tâche se termine, sa valeur de retour est automatiquement sérialisée et enregistrée comme XCom ; la tâche suivante reçoit cette valeur en la récupérant depuis l’XCom créé en arrière‑plan [S1].  \n\n- **Valeur unique** : si la fonction renvoie un objet (par ex. un dictionnaire), cet objet entier est stocké dans un seul XCom et peut être récupéré tel quel par la tâche suivante [S2].  \n- **Sortie multiple** : en décorant la fonction avec `@task(multiple_outputs=True)`, chaque clé du dictionnaire retourné est découpée en XCom distincts ; chaque clé devient ainsi une entrée XCom individuelle, ce qui facilite l’accès à des valeurs précises en aval [S2].  \n\nCes XCom sont créés et gérés automatiquement par Airflow, mais il reste possible de les consulter dans l’interface (onglet “XCom”) ou de les récupérer manuellement avec `xcom_pull` si besoin [S4].  \n\nEn résumé, les échanges de données entre les tâches TaskFlow se font via les valeurs de retour qui sont automatiquement transformées en XComs (soit un XCom unique, soit plusieurs XComs lorsqu’on utilise `multiple_outputs=True`).",
+    "sources": [
+      {
+        "label": "S1",
+        "chunk_id": "AIRFLOW-02-phtml-c0007",
+        "text": "airflow/example_dags/tutorial_taskflow_api.py[source]\n\n@task()\ndef extract():\n\"\"\"\n#### Extract task\nA simple Extract task to get data ready for the rest of the data\npipeline. In this case, getting data is simulated by reading from a\nhardcoded JSON string.\n\"\"\"\ndata_string = '{\"1001\": 301.27, \"1002\": 433.21, \"1003\": 502.22}'\n\norder_data_dict = json.loads(data_string)\nreturn order_data_dict\n\nThe function’s return value is passed to the next task — no manual use of XComs required. Under the hood, TaskFlow uses XComs to manage data passing automatically, abstracting away the complexity of manual XCom management from the previous methods. You’ll define transform and load tasks using the same pattern.",
+        "document_id": "AIRFLOW-02"
+      },
+      {
+        "label": "S2",
+        "chunk_id": "AIRFLOW-02-phtml-c0008",
+        "text": "Notice the use of @task(multiple_outputs=True) above — this tells Airflow that the function returns a dictionary of values that should be split into individual XComs. Each key in the returned dictionary becomes its own XCom entry, which makes it easy to reference specific values in downstream tasks. If you omit multiple_outputs=True, the entire dictionary is stored as a single XCom instead, and must be accessed as a whole.\n\nStep 3: Build the Flow\n\nOnce the tasks are defined, you can build the pipeline by simply calling them like Python functions. Airflow uses this functional invocation to set task dependencies and manage data passing.\n\nairflow/example_dags/tutorial_taskflow_api.py[source]\n\norder_data = extract()\norder_summary = transform(order_data)\nload(order_summary[\"total_order_value\"])\n\nThat’s it! Airflow knows how to schedule and orchestrate your pipeline from this code alone.\n\nRunning Your DAG",
+        "document_id": "AIRFLOW-02"
+      },
+      {
+        "label": "S3",
+        "chunk_id": "AIRFLOW-02-phtml-c0011",
+        "text": "with DAG(\ndag_id=\"legacy_etl_pipeline\",\nschedule=None,\nstart_date=pendulum.datetime(2021, 1, 1, tz=\"UTC\"),\ncatchup=False,\ntags=[\"example\"],\n) as dag:\nextract_task = PythonOperator(task_id=\"extract\", python_callable=extract)\ntransform_task = PythonOperator(task_id=\"transform\", python_callable=transform)\nload_task = PythonOperator(task_id=\"load\", python_callable=load)\n\nextract_task >> transform_task >> load_task\n\nNote\n\nThis version produces the same result as the TaskFlow API example, but requires explicit management of XComs and task dependencies.\n\nThe Taskflow Way\n\nUsing TaskFlow, all of this is handled automatically.\n\nairflow/example_dags/tutorial_taskflow_api.py[source]\n\nimport json\n\nimport pendulum",
+        "document_id": "AIRFLOW-02"
+      },
+      {
+        "label": "S4",
+        "chunk_id": "AIRFLOW-02-phtml-c0015",
+        "text": "Airflow still uses XComs and builds a dependency graph — it’s just abstracted away so you can focus on your business logic.\n\nHow XComs Work\n\nTaskFlow return values are stored as XComs automatically. These values can be inspected in the UI under the “XCom” tab. Manual xcom_pull() is still possible for traditional operators.\n\nError Handling and Retries\n\nYou can easily configure retries for your tasks using decorators. For example, you can set a maximum number of retries directly in the task decorator:\n\n@task(retries=3)\ndef my_task(): ...\n\nThis helps ensure that transient failures do not lead to task failure.\n\nTask Parameterization\n\nYou can reuse decorated tasks in multiple DAGs and override parameters like task_id or retries.\n\nstart = add_task.override(task_id=\"start\")(1, 2)\n\nYou can even import decorated tasks from a shared module.\n\nWhat to Explore Next",
+        "document_id": "AIRFLOW-02"
+      },
+      {
+        "label": "S5",
+        "chunk_id": "AIRFLOW-02-phtml-c0012",
+        "text": "airflow/example_dags/tutorial_taskflow_api.py[source]\n\nimport json\n\nimport pendulum\n\nfrom airflow.sdk import dag, task\n@dag(\nschedule=None,\nstart_date=pendulum.datetime(2021, 1, 1, tz=\"UTC\"),\ncatchup=False,\ntags=[\"example\"],\n)\ndef tutorial_taskflow_api():\n\"\"\"\n### TaskFlow API Tutorial Documentation\nThis is a simple data pipeline example which demonstrates the use of\nthe TaskFlow API using three simple tasks for Extract, Transform, and Load.\nDocumentation that goes along with the Airflow TaskFlow API tutorial is\nlocated\n[here](https://airflow.apache.org/docs/apache-airflow/stable/tutorial_taskflow_api.html)\n\"\"\"\n@task()\ndef extract():\n\"\"\"\n#### Extract task\nA simple Extract task to get data ready for the rest of the data\npipeline.",
+        "document_id": "AIRFLOW-02"
+      }
+    ]
+  },
+  "665be004114298b8": {
+    "id": "Q21",
+    "question": "What is a left outer join?",
+    "model": "openai/gpt-oss-120b",
+    "answer": "A left outer join is a join operation in which every row from the table placed on the left side of the join operator is guaranteed to appear in the result at least once. Rows from the right‑hand table are included only when they match a left‑hand row on the join condition; if a left‑hand row has no matching right‑hand row, the result still contains that left row but the columns from the right table are filled with NULL values. This “preserves” all rows of the left table while optionally extending them with matching data from the right table【S1】.",
+    "sources": [
+      {
+        "label": "S1",
+        "chunk_id": "POSTGRES-02-phtml-c0006",
+        "text": "SELECT *\nFROM weather LEFT OUTER JOIN cities ON weather.city = cities.name;\n\ncity | temp_lo | temp_hi | prcp | date | name | location\n---------------+---------+---------+------+------------+---------------+-----------\nHayward | 37 | 54 | | 1994-11-29 | |\nSan Francisco | 46 | 50 | 0.25 | 1994-11-27 | San Francisco | (-194,53)\nSan Francisco | 43 | 57 | 0 | 1994-11-29 | San Francisco | (-194,53)\n(3 rows)\n\nThis query is called a left outer join because the table mentioned on the left of the join operator will have each of its rows in the output at least once, whereas the table on the right will only have those rows output that match some row of the left table. When outputting a left-table row for which there is no right-table match, empty (null) values are substituted for the right-table columns.",
+        "document_id": "POSTGRES-02"
+      },
+      {
+        "label": "S2",
+        "chunk_id": "POSTGRES-04-phtml-c0023",
+        "text": "When dealing with outer joins, you might see join plan nodes with both “Join Filter” and plain “Filter” conditions attached. Join Filter conditions come from the outer join's ON clause, so a row that fails the Join Filter condition could still get emitted as a null-extended row. But a plain Filter condition is applied after the outer-join rules and so acts to remove rows unconditionally. In an inner join there is no semantic difference between these types of filters.\n\nIf we change the query's selectivity a bit, we might get a very different join plan:\n\nEXPLAIN SELECT *\nFROM tenk1 t1, tenk2 t2\nWHERE t1.unique1 < 100 AND t1.unique2 = t2.unique2;",
+        "document_id": "POSTGRES-04"
+      },
+      {
+        "label": "S3",
+        "chunk_id": "ARCH-02-phtml-c0250",
+        "text": "Support for joins hasn’t been developed for the Python SDK yet.\n\nSupport for joins hasn’t been developed for the Go SDK yet.\n\nPCollection<Row> joined = transactions.apply(\nJoin.innerJoin(reviews).on(\nFieldsEqual\n.left(\"userId\", \"productId\")\n.right(\"reviewUserId\", \"reviewProductId\")));\n\nIn addition to inner joins, the Join transform supports full outer joins, left outer joins, and right outer joins.\n\nComplex joins",
+        "document_id": "ARCH-02"
+      },
+      {
+        "label": "S4",
+        "chunk_id": "ARCH-02-phtml-c0251",
+        "text": "In addition to inner joins, the Join transform supports full outer joins, left outer joins, and right outer joins.\n\nComplex joins\n\nWhile most joins tend to be binary joins - joining two inputs together - sometimes you have more than two input streams that all need to be joined on a common key. The CoGroup transform allows joining multiple PCollections together based on equality of schema fields. Each PCollection can be marked as required or optional in the final join record, providing a generalization of outer joins to joins with greater than two input PCollections. The output can optionally be expanded - providing individual joined records, as in the Join transform. The output can also be processed in unexpanded format - providing the join key along with Iterables of all records from each input that matched that key.\n\nSupport for joins hasn’t been developed for the Python SDK yet.\n\nSupport for joins hasn’t been developed for the Go SDK yet.\n\nFiltering events",
+        "document_id": "ARCH-02"
+      },
+      {
+        "label": "S5",
+        "chunk_id": "POSTGRES-02-phtml-c0008",
+        "text": "city | low | high | city | low | high\n---------------+-----+------+---------------+-----+------\nSan Francisco | 43 | 57 | San Francisco | 46 | 50\nHayward | 37 | 54 | San Francisco | 46 | 50\n(2 rows)\n\nHere we have relabeled the weather table as w1 and w2 to be able to distinguish the left and right side of the join. You can also use these kinds of aliases in other queries to save some typing, e.g.:\n\nSELECT *\nFROM weather w JOIN cities c ON w.city = c.name;\n\nYou will encounter this style of abbreviating quite frequently.\n\n[4] This is only a conceptual model. The join is usually performed in a more efficient manner than actually comparing each possible pair of rows, but this is invisible to the user.",
+        "document_id": "POSTGRES-02"
+      }
+    ]
+  },
+  "fdd81c579c711e90": {
+    "id": "Q24",
+    "question": "À quoi servent les points de sauvegarde (SAVEPOINT) dans une transaction ?",
+    "model": "openai/gpt-oss-120b",
+    "answer": "Les points de sauvegarde ( SAVEPOINT ) servent à **décomposer une transaction en sous‑étapes contrôlables**.  \n\n* Après avoir créé un savepoint avec `SAVEPOINT`, on peut, si besoin, annuler uniquement les modifications effectuées depuis ce point grâce à `ROLLBACK TO`.  \n* Les changements antérieurs au savepoint restent conservés, ce qui permet de « garder » une partie de la transaction tout en « rejetant » le reste [S1].  \n* Un savepoint reste défini après un rollback, on peut donc y revenir plusieurs fois, ou le libérer (`RELEASE`) pour libérer les ressources [S1].  \n* En cas d’erreur qui met la transaction en état aborté, le seul moyen de reprendre le contrôle sans tout annuler est d’utiliser `ROLLBACK TO` sur un savepoint [S2].  \n\nAinsi, les savepoints offrent une granularité fine : ils permettent de **sélectionner, annuler ou valider partiellement** les opérations d’une transaction avant le `COMMIT` final.",
+    "sources": [
+      {
+        "label": "S1",
+        "chunk_id": "POSTGRES-03-phtml-c0007",
+        "text": "Note\n\nSome client libraries issue BEGIN and COMMIT commands automatically, so that you might get the effect of transaction blocks without asking. Check the documentation for the interface you are using.\n\nIt's possible to control the statements in a transaction in a more granular fashion through the use of savepoints. Savepoints allow you to selectively discard parts of the transaction, while committing the rest. After defining a savepoint with SAVEPOINT, you can if needed roll back to the savepoint with ROLLBACK TO. All the transaction's database changes between defining the savepoint and rolling back to it are discarded, but changes earlier than the savepoint are kept.\n\nAfter rolling back to a savepoint, it continues to be defined, so you can roll back to it several times. Conversely, if you are sure you won't need to roll back to a particular savepoint again, it can be released, so the system can free some resources. Keep in mind that either releasing or rolling back to a savepoint will automatically release all savepoints that were defined after it.",
+        "document_id": "POSTGRES-03"
+      },
+      {
+        "label": "S2",
+        "chunk_id": "POSTGRES-03-phtml-c0009",
+        "text": "This example is, of course, oversimplified, but there's a lot of control possible in a transaction block through the use of savepoints. Moreover, ROLLBACK TO is the only way to regain control of a transaction block that was put in aborted state by the system due to an error, short of rolling it back completely and starting again.",
+        "document_id": "POSTGRES-03"
+      },
+      {
+        "label": "S3",
+        "chunk_id": "POSTGRES-03-phtml-c0001",
+        "text": "3.4. Transactions\n\nTransactions are a fundamental concept of all database systems. The essential point of a transaction is that it bundles multiple steps into a single, all-or-nothing operation. The intermediate states between the steps are not visible to other concurrent transactions, and if some failure occurs that prevents the transaction from completing, then none of the steps affect the database at all.\n\nFor example, consider a bank database that contains balances for various customer accounts, as well as total deposit balances for branches. Suppose that we want to record a payment of $100.00 from Alice's account to Bob's account. Simplifying outrageously, the SQL commands for this might look like:",
+        "document_id": "POSTGRES-03"
+      },
+      {
+        "label": "S4",
+        "chunk_id": "POSTGRES-03-phtml-c0008",
+        "text": "All this is happening within the transaction block, so none of it is visible to other database sessions. When and if you commit the transaction block, the committed actions become visible as a unit to other sessions, while the rolled-back actions never become visible at all.\n\nRemembering the bank database, suppose we debit $100.00 from Alice's account, and credit Bob's account, only to find later that we should have credited Wally's account. We could do it using savepoints like this:\n\nBEGIN;\nUPDATE accounts SET balance = balance - 100.00\nWHERE name = 'Alice';\nSAVEPOINT my_savepoint;\nUPDATE accounts SET balance = balance + 100.00\nWHERE name = 'Bob';\n-- oops ... forget that and use Wally's account\nROLLBACK TO my_savepoint;\nUPDATE accounts SET balance = balance + 100.00\nWHERE name = 'Wally';\nCOMMIT;",
+        "document_id": "POSTGRES-03"
+      },
+      {
+        "label": "S5",
+        "chunk_id": "ARCH-01-phtml-c0006",
+        "text": "Azure Data Factory est la plateforme qui résout ces scénarios de données. Il s’agit du service ETL et d’intégration de données basés sur le cloud qui vous permet de créer des flux de travail pilotés par les données pour orchestrer le déplacement des données et transformer des données à grande échelle. À l’aide de Azure Data Factory, vous pouvez créer et planifier des workflows pilotés par les données (appelés pipelines) qui peuvent ingérer des données à partir de magasins de données disparates. Vous pouvez créer des processus ETL complexes qui transforment les données visuellement avec des flux de données ou à l’aide de services de calcul tels que Azure HDInsight Hadoop, Azure Databricks et Azure SQL Database.\n\nEn outre, vous pouvez publier vos données transformées dans des magasins de données tels que Azure Synapse Analytics pour que les applications de business intelligence les consomment. En fin de compte, grâce à Azure Data Factory, les données brutes peuvent être organisées en magasins de données significatifs et lacs de données pour de meilleures décisions commerciales.",
+        "document_id": "ARCH-01"
+      }
+    ]
+  },
+  "f316bb521826b744": {
+    "id": "Q28",
+    "question": "How do list comprehensions work in Python?",
+    "model": "openai/gpt-oss-120b",
+    "answer": "List comprehensions are a compact syntax for building new lists from existing iterables.\n\n* **Basic form** – a list comprehension consists of an expression followed by one or more `for` clauses, optionally followed by an `if` clause that filters items. The expression is evaluated for each element produced by the `for` loop(s) and the results are collected into a new list [S4].\n\n* **Simple example** – applying a function to every element of a sequence:\n\n```python\n[abs(x) for x in vec]          # → [4, 2, 0, 2, 4]\n```\n\n* **Using a method on each element**:\n\n```python\n[fruit.strip() for fruit in freshfruit]\n# → ['banana', 'loganberry', 'passion fruit']\n```\n\n* **Creating tuples** – the expression can be any valid Python expression, such as a tuple:\n\n```python\n[(x, x**2) for x in range(6)]\n# → [(0, 0), (1, 1), (2, 4), (3, 9), (4, 16), (5, 25)]\n```\n\n* **Filtering with a condition** – an optional `if` clause can restrict which items are included:\n\n```python\n[a for a in 'abracadabra' if a not in 'abc']\n# → {'r', 'd'}  (shown as a set comprehension, but the same syntax works for lists)\n```\n\n* **Nested comprehensions** – you can place additional `for` clauses (or even another comprehension) to handle multi‑dimensional data. For example, flattening a list of lists uses two `for` clauses:\n\n```python\n[num for row in matrix for num in row]\n# → a flat list of all numbers in the matrix\n```\n\n* **Complex expressions** – the leading expression may call functions or use formatting:\n\n```python\n[str(round(pi, i)) for i in range(1, 6)]\n# → ['3.1', '3.14', '3.142', '3.1416', '3.14159']\n```\n\nIn summary, a list comprehension evaluates an expression for each item produced by its `for` loop(s), optionally filters with `if`, and returns the collection of results as a new list. This syntax makes list construction concise and readable [S1][S2][S4].",
+    "sources": [
+      {
+        "label": "S1",
+        "chunk_id": "PYTHON-01-phtml-c0008",
+        "text": ">>> from collections import deque\n>>> queue = deque([\"Eric\", \"John\", \"Michael\"])\n>>> queue.append(\"Terry\") # Terry arrives\n>>> queue.append(\"Graham\") # Graham arrives\n>>> queue.popleft() # The first to arrive now leaves\n'Eric'\n>>> queue.popleft() # The second to arrive now leaves\n'John'\n>>> queue # Remaining queue in order of arrival\ndeque(['Michael', 'Terry', 'Graham'])\n\n5.1.3. Listes en compréhension\n\nLes listes en compréhension fournissent un moyen de construire des listes de manière très concise. Une application classique consiste à construire une liste dont les éléments sont les résultats d'une opération appliquée à chaque élément d'une autre séquence ; une autre consiste à créer une sous-séquence des éléments respectant une condition donnée.\n\nPar exemple, supposons que l'on veuille créer une liste de carrés, comme :",
+        "document_id": "PYTHON-01"
+      },
+      {
+        "label": "S2",
+        "chunk_id": "PYTHON-01-phtml-c0013",
+        "text": "2,3], [4,5,6], [7,8,9]]\n>>> [num for elem in vec for num in elem]\n[1, 2, 3, 4, 5, 6, 7, 8, 9]\n\nLes listes en compréhension peuvent contenir des expressions complexes et des fonctions imbriquées :\n\n>>> from math import pi\n>>> [str(round(pi, i)) for i in range(1, 6)]\n['3.1', '3.14', '3.142', '3.1416', '3.14159']\n\n5.1.4. Listes en compréhensions imbriquées\n\nLa première expression dans une liste en compréhension peut être n'importe quelle expression, y compris une autre liste en compréhension.\n\nVoyez l'exemple suivant d'une matrice de 3 par 4, implémentée sous la forme de 3 listes de 4 éléments :\n\n>>> matrix = [\n... [1, 2, 3, 4],\n... [5, 6, 7, 8],\n... [9, 10, 11, 12],\n... ]\n\nCette compréhension de liste transpose les lignes et les colonnes :",
+        "document_id": "PYTHON-01"
+      },
+      {
+        "label": "S3",
+        "chunk_id": "PYTHON-02-phtml-c0016",
+        "text": "Patterns can be arbitrarily nested. For example, if we have a short list of Points, with __match_args__ added, we could match it like this:\n\nclass Point:\n__match_args__ = ('x', 'y')\ndef __init__(self, x, y):\nself.x = x\nself.y = y\n\nmatch points:\ncase []:\nprint(\"No points\")\ncase [Point(0, 0)]:\nprint(\"The origin\")\ncase [Point(x, y)]:\nprint(f\"Single point {x}, {y}\")\ncase [Point(0, y1), Point(0, y2)]:\nprint(f\"Two on the Y axis at {y1}, {y2}\")\ncase _:\nprint(\"Something else\")",
+        "document_id": "PYTHON-02"
+      },
+      {
+        "label": "S4",
+        "chunk_id": "PYTHON-01-phtml-c0012",
+        "text": "2, 4]\n>>> # apply a function to all the elements\n>>> [abs(x) for x in vec]\n[4, 2, 0, 2, 4]\n>>> # call a method on each element\n>>> freshfruit = [' banana', ' loganberry ', 'passion fruit ']\n>>> [weapon.strip() for weapon in freshfruit]\n['banana', 'loganberry', 'passion fruit']\n>>> # create a list of 2-tuples like (number, square)\n>>> [(x, x**2) for x in range(6)]\n[(0, 0), (1, 1), (2, 4), (3, 9), (4, 16), (5, 25)]\n>>> # the tuple must be parenthesized, otherwise an error is raised\n>>> [x, x**2 for x in range(6)]\nFile \"<stdin>\", line 1\n[x, x**2 for x in range(6)]\n^^^^^^^\nSyntaxError: did you forget parentheses around the comprehension target?\n>>> # flatten a list using a listcomp with two 'for'\n>>> vec = [[1,",
+        "document_id": "PYTHON-01"
+      },
+      {
+        "label": "S5",
+        "chunk_id": "PYTHON-01-phtml-c0025",
+        "text": ">>> a = {x for x in 'abracadabra' if x not in 'abc'}\n>>> a\n{'r', 'd'}\n\n5.5. Dictionnaires\n\nAnother useful data type built into Python is the dictionary (see Les types de correspondances — dict). Dictionaries are sometimes found in other languages as \"associative memories\" or \"associative arrays\". Unlike sequences, which are indexed by a range of numbers, dictionaries are indexed by keys, which can be any immutable type; strings and numbers can always be keys. Tuples can be used as keys if they contain only strings, numbers, or tuples; if a tuple contains any mutable object either directly or indirectly, it cannot be used as a key. You can't use lists as keys, since lists can be modified in place using index assignments, slice assignments, or methods like append() and extend().",
+        "document_id": "PYTHON-01"
+      }
+    ]
+  },
+  "971730e0782e9dab": {
+    "id": "Q31",
+    "question": "What are positional-only parameters in a Python function definition?",
+    "model": "openai/gpt-oss-120b",
+    "answer": "Positional‑only parameters are function parameters that **must be supplied by position**; they cannot be passed using a keyword argument.  \n\nIn a function definition they are placed **before a “/” marker**. The “/” tells the interpreter that all parameters to its left are positional‑only, while parameters after it may be positional‑or‑keyword (or, after a “*”, keyword‑only) 【S1】.  \n\nWhen a caller tries to give a positional‑only parameter as a keyword, Python raises a `TypeError` 【S3】. For example:\n\n```python\ndef pos_only_arg(arg, /):\n    print(arg)\n\npos_only_arg(1)          # OK – passed positionally\npos_only_arg(arg=1)      # TypeError: positional‑only argument passed as keyword\n```\n\nThus, positional‑only parameters are a way to restrict how arguments can be supplied, improving readability and sometimes performance, and they are identified by the “/” separator in the function signature【S1】.",
+    "sources": [
+      {
+        "label": "S1",
+        "chunk_id": "PYTHON-02-phtml-c0034",
+        "text": "4.8.3. Paramètres spéciaux\n\nPar défaut, les arguments peuvent être passés à une fonction Python par position, ou explicitement en les nommant. Pour la lisibilité et la performance, il est logique de restreindre la façon dont les arguments peuvent être transmis afin qu'un développeur n'ait qu'à regarder la définition de la fonction pour déterminer si les éléments sont transmis par position seule, par position ou nommé, ou seulement nommé.\n\nVoici à quoi ressemble une définition de fonction :\n\ndef f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):\n----------- ---------- ----------\n| | |\n| Positional or keyword |\n| - Keyword only\n-- Positional only\n\noù / et * sont facultatifs. S'ils sont utilisés, ces symboles indiquent par quel type de paramètre un argument peut être transmis à la fonction : position seule, position ou nommé, et seulement nommé. Les paramètres par mot-clé sont aussi appelés paramètres nommés.",
+        "document_id": "PYTHON-02"
+      },
+      {
+        "label": "S2",
+        "chunk_id": "PYTHON-02-phtml-c0036",
+        "text": "Les paramètres qui suivent le / peuvent être positionnels-ou-nommés ou nommés-uniquement.\n\n4.8.3.3. Arguments nommés uniquement\n\nPour marquer les paramètres comme uniquement nommés, indiquant que les paramètres doivent être passés avec l'argument comme mot-clé, placez un * dans la liste des arguments juste avant le premier paramètre uniquement nommé.\n\n4.8.3.4. Exemples de fonctions\n\nConsidérons l'exemple suivant de définitions de fonctions en portant une attention particulière aux marqueurs / et * :\n\n>>> def standard_arg(arg):\n... print(arg)\n...\n>>> def pos_only_arg(arg, /):\n... print(arg)\n...\n>>> def kwd_only_arg(*, arg):\n... print(arg)\n...\n>>> def combined_example(pos_only, /, standard, *, kwd_only):\n... print(pos_only, standard, kwd_only)",
+        "document_id": "PYTHON-02"
+      },
+      {
+        "label": "S3",
+        "chunk_id": "PYTHON-02-phtml-c0037",
+        "text": "La première définition de fonction, standard_arg, la forme la plus familière, n'impose aucune restriction sur la convention d'appel et les arguments peuvent être passés par position ou nommés :\n\n>>> standard_arg(2)\n2\n\n>>> standard_arg(arg=2)\n2\n\nLa deuxième fonction pos_only_arg restreint le passage aux seuls arguments par position car il y a un / dans la définition de fonction :\n\n>>> pos_only_arg(1)\n1\n\n>>> pos_only_arg(arg=1)\nTraceback (most recent call last):\nFile \"<stdin>\", line 1, in <module>\nTypeError: pos_only_arg() got some positional-only arguments passed as keyword arguments: 'arg'\n\nLa troisième fonction kwd_only_args n'autorise que les arguments nommés comme l'indique le * dans la définition de fonction :",
+        "document_id": "PYTHON-02"
+      },
+      {
+        "label": "S4",
+        "chunk_id": "PYTHON-02-phtml-c0040",
+        "text": "Mais en utilisant / (arguments positionnels seulement), c'est possible puisqu'il permet d'utiliser name comme argument positionnel et 'name' comme mot-clé dans les arguments nommés :\n\n>>> def foo(name, /, **kwds):\n... return 'name' in kwds\n...\n>>> foo(1, **{'name': 2})\nTrue\n\nEn d'autres termes, les noms des paramètres seulement positionnels peuvent être utilisés sans ambiguïté dans **kwds.\n\n4.8.3.5. Récapitulatif\n\nLe cas d'utilisation détermine les paramètres à utiliser dans la définition de fonction :\n\ndef f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):\n\nQuelques conseils :",
+        "document_id": "PYTHON-02"
+      },
+      {
+        "label": "S5",
+        "chunk_id": "PYTHON-02-phtml-c0039",
+        "text": ">>> combined_example(1, standard=2, kwd_only=3)\n1 2 3\n\n>>> combined_example(pos_only=1, standard=2, kwd_only=3)\nTraceback (most recent call last):\nFile \"<stdin>\", line 1, in <module>\nTypeError: combined_example() got some positional-only arguments passed as keyword arguments: 'pos_only'\n\nEnfin, considérons cette définition de fonction qui a une collision potentielle entre l'argument positionnel name et **kwds qui a name comme mot-clé :\n\ndef foo(name, **kwds):\nreturn 'name' in kwds\n\nIl n'y a pas d'appel possible qui renvoie True car le mot-clé 'name' est toujours lié au premier paramètre. Par exemple :\n\n>>> foo(1, **{'name': 2})\nTraceback (most recent call last):\nFile \"<stdin>\", line 1, in <module>\nTypeError: foo() got multiple values for argument 'name'\n>>>",
+        "document_id": "PYTHON-02"
+      }
+    ]
+  },
+  "cced07b6be1ae9bc": {
+    "id": "Q35",
+    "question": "Comment fonctionne le fenêtrage (windowing) dans Apache Beam ?",
+    "model": "openai/gpt-oss-120b",
+    "answer": "Le fenêtrage (windowing) dans Apache Beam consiste à regrouper les éléments d’une PCollection selon leur horodatage afin de pouvoir les traiter par « fenêtres » temporelles ou logiques.\n\n**1. Application d’une fenêtre**  \nOn utilise la transformation `WindowInto` (ou son équivalent `Window.<T>into`) pour découper la collection en fenêtres :  \n\n* **Fenêtres fixes** – chaque élément est placé dans une fenêtre de durée constante (ex. 60 s) :  \n\n```yaml\ntype: WindowInto\nwindowing:\n  type: fixed\n  size: 60s\n```  \n\n* **Fenêtres glissantes** – chaque élément peut appartenir à plusieurs fenêtres qui se chevauchent. On indique la longueur de chaque fenêtre et l’intervalle de démarrage d’une nouvelle fenêtre :  \n\n```java\nPCollection<String> slidingWindowedItems = items.apply(\n    Window.<String>into(SlidingWindows.of(Duration.standardSeconds(30))\n                                   .every(Duration.standardSeconds(5))));\n```\n\nou en Python :  \n\n```python\nsliding_windowed_items = (\n    items | 'window' >> beam.WindowInto(window.SlidingWindows(30, 5)))\n```  \n\n[S5]\n\n**2. Accès à la fenêtre depuis un DoFn**  \nDans le code de traitement, on récupère la fenêtre à laquelle appartient chaque élément en déclarant un paramètre spécial `WindowParam` (ou `beam.DoFn.WindowParam`). Si l’élément se trouve dans plusieurs fenêtres (cas des SlidingWindows), la méthode `processElement`/`process` sera invoquée une fois par fenêtre :  \n\n```java\npublic void processElement(@Element String word, IntervalWindow window) { … }\n```\n\n```python\ndef process(self, element, window=beam.DoFn.WindowParam):\n    # accès à la fenêtre, par ex. window.end.micros\n    …\n```  \n\n[S1][S2]\n\n**3. Gestion des déclencheurs (triggers) et des pans**  \nLorsque des déclencheurs sont utilisés, Beam fournit un objet `PaneInfo` qui indique si le résultat correspond à un tirage précoce, à temps ou tardif, ainsi que le numéro du pan et s’il s’agit du premier ou du dernier tirage. Ce paramètre s’ajoute de la même façon :  \n\n```java\npublic void processElement(@Element String word, PaneInfo paneInfo) { … }\n```\n\n```python\ndef process(self, element, pane_info=beam.DoFn.PaneInfoParam):\n    # pane_info.is_first, pane_info.timing, …\n    …\n```  \n\n[S3]\n\n**Résumé du fonctionnement**  \n\n1. **Définir le type de fenêtre** (fixe, glissante, etc.) avec `WindowInto`.  \n2. **Attribuer chaque élément** à la ou les fenêtres correspondantes selon son horodatage.  \n3. **Traiter les éléments** : le DoFn reçoit le paramètre `WindowParam` (et éventuellement `PaneInfoParam`) pour connaître la fenêtre courante et le contexte de déclenchement.  \n4. **Déclencheurs et pans** permettent de contrôler quand les résultats d’une fenêtre sont émis (premier tirage, tirages tardifs, etc.).  \n\nAinsi, le fenêtrage d’Apache Beam repose sur la découpe temporelle des flux, l’accès explicite à la fenêtre dans le code de traitement, et la possibilité de gérer plusieurs fenêtres et tirs grâce aux déclencheurs et à `PaneInfo`.",
+    "sources": [
+      {
+        "label": "S1",
+        "chunk_id": "ARCH-02-phtml-c0167",
+        "text": "Window: To access the window an input element falls into, add a beam.Window parameter before the element. If an element falls in multiple windows (for example, this will happen when using SlidingWindows), then the ProcessElement method will be invoked multiple time for the element, once for each window. Since beam.Window is an interface it’s possible to type assert to the concrete implementation of the window. For example, when fixed windows are being used, the window is of type window.IntervalWindow.\n\nWindow: To access the window an input element falls into, add a pardo.windowParam() to the context argument. If an element falls in multiple windows (for example, this will happen when using SlidingWindows), then the function will be invoked multiple time for the element, once for each window.\n\n.of(new DoFn<String, String>() {\npublic void processElement(@Element String word, IntervalWindow window) {\n}})\n\nimport apache_beam as beam\n\nclass ProcessRecord(beam.DoFn):",
+        "document_id": "ARCH-02"
+      },
+      {
+        "label": "S2",
+        "chunk_id": "ARCH-02-phtml-c0168",
+        "text": "import apache_beam as beam\n\nclass ProcessRecord(beam.DoFn):\n\ndef process(self, element, window=beam.DoFn.WindowParam):\n# access window e.g. window.end.micros\npass\n\nfunc MyDoFn(w beam.Window, word string) string {\niw := w.(window.IntervalWindow)\n...\n}\n\npcoll.map(processWithWindow, { timestamp: pardo.windowParam() });\n\nPaneInfo: When triggers are used, Beam provides a PaneInfo object that contains information about the current firing. Using PaneInfo you can determine whether this is an early or a late firing, and how many times this window has already fired for this key.",
+        "document_id": "ARCH-02"
+      },
+      {
+        "label": "S3",
+        "chunk_id": "ARCH-02-phtml-c0170",
+        "text": ".of(new DoFn<String, String>() {\npublic void processElement(@Element String word, PaneInfo paneInfo) {\n}})\n\nimport apache_beam as beam\n\nclass ProcessRecord(beam.DoFn):\n\ndef process(self, element, pane_info=beam.DoFn.PaneInfoParam):\n# access pane info, e.g. pane_info.is_first, pane_info.is_last, pane_info.timing\npass\n\nfunc extractWordsFn(pn beam.PaneInfo, line string, emitWords func(string)) {\nif pn.Timing == typex.PaneEarly || pn.Timing == typex.PaneOnTime {\n// ... perform operation ...\n}\nif pn.Timing == typex.PaneLate {\n// ... perform operation ...\n}\nif pn.IsFirst {\n// ... perform operation ...\n}\nif pn.IsLast {\n// ... perform operation ...\n}",
+        "document_id": "ARCH-02"
+      },
+      {
+        "label": "S4",
+        "chunk_id": "ARCH-02-phtml-c0420",
+        "text": "func AddJoinDoFn(s beam.Scope, in beam.PCollection) beam.PCollection {\nreturn beam.ParDo(s, &joinDoFn{\nView: state.MakeValueState[*Event](\"view\"),\nClick: state.MakeValueState[*Event](\"click\"),\nMaxTimestampSeen: state.MakeCombiningState[int64, int64, int64](\"maxTimestampSeen\", func(a, b int64) int64 {\nif a > b {\nreturn a\n}\nreturn b\n}),\nGcTimer: timers.InEventTime(\"gcTimer\"),\n}, in)\n}\n\n11.5.2. Batching RPCs",
+        "document_id": "ARCH-02"
+      },
+      {
+        "label": "S5",
+        "chunk_id": "ARCH-02-phtml-c0288",
+        "text": "type: WindowInto\nwindowing:\ntype: fixed\nsize: 60s\n\n8.3.2. Sliding time windows\n\nThe following example code shows how to apply Window to divide a PCollection into sliding time windows. Each window is 30 seconds in length, and a new window begins every five seconds:\n\nPCollection<String> items = ...;\nPCollection<String> slidingWindowedItems = items.apply(\nWindow.<String>into(SlidingWindows.of(Duration.standardSeconds(30)).every(Duration.standardSeconds(5))));\n\nfrom apache_beam import window\nsliding_windowed_items = (\nitems | 'window' >> beam.WindowInto(window.SlidingWindows(30, 5)))\n\nslidingWindowedItems := beam.WindowInto(s,\nwindow.NewSlidingWindows(5*time.Second, 30*time.Second),\nitems)",
+        "document_id": "ARCH-02"
+      }
+    ]
+  },
+  "f4bffc1d6235a5f7": {
+    "id": "Q38",
+    "question": "How do I add a source transformation in a mapping data flow?",
+    "model": "openai/gpt-oss-120b",
+    "answer": "Dans un **flux de données de mappage** (Azure Data Factory) :\n\n1. Ouvrez le canevas du flux de données (créé depuis le volet *Ressources de fabrique*).  \n2. Dans le graphique du flux, cliquez sur **« Ajouter une source »** ; cela insère une nouvelle transformation de source sur le canevas.  \n3. Le panneau de configuration s’ouvre alors et vous pouvez préciser les paramètres du jeu de données source (type de connexion, requête, etc.).  \n\nEn résumé, pour ajouter une transformation source, il suffit de sélectionner **Ajouter une source** sur le graphique du flux de données, puis de configurer la source dans le panneau qui apparaît【S1】【S4】.",
+    "sources": [
+      {
+        "label": "S1",
+        "chunk_id": "ARCH-03-phtml-c0002",
+        "text": "Le flux de données de mappage fournit une expérience entièrement visuelle sans aucun codage. Vos flux de données sont exécutés sur les clusters d'exécution gérés par ADF pour un traitement de données étendu. Azure Data Factory gère toutes les traductions de code, l’optimisation des chemins et l’exécution de vos travaux de flux de données.\n\nPrise en main\n\nLes flux de données sont créés à partir du volet 'Ressources de fabrique', comme les pipelines et les jeux de données. Pour créer un data flow, sélectionnez le signe plus en regard de Factory Resources, puis sélectionnez Data Flow.\n\nCette action vous fait accéder au canevas du flux de données où vous pouvez créer votre logique de transformation. Sélectionnez Ajouter une source pour commencer à configurer votre transformation de la source. Pour plus d’informations, consultez Transformation de la source.\n\nCréation de flux de données",
+        "document_id": "ARCH-03"
+      },
+      {
+        "label": "S2",
+        "chunk_id": "ARCH-02-phtml-c0499",
+        "text": "input.apply(\nPythonExternalTransform.<PCollection<Row>, PCollection<Row>>from(\n\"apache_beam.dataframe.transforms.DataframeTransform\")\n.withKwarg(\"func\", PythonCallableSource.of(\"lambda df: df.groupby('a').sum()\"))\n.withKwarg(\"include_indexes\", true))\n\nUsing the External class\n\nMake sure you have any runtime environment dependencies (like the JRE) installed on your local machine (either directly on the local machine or available through a container). See the expansion service section for more details.\n\nNote: When including Python transforms from within a Java pipeline, all Python dependencies have to be included in the SDK harness container.\n\nStart up the expansion service for the SDK that is in the language of the transform you’re trying to consume, if not available.\n\nMake sure the transform you are trying to use is available and can be used by the expansion service.",
+        "document_id": "ARCH-02"
+      },
+      {
+        "label": "S3",
+        "chunk_id": "ARCH-02-phtml-c0006",
+        "text": "Use IOs to write the final, transformed PCollection(s) to an external source.\n\nRun the pipeline using the designated Pipeline Runner.\n\nWhen you run your Beam driver program, the Pipeline Runner that you designate constructs a workflow graph of your pipeline based on the PCollection objects you’ve created and transforms that you’ve applied. That graph is then executed using the appropriate distributed processing back-end, becoming an asynchronous “job” (or equivalent) on that back-end.\n\n2. Creating a pipeline\n\nThe Pipeline abstraction encapsulates all the data and steps in your data processing task. Your Beam driver program typically starts by constructing a Pipeline Pipeline Pipeline object, and then using that object as the basis for creating the pipeline’s data sets as PCollections and its operations as Transforms.",
+        "document_id": "ARCH-02"
+      },
+      {
+        "label": "S4",
+        "chunk_id": "ARCH-03-phtml-c0003",
+        "text": "Création de flux de données\n\nLe flux de données de mappage a un canevas de création unique conçu pour faciliter la création de logique de transformation. Le canevas de flux de données est divisé en trois parties : la barre supérieure, le graphe et le panneau de configuration.\n\nGraphe\n\nLe graphe affiche le flux de transformation. Il montre la traçabilité des données sources à mesure qu’elles sont transmises à un ou plusieurs récepteurs. Les destinations (sinks) peuvent être n’importe quelle source de données où vous souhaitez transférer les résultats de vos données transformées. Pour ajouter une nouvelle source, sélectionnez Ajouter une source. Pour ajouter une nouvelle transformation, sélectionnez le signe plus (+) situé dans la partie inférieure droite d’une transformation existante. Apprenez à gérer le graphique des flux de données.\n\nPanneau de configuration",
+        "document_id": "ARCH-03"
+      },
+      {
+        "label": "S5",
+        "chunk_id": "ARCH-02-phtml-c0496",
+        "text": "beam:transform:org.apache.beam:parquet_write:v1\n\nA transform offered with Apache Beam that reads from Kafka with metadata.\n\nbeam:transform:org.apache.beam:kafka_read_with_metadata:v1\n\nA transform developed by organization abc.org that reads from data store MyDatastore.\n\nbeam:transform:org.abc:mydatastore_read:v1\n\n13.2. Using cross-language transforms\n\nDepending on the SDK language of the pipeline, you can use a high-level SDK-wrapper class, or a low-level transform class to access a cross-language transform.\n\n13.2.1. Using cross-language transforms in a Java pipeline",
+        "document_id": "ARCH-02"
+      }
+    ]
+  }
+}

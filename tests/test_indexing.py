@@ -6,6 +6,7 @@ import numpy as np
 
 from de_rag_assistant.indexing import (
     create_faiss_index,
+    encode_passages,
     load_faiss_index,
     save_faiss_index,
 )
@@ -44,6 +45,21 @@ class IndexingTests(unittest.TestCase):
         self.assertEqual(loaded.chunks[1]["metadata"]["language"], "en")
         self.assertEqual(int(positions[0][0]), 0)
         self.assertAlmostEqual(float(scores[0][0]), 0.9, places=5)
+
+    def test_refuses_passages_longer_than_the_model_limit(self):
+        class FakeModel:
+            max_seq_length = 4
+
+            def tokenizer(self, text):
+                return {"input_ids": text.split()}
+
+            def encode(self, texts, **kwargs):
+                return np.ones((len(texts), 2), dtype=np.float32) / np.sqrt(2)
+
+        with self.assertRaisesRegex(ValueError, "1 segments dépassent"):
+            encode_passages(FakeModel(), "intfloat/multilingual-e5-small", ["un deux", "un deux trois quatre"])
+        vectors = encode_passages(FakeModel(), "test-model", ["un deux trois quatre"])
+        self.assertEqual(vectors.shape, (1, 2))
 
     def test_index_rejects_non_normalized_vectors(self):
         with self.assertRaises(ValueError):

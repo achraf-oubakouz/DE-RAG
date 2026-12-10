@@ -11,7 +11,13 @@ import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-DEFAULT_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+# Choix justifié par l'évaluation (docs/evaluation.md) : multilingue, 512 jetons, CPU.
+DEFAULT_MODEL = "intfloat/multilingual-e5-small"
+# Préfixes attendus par les modèles entraînés avec instructions (famille E5).
+_MODEL_PREFIXES = {
+    "intfloat/multilingual-e5-small": ("query: ", "passage: "),
+    "intfloat/multilingual-e5-base": ("query: ", "passage: "),
+}
 DEFAULT_CHUNKS_PATH = Path("data/processed/chunks.json")
 DEFAULT_INDEX_DIR = Path("data/index")
 _INDEX_FILENAME = "chunks.faiss"
@@ -26,6 +32,43 @@ class LoadedIndex:
     index: faiss.Index
     chunks: list[dict[str, Any]]
     model_name: str
+    query_prefix: str = ""
+
+
+def model_prefixes(model_name: str) -> tuple[str, str]:
+    """Préfixes (question, passage) que le modèle attend devant le texte encodé."""
+    return _MODEL_PREFIXES.get(model_name, ("", ""))
+
+
+def encode_passages(
+    model: SentenceTransformer,
+    model_name: str,
+    texts: Sequence[str],
+    batch_size: int = 32,
+    show_progress_bar: bool = False,
+    allow_truncation: bool = False,
+) -> np.ndarray:
+    """Encode des passages après avoir vérifié qu'aucun ne dépasse la limite du modèle.
+
+    Un passage trop long serait tronqué en silence : la fin ne serait jamais retrouvée.
+    """
+    _, passage_prefix = model_prefixes(model_name)
+    inputs = [passage_prefix + text for text in texts]
+    limit = model.max_seq_length
+    lengths = [len(model.tokenizer(text)["input_ids"]) for text in inputs]
+    too_long = sum(length > limit for length in lengths)
+    if too_long and not allow_truncation:
+        raise ValueError(
+            f"{too_long} segments dépassent la limite de {limit} jetons du modèle {model_name}; "
+            "réduisez la taille des segments"
+        )
+    return model.encode(
+        inputs,
+        batch_size=batch_size,
+        convert_to_numpy=True,
+        normalize_embeddings=True,
+        show_progress_bar=show_progress_bar,
+    )
 
 
 def _validate_chunks(chunks: Any) -> list[dict[str, Any]]:
@@ -88,9 +131,12 @@ def save_faiss_index(
     index_dir.mkdir(parents=True, exist_ok=True)
     faiss.write_index(index, str(index_dir / _INDEX_FILENAME))
 
+    query_prefix, passage_prefix = model_prefixes(model_name)
     metadata = {
         "schema_version": _SCHEMA_VERSION,
         "model_name": model_name,
+        "query_prefix": query_prefix,
+        "passage_prefix": passage_prefix,
         "metric": "inner_product",
         "vectors_normalized": True,
         "embedding_dimension": index.d,
@@ -124,7 +170,10 @@ def load_faiss_index(index_dir: Path = DEFAULT_INDEX_DIR) -> LoadedIndex:
     model_name = metadata.get("model_name")
     if not isinstance(model_name, str) or not model_name:
         raise ValueError("Nom du modèle d'embeddings manquant dans les métadonnées")
-    return LoadedIndex(index=index, chunks=chunks, model_name=model_name)
+    query_prefix = metadata.get("query_prefix", "")
+    if not isinstance(query_prefix, str):
+        raise ValueError("Préfixe de question invalide dans les métadonnées")
+    return LoadedIndex(index=index, chunks=chunks, model_name=model_name, query_prefix=query_prefix)
 
 
 def build_index(
@@ -138,12 +187,8 @@ def build_index(
         raise ValueError("batch_size doit être supérieur à zéro")
     chunks = load_chunks(chunks_path)
     model = SentenceTransformer(model_name, device="cpu")
-    embeddings = model.encode(
-        [chunk["text"] for chunk in chunks],
-        batch_size=batch_size,
-        convert_to_numpy=True,
-        normalize_embeddings=True,
-        show_progress_bar=True,
+    embeddings = encode_passages(
+        model, model_name, [chunk["text"] for chunk in chunks], batch_size, show_progress_bar=True
     )
     index = create_faiss_index(embeddings)
     save_faiss_index(index, chunks, model_name, index_dir)

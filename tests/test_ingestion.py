@@ -6,7 +6,12 @@ from pathlib import Path
 
 import pymupdf
 
-from de_rag_assistant.ingestion import ingest_manifest, save_documents
+from de_rag_assistant.ingestion import (
+    ingest_corpus,
+    ingest_internal_directory,
+    ingest_manifest,
+    save_documents,
+)
 
 
 class IngestionTests(unittest.TestCase):
@@ -72,6 +77,56 @@ class IngestionTests(unittest.TestCase):
         self.assertNotIn("Prev Up", document.pages[0].text)
         self.assertNotIn("#", document.pages[0].text)
         self.assertIsNone(document.pages[0].page_number)
+
+    def test_html_inline_elements_stay_on_their_line(self):
+        html_path = self.root / "data" / "raw" / "html" / "inline.html"
+        html_path.write_text(
+            "<html><body><main><!-- commentaire caché -->"
+            "<p>Appelez <code>list.<span>append</span>(x)</code> pour ajouter\n   un élément.</p>"
+            "<ul><li>Premier</li><li>Second</li></ul>"
+            "<pre>ligne 1\n    ligne 2</pre><button>Copier</button></main></body></html>",
+            encoding="utf-8",
+            newline="\n",
+        )
+        self._write_manifest([{
+            "document_id": "HTML-02", "title": "Inline", "subject": "Python", "language": "fr",
+            "format": "HTML", "source_url": "https://example.com", "local_path": r"data\raw\html\inline.html",
+        }])
+
+        [document] = ingest_manifest(self.manifest_path)
+        text = document.pages[0].text
+
+        self.assertIn("Appelez list.append(x) pour ajouter un élément.", text)
+        self.assertRegex(text, r"Premier\s*\n\s*Second")
+        self.assertIn("ligne 1\n    ligne 2", text)
+        self.assertNotIn("commentaire", text)
+        self.assertNotIn("Copier", text)
+
+    def test_loads_internal_documents_with_llamaindex(self):
+        internal = self.root / "data" / "raw" / "internal"
+        internal.mkdir(parents=True)
+        (internal / "guide-equipe.md").write_text(
+            "# Guide de l'équipe data\n\nLes pipelines sont relus avant la mise en production.",
+            encoding="utf-8",
+        )
+        (internal / "notes.txt").write_text("The batch jobs run every night.", encoding="utf-8")
+        (internal / "ignored.csv").write_text("a,b", encoding="utf-8")
+
+        documents = ingest_internal_directory(internal)
+
+        by_id = {document.metadata["document_id"]: document for document in documents}
+        self.assertEqual(set(by_id), {"INTERNE-GUIDE-EQUIPE", "INTERNE-NOTES"})
+        guide = by_id["INTERNE-GUIDE-EQUIPE"]
+        self.assertEqual(guide.metadata["title"], "Guide de l'équipe data")
+        self.assertEqual(guide.metadata["language"], "fr")
+        self.assertEqual(guide.metadata["format"], "MD")
+        self.assertIn("relus avant la mise en production", guide.pages[0].text)
+        self.assertEqual(by_id["INTERNE-NOTES"].metadata["language"], "en")
+
+    def test_corpus_without_internal_directory_is_the_manifest(self):
+        self._write_manifest([])
+
+        self.assertEqual(ingest_corpus(self.manifest_path, self.root / "absent"), [])
 
     def test_extracts_pdf_text_with_one_based_page_numbers(self):
         pdf_path = self.root / "data" / "raw" / "pdf" / "sample.pdf"
