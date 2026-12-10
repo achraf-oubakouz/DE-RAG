@@ -11,7 +11,7 @@
 </head>
 <body>
   <div class="workspace">
-    <aside class="sidebar" aria-label="Espace de recherche">
+    <aside id="research-sidebar" class="sidebar" aria-label="Espace de recherche">
       <a class="brand" href="/" aria-label="DataLoom, accueil">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" fill="none">
@@ -73,7 +73,7 @@
 
     <main class="main">
       <header class="topbar">
-        <div class="breadcrumb"><span>DataLoom</span><span class="crumb-separator">/</span><strong>Assistant</strong></div>
+        <div class="breadcrumb"><button id="sidebar-toggle" type="button" aria-controls="research-sidebar" aria-expanded="true" aria-label="Masquer le menu" title="Masquer le menu"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M8 4v12"/></svg></button><span>DataLoom</span><span class="crumb-separator">/</span><strong>Assistant</strong></div>
         <div class="topbar-meta">
           <span class="language-badge">FR <i></i> EN</span>
           <span class="topbar-divider"></span>
@@ -84,7 +84,7 @@
       <div class="content">
         <section class="welcome" aria-labelledby="welcome-title">
           <div class="eyebrow"><span class="eyebrow-line"></span> VOTRE ASSISTANT DATA</div>
-          <h1 id="welcome-title">La connaissance,<br><span>sans le bruit.</span></h1>
+          <h1 id="welcome-title">Assistant RAG pour<br><span>l’ingénierie des données</span></h1>
           <p>Posez une question technique. Explorez votre corpus en français ou en anglais et retrouvez chaque réponse à sa source.</p>
         </section>
 
@@ -181,67 +181,6 @@
       </div>
     </main>
 
-    <aside class="insights" aria-label="Informations sur le corpus">
-      <div class="insights-heading">
-        <span class="insights-overline">VOTRE ESPACE</span>
-        <span class="insights-menu" aria-hidden="true">···</span>
-      </div>
-      <section class="corpus-card">
-        <div class="corpus-visual">
-          <div class="visual-orbit orbit-one"></div>
-          <div class="visual-orbit orbit-two"></div>
-          <div class="visual-center">
-            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M10 11h20v18H10zM15 16h10M15 20h10M15 24h6" /><circle cx="30" cy="11" r="3" /></svg>
-          </div>
-          <span class="visual-node node-one"></span><span class="visual-node node-two"></span><span class="visual-node node-three"></span>
-        </div>
-        <div class="corpus-summary">
-          <span class="corpus-kicker">BASE DOCUMENTAIRE</span>
-          <h2>Ingénierie<br>des données</h2>
-          <p>Une sélection de références pour vos questions techniques.</p>
-        </div>
-        <div class="corpus-stats">
-          <div><strong id="stat-documents">—</strong><span>documents</span></div>
-          <i></i>
-          <div><strong id="stat-passages">—</strong><span>passages indexés</span></div>
-        </div>
-        <div class="corpus-languages">
-          <span>LANGUES</span>
-          <div>
-            <svg class="flag flag-fr" viewBox="0 0 30 20" role="img" aria-label="Drapeau français">
-              <rect width="10" height="20" fill="#002395"/>
-              <rect x="10" width="10" height="20" fill="#fff"/>
-              <rect x="20" width="10" height="20" fill="#ed2939"/>
-            </svg>
-            Français
-            <svg class="flag flag-en" viewBox="0 0 60 30" role="img" aria-label="Drapeau du Royaume-Uni">
-              <path fill="#012169" d="M0 0h60v30H0z"/>
-              <path stroke="#fff" stroke-width="6" d="m0 0 60 30M60 0 0 30"/>
-              <path stroke="#c8102e" stroke-width="2.5" d="m0 0 60 30M60 0 0 30"/>
-              <path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/>
-              <path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/>
-            </svg>
-            English
-          </div>
-        </div>
-      </section>
-
-      <section class="how-it-works">
-        <span class="insights-overline">COMMENT ÇA MARCHE</span>
-        <ol>
-          <li><span>01</span><div><strong>Recherche ciblée</strong><p>Les passages pertinents sont retrouvés dans vos documents.</p></div></li>
-          <li><span>02</span><div><strong>Réponse documentée</strong><p>Chaque source citée renvoie à sa référence d’origine.</p></div></li>
-        </ol>
-      </section>
-
-      <div class="privacy-card">
-        <span class="privacy-icon" aria-hidden="true">
-          <svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 16 5v4.2c0 3.8-2.6 6.6-6 8.3-3.4-1.7-6-4.5-6-8.3V5zM7.5 9.8l1.7 1.7 3.5-3.7" /></svg>
-        </span>
-        <div><strong>Recherche sur votre ordinateur</strong><p>La génération transmet la question et les passages retenus à Groq.</p></div>
-      </div>
-      <div class="insights-footer"><span class="footer-pulse"></span> INDEX PRÊT À CONSULTER</div>
-    </aside>
   </div>
   <script src="/app.js" defer></script>
 </body>

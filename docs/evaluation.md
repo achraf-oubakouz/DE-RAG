@@ -181,6 +181,43 @@ passages bilingues et les passages surtout composés de code : les 81 % sont une
 pourrait être réduite en demandant au modèle de ne citer que le passage qui
 contient l'affirmation.
 
+## Vérification des réponses et choix du mode par défaut
+
+Le vérificateur facultatif effectue une seconde lecture du brouillon et des
+passages déjà retrouvés. Pour conserver une affirmation, il demande au modèle
+un extrait justificatif et contrôle que cet extrait figure dans le passage
+indiqué. Un extrait authentique peut toutefois être mal interprété.
+
+Chaque comparaison porte sur **le même brouillon et les mêmes passages**.
+Le critère est la proportion de réponses entièrement correctes : la réponse
+doit traiter toute la question dans sa langue, avec des affirmations exactes
+et étayées. Une abstention est correcte si les sources ne permettent pas de
+répondre. Une réponse partiellement correcte reste hors du numérateur.
+
+| Expérience | Sans vérification | Avec vérification | Changements de note |
+|---|---:|---:|---|
+| Pilote sur 12 brouillons déjà examinés | 6/12 (50 %) | 8/12 (66,7 %) | 2 améliorations, aucune régression |
+| 12 questions inédites, critères fixés avant génération | 11/12 (91,7 %) | 8/12 (66,7 %) | Aucune amélioration, 3 régressions |
+
+Dans le pilote, la vérification a supprimé une généralisation sur les répliques
+Kafka (Q11) et un exemple incompatible avec la version d’Airflow (Q14).
+Ces questions avaient déjà guidé le développement. [Résultats du pilote](../data/eval/results/verifier_pilot.json)
+
+Le second essai comprenait six questions en français et six en anglais, dont
+deux sans réponse dans le corpus. Les réponses ont été examinées par paires
+présentées dans un ordre aléatoire. Sur F02, la vérification a conservé l’effet
+de `break` mais retiré l’explication du cas normal prévue dans le corrigé.
+Sur F05, elle a basculé en anglais. Sur F10, elle a conservé la règle de
+jointure mais omis le résultat demandé : deux lignes. Même en acceptant F02,
+le score avec vérification serait de 9/12. Les deux abstentions étaient
+correctes dès le premier passage. [Questions et critères](../data/eval/verifier_fresh_questions.json) · [Résultats détaillés](../data/eval/results/verifier_fresh.json)
+
+**Décision : conserver la vérification désactivée par défaut.** Sur les questions
+inédites, elle a retiré des informations utiles et ajouté dix appels au modèle,
+avec une latence médiane supplémentaire de 2,3 secondes par réponse vérifiée.
+Ces deux petits échantillons ne suffisent pas à estimer le taux de réussite
+général. L’option `--verify` reste disponible dans la CLI pour les essais.
+
 ## Reproduire
 
 ```powershell

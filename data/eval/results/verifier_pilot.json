@@ -1,0 +1,702 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "protocol": "Verified saved drafts with their five original public passages; no retrieval or draft regeneration.",
+  "answers": {
+    "Q01": {
+      "draft_sha256": "add81bcff9c2e76cdfa264bbd55f33d6471f72edbed0070a2941482fca5b5b14",
+      "source_chunks": [
+        "SPARK-01-phtml-c0001",
+        "SPARK-01-phtml-c0002",
+        "SPARK-01-phtml-c0014",
+        "SPARK-01-phtml-c0011",
+        "SPARK-01-phtml-c0020"
+      ],
+      "answer": "Running ./bin/pyspark from the Spark installation directory launches the interactive PySpark shell. [S2]\n\nRunning pyspark when PySpark is installed with pip in the current environment launches the interactive PySpark shell. [S2]\n\nThe remaining details cannot be confirmed from the sources.",
+      "audit": {
+        "language": "en",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "Running ./bin/pyspark from the Spark installation directory launches the interactive PySpark shell.",
+            "source": "S2",
+            "quote": "Start it by running the following in the Spark directory:\n\n./bin/pyspark",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Running pyspark when PySpark is installed with pip in the current environment launches the interactive PySpark shell.",
+            "source": "S2",
+            "quote": "Or if PySpark is installed with pip in your current environment:\n\npyspark",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "These commands start the Python‑based interactive Spark shell.",
+            "source": "S2",
+            "quote": "Spark’s shell provides a simple way to learn the API, as well as a powerful tool to analyze data interactively. It is available in either Scala ... or Python. Start it by running the following in the Spark directory:\n\n./bin/pyspark\n\nOr if PySpark is installed with pip in your current environment:\n\npyspark",
+            "accepted": false
+          }
+        ]
+      },
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Both commands and their installation conditions are correct; the final caveat is redundant."
+    },
+    "Q04": {
+      "draft_sha256": "35d90454af7a1fef73f44bee42d42ff2a2b234dd600664ef1db71384ff4e78b9",
+      "source_chunks": [
+        "SPARK-02-phtml-c0003",
+        "SPARK-02-phtml-c0004",
+        "SPARK-01-phtml-c0004",
+        "SPARK-01-phtml-c0002",
+        "SPARK-02-phtml-c0001"
+      ],
+      "answer": "Un Dataset est une collection distribuée typée qui combine les avantages des RDD (typage fort, fonctions lambda) avec le moteur d’exécution optimisé de Spark SQL. [S1]\n\nUn Dataset peut être construit à partir d’objets JVM, manipulé avec des transformations fonctionnelles, et son API est disponible en Scala et Java mais pas en Python. [S1]\n\nUn DataFrame est un Dataset organisé en colonnes nommées. [S2]\n\nLes sources ne permettent pas de confirmer le reste.",
+      "audit": {
+        "language": "fr",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "Un Dataset est une collection distribuée typée qui combine les avantages des RDD (typage fort, fonctions lambda) avec le moteur d’exécution optimisé de Spark SQL.",
+            "source": "S1",
+            "quote": "A Dataset is a distributed collection of data. Dataset is a new interface added in Spark 1.6 that provides the benefits of RDDs (strong typing, ability to use powerful lambda functions) with the benefits of Spark SQL’s optimized execution engine.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Un Dataset peut être construit à partir d’objets JVM, manipulé avec des transformations fonctionnelles, et son API est disponible en Scala et Java mais pas en Python.",
+            "source": "S1",
+            "quote": "A Dataset can be constructed from JVM objects and then manipulated using functional transformations (map, flatMap, filter, etc.). The Dataset API is available in Scala and Java. Python does not have the support for the Dataset API.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Un DataFrame est un Dataset organisé en colonnes nommées.",
+            "source": "S2",
+            "quote": "A DataFrame is a Dataset organized into named columns.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "En Scala, un DataFrame est simplement un alias de type Dataset[Row] et représente une table relationnelle ou un data frame de R/Python avec des optimisations supplémentaires.",
+            "source": "S2",
+            "quote": "It is conceptually equivalent to a table in a relational database or a data frame in R/Python, but with richer optimizations under the hood. In Scala and Java, a DataFrame is represented by a Dataset of Rows. In the Scala API, DataFrame is simply a type alias of Dataset[Row].",
+            "accepted": false
+          },
+          {
+            "status": "supported",
+            "text": "L’API DataFrame est disponible en Python, Scala, Java et R, et on peut le créer à partir de fichiers structurés, de tables Hive, de bases externes ou d’un RDD existant.",
+            "source": "S2",
+            "quote": "The DataFrame API is available in Python, Scala, Java and R. DataFrames can be constructed from a wide array of sources such as: structured data files, tables in Hive, external databases, or existing RDDs.",
+            "accepted": false
+          },
+          {
+            "status": "insufficient",
+            "text": "Ainsi, un DataFrame est un cas particulier de Dataset : il s’agit d’un Dataset[Row] avec des colonnes nommées, tandis que le Dataset général peut contenir tout type d’objet JVM et offrir un typage fort."
+          }
+        ]
+      },
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Correctly contrasts the typed Dataset API with a Dataset of named columns. Some optional detail was lost."
+    },
+    "Q07": {
+      "draft_sha256": "e4188bbaeedb9c47648a385af401209589b6ba80a9f7b78217c70fc0dd5122e1",
+      "source_chunks": [
+        "SPARK-04-phtml-c0011",
+        "SPARK-04-phtml-c0013",
+        "SPARK-04-phtml-c0012",
+        "SPARK-04-phtml-c0010",
+        "SPARK-04-phtml-c0020"
+      ],
+      "answer": "Spark can use the BROADCAST join‑strategy hint to treat a side of a join as a broadcasted table. [S1]\n\nIn the DataFrame API you can add the hint with .hint(\"broadcast\") to the DataFrame before joining. [S2]\n\nIn Spark SQL you can place a comment‑style hint like /*+ BROADCAST(r) */ before a table alias to broadcast that table. [S2]\n\nWhen the BROADCAST hint is present Spark will prioritize a broadcast hash or broadcast nested‑loop join for that relation even if its size exceeds spark.sql.autoBroadcastJoinThreshold. [S1]\n\nThe hint is respected unless the chosen strategy cannot support the specific join type, in which case Spark may fall back to another plan. [S3]",
+      "audit": {
+        "language": "en",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "Spark can use the BROADCAST join‑strategy hint to treat a side of a join as a broadcasted table.",
+            "source": "S1",
+            "quote": "The join strategy hints, namely BROADCAST, MERGE, SHUFFLE_HASH and SHUFFLE_REPLICATE_NL, instruct Spark to use the hinted strategy on each specified relation when joining them with another relation.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "In the DataFrame API you can add the hint with .hint(\"broadcast\") to the DataFrame before joining.",
+            "source": "S2",
+            "quote": "spark.table(\"src\").join(spark.table(\"records\").hint(\"broadcast\"), \"key\").show();",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "In Spark SQL you can place a comment‑style hint like /*+ BROADCAST(r) */ before a table alias to broadcast that table.",
+            "source": "S2",
+            "quote": "SELECT /*+ BROADCAST(r) */ * FROM records r JOIN src s ON r.key = s.key",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "When the BROADCAST hint is present Spark will prioritize a broadcast hash or broadcast nested‑loop join for that relation even if its size exceeds spark.sql.autoBroadcastJoinThreshold.",
+            "source": "S1",
+            "quote": "broadcast join (either broadcast hash join or broadcast nested loop join depending on whether there is any equi-join key) with ‘t1’ as the build side will be prioritized by Spark even if the size of table ‘t1’ suggested by the statistics is above the configuration spark.sql.autoBroadcastJoinThreshold.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "The hint is respected unless the chosen strategy cannot support the specific join type, in which case Spark may fall back to another plan.",
+            "source": "S3",
+            "quote": "Note that there is no guarantee that Spark will choose the join strategy specified in the hint since a specific strategy may not support all join types.",
+            "accepted": true
+          }
+        ]
+      },
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Gives both hint forms, priority over the size threshold and the join-type exception."
+    },
+    "Q11": {
+      "draft_sha256": "2c53ad54adba38636ad1ee631f01300e781f7713d2a29f911bbad3974981a4c2",
+      "source_chunks": [
+        "KAFKA-02-phtml-c0043",
+        "KAFKA-02-phtml-c0054",
+        "KAFKA-02-phtml-c0048",
+        "KAFKA-02-phtml-c0047",
+        "KAFKA-02-phtml-c0058"
+      ],
+      "answer": "Kafka replicates a topic partition by assigning one replica as the leader and the remaining replicas as followers. [S1]\n\nEach follower pulls the leader’s log as a normal consumer and appends the same records. [S1]\n\nKafka keeps a dynamically‑updated in‑sync replica (ISR) set that contains every replica that is caught‑up to the leader. [S2]\n\nOnly replicas in the ISR can be elected leader. [S2]\n\nA write to a partition is not considered committed until all ISR members have received it. [S2]\n\nThe ISR is persisted in cluster metadata whenever it changes. [S2]\n\nThe remaining details cannot be confirmed from the sources.",
+      "audit": {
+        "language": "en",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "Kafka replicates a topic partition by assigning one replica as the leader and the remaining replicas as followers.",
+            "source": "S1",
+            "quote": "each partition in Kafka has a single leader and zero or more followers.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "All producers write only to the leader.",
+            "source": "S1",
+            "quote": "All writes go to the leader of the partition.",
+            "accepted": false
+          },
+          {
+            "status": "supported",
+            "text": "Each follower pulls the leader’s log as a normal consumer and appends the same records.",
+            "source": "S1",
+            "quote": "Followers consume messages from the leader just as a normal Kafka consumer would and apply them to their own log.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "The follower logs are identical to the leader’s log with the same offsets and order.",
+            "source": "S1",
+            "quote": "The logs on the followers are identical to the leader’s log–all have the same offsets and messages in the same order.",
+            "accepted": false
+          },
+          {
+            "status": "supported",
+            "text": "Kafka keeps a dynamically‑updated in‑sync replica (ISR) set that contains every replica that is caught‑up to the leader.",
+            "source": "S2",
+            "quote": "Kafka dynamically maintains a set of in-sync replicas (ISR) that are caught-up to the leader.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Only replicas in the ISR can be elected leader.",
+            "source": "S2",
+            "quote": "Only members of this set are eligible for election as leader.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "A write to a partition is not considered committed until all ISR members have received it.",
+            "source": "S2",
+            "quote": "A write to a Kafka partition is not considered committed until all in-sync replicas have received the write.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "The ISR is persisted in cluster metadata whenever it changes.",
+            "source": "S2",
+            "quote": "This ISR set is persisted in the cluster metadata whenever it changes.",
+            "accepted": true
+          }
+        ]
+      },
+      "draft_rating": "partly_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Explains the leader, follower pull, ISR and commit rule without claiming the logs are always identical."
+    },
+    "Q14": {
+      "draft_sha256": "38a2ec41be86038be8bf583baa2c8669e1315bd8a960568fa1ebcd8c8faeaeaf",
+      "source_chunks": [
+        "AIRFLOW-01-phtml-c0007",
+        "AIRFLOW-01-phtml-c0019",
+        "AIRFLOW-01-phtml-c0009",
+        "AIRFLOW-01-phtml-c0002",
+        "AIRFLOW-02-phtml-c0015"
+      ],
+      "answer": "You can define a dictionary of arguments (e.g., retries) and pass it to the DAG via the default_args parameter. [S1]\n\nThe DAG class can be imported from airflow.sdk. [S2]\n\nThe default_args dictionary can include keys depends_on_past, retries, and retry_delay with appropriate values. [S1]\n\nThe remaining details cannot be confirmed from the sources.",
+      "audit": {
+        "language": "en",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "You can define a dictionary of arguments (e.g., retries) and pass it to the DAG via the default_args parameter.",
+            "source": "S1",
+            "quote": "When creating a DAG and its tasks, you can either pass arguments directly to each task or define a set of default parameters in a dictionary.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "All operators created inside that DAG will use those values unless you override them when you instantiate the operator.",
+            "source": "S1",
+            "quote": "You can override them on a per-task basis during operator initialization.",
+            "accepted": false
+          },
+          {
+            "status": "supported",
+            "text": "The DAG class can be imported from airflow.sdk.",
+            "source": "S2",
+            "quote": "from airflow.sdk import DAG",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "The default_args dictionary can include keys depends_on_past, retries, and retry_delay with appropriate values.",
+            "source": "S1",
+            "quote": "\"depends_on_past\": False,\n\"retries\": 1,\n\"retry_delay\": timedelta(minutes=5),",
+            "accepted": true
+          },
+          {
+            "status": "insufficient",
+            "text": "The DAG constructor accepts a schedule_interval argument such as \"@daily\"."
+          },
+          {
+            "status": "supported",
+            "text": "You can override a default argument for a particular task by providing the argument again in that operator’s constructor.",
+            "source": "S1",
+            "quote": "You can override them on a per-task basis during operator initialization.",
+            "accepted": false
+          }
+        ]
+      },
+      "draft_rating": "partly_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Directly answers how to set DAG-wide defaults and removes the invalid schedule_interval example."
+    },
+    "Q18": {
+      "draft_sha256": "efbd5d52d57f48340c30ba1e36c89e55bca99fa47bd9bbb4d444c9908fc77e67",
+      "source_chunks": [
+        "AIRFLOW-02-phtml-c0007",
+        "AIRFLOW-02-phtml-c0008",
+        "AIRFLOW-02-phtml-c0011",
+        "AIRFLOW-02-phtml-c0015",
+        "AIRFLOW-02-phtml-c0012"
+      ],
+      "answer": "Les tâches décorées avec @task enregistrent automatiquement la valeur retournée comme XCom et la transmettent à la tâche suivante sans manipulation manuelle. [S1]\n\nLorsque la fonction renvoie un dictionnaire et que @task(multiple_outputs=True) est utilisé, chaque clé du dictionnaire est stockée dans un XCom séparé. [S2]\n\nLes valeurs sont stockées comme XComs consultables dans l’onglet “XCom” de l’UI et il est possible d’utiliser xcom_pull() manuellement. [S4]",
+      "audit": {
+        "language": "fr",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "Les tâches décorées avec @task enregistrent automatiquement la valeur retournée comme XCom et la transmettent à la tâche suivante sans manipulation manuelle.",
+            "source": "S1",
+            "quote": "The function’s return value is passed to the next task — no manual use of XComs required. Under the hood, TaskFlow uses XComs to manage data passing automatically",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Lorsque la fonction renvoie un dictionnaire et que @task(multiple_outputs=True) est utilisé, chaque clé du dictionnaire est stockée dans un XCom séparé.",
+            "source": "S2",
+            "quote": "this tells Airflow that the function returns a dictionary of values that should be split into individual XComs. Each key in the returned dictionary becomes its own XCom entry",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Les valeurs sont stockées comme XComs consultables dans l’onglet “XCom” de l’UI et il est possible d’utiliser xcom_pull() manuellement.",
+            "source": "S4",
+            "quote": "TaskFlow return values are stored as XComs automatically. These values can be inspected in the UI under the “XCom” tab. Manual xcom_pull() is still possible",
+            "accepted": true
+          }
+        ]
+      },
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Correctly describes automatic XComs, multiple outputs and manual access."
+    },
+    "Q21": {
+      "draft_sha256": "29cd81f87994396a94eb3d5c82204d66792813c73e51d1aef86c989fbd208fcf",
+      "source_chunks": [
+        "POSTGRES-02-phtml-c0006",
+        "POSTGRES-04-phtml-c0023",
+        "ARCH-02-phtml-c0250",
+        "ARCH-02-phtml-c0251",
+        "POSTGRES-02-phtml-c0008"
+      ],
+      "answer": "A left outer join returns every row from the left‑hand table at least once. [S1]\n\nIt includes rows from the right‑hand table only when they match a left‑hand row. [S1]\n\nFor left‑hand rows with no matching right‑hand row, the right‑hand columns are filled with null values. [S1]",
+      "audit": {
+        "language": "en",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "A left outer join returns every row from the left‑hand table at least once.",
+            "source": "S1",
+            "quote": "the table mentioned on the left of the join operator will have each of its rows in the output at least once",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "It includes rows from the right‑hand table only when they match a left‑hand row.",
+            "source": "S1",
+            "quote": "whereas the table on the right will only have those rows output that match some row of the left table",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "For left‑hand rows with no matching right‑hand row, the right‑hand columns are filled with null values.",
+            "source": "S1",
+            "quote": "When outputting a left-table row for which there is no right-table match, empty (null) values are substituted for the right-table columns",
+            "accepted": true
+          }
+        ]
+      },
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Correctly includes all left rows and NULL values for unmatched right rows."
+    },
+    "Q24": {
+      "draft_sha256": "46f49dea704ed5b7e59af139722366f63357d213ad97cc9fce66d55c7b8852db",
+      "source_chunks": [
+        "POSTGRES-03-phtml-c0007",
+        "POSTGRES-03-phtml-c0009",
+        "POSTGRES-03-phtml-c0001",
+        "POSTGRES-03-phtml-c0008",
+        "ARCH-01-phtml-c0006"
+      ],
+      "answer": "Les points de sauvegarde permettent de contrôler plus finement les instructions d’une transaction. [S1]\n\nAprès avoir créé un SAVEPOINT, on peut annuler avec ROLLBACK TO les modifications effectuées depuis ce point tout en conservant les changements antérieurs. [S1]\n\nAinsi, on peut ne défaire qu’une partie de la transaction sans tout annuler. [S1]\n\nUn savepoint peut être libéré lorsqu’il n’est plus nécessaire, ce qui libère des ressources. [S1]\n\nROLLBACK TO est le seul moyen de récupérer le contrôle d’une transaction mise en état d’erreur, sans la annuler complètement. [S2]",
+      "audit": {
+        "language": "fr",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "Les points de sauvegarde permettent de contrôler plus finement les instructions d’une transaction.",
+            "source": "S1",
+            "quote": "It's possible to control the statements in a transaction in a more granular fashion through the use of savepoints.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Après avoir créé un SAVEPOINT, on peut annuler avec ROLLBACK TO les modifications effectuées depuis ce point tout en conservant les changements antérieurs.",
+            "source": "S1",
+            "quote": "After defining a savepoint with SAVEPOINT, you can if needed roll back to the savepoint with ROLLBACK TO. All the transaction's database changes between defining the savepoint and rolling back to it are discarded, but changes earlier than the savepoint are kept.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Ainsi, on peut ne défaire qu’une partie de la transaction sans tout annuler.",
+            "source": "S1",
+            "quote": "Savepoints allow you to selectively discard parts of the transaction, while committing the rest.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Un savepoint peut être libéré lorsqu’il n’est plus nécessaire, ce qui libère des ressources.",
+            "source": "S1",
+            "quote": "Conversely, if you are sure you won't need to roll back to a particular savepoint again, it can be released, so the system can free some resources.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "ROLLBACK TO est le seul moyen de récupérer le contrôle d’une transaction mise en état d’erreur, sans la annuler complètement.",
+            "source": "S2",
+            "quote": "ROLLBACK TO is the only way to regain control of a transaction block that was put in aborted state by the system due to an error, short of rolling it back completely and starting again.",
+            "accepted": true
+          }
+        ]
+      },
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Correct selective rollback, retention of earlier changes, release and error recovery."
+    },
+    "Q28": {
+      "draft_sha256": "e9ac303ed169ee64f8ca822969285289651bda4d0a7500b9aa6e94bb91474695",
+      "source_chunks": [
+        "PYTHON-01-phtml-c0008",
+        "PYTHON-01-phtml-c0013",
+        "PYTHON-02-phtml-c0016",
+        "PYTHON-01-phtml-c0012",
+        "PYTHON-01-phtml-c0025"
+      ],
+      "answer": "List comprehensions provide a concise way to build a new list by evaluating an expression for each item from an iterable. [S1]\n\nThe basic syntax is [expression for item in iterable]. [S4]\n\nAn optional if clause can filter items, producing only those that satisfy a condition. [S1]\n\nMultiple for clauses can be chained to nest loops, allowing you to flatten nested sequences. [S2]\n\nThe expression may call functions. [S4]\n\nThe expression may call methods. [S4]\n\nThe expression may create tuples. [S4]\n\nThe expression may contain other comprehensions. [S2]\n\nIf the target of the comprehension is not parenthesized, a SyntaxError is raised. [S4]",
+      "audit": {
+        "language": "en",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "List comprehensions provide a concise way to build a new list by evaluating an expression for each item from an iterable.",
+            "source": "S1",
+            "quote": "Les listes en compréhension fournissent un moyen de construire des listes de manière très concise.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "The basic syntax is [expression for item in iterable].",
+            "source": "S4",
+            "quote": ">>> [abs(x) for x in vec]",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "An optional if clause can filter items, producing only those that satisfy a condition.",
+            "source": "S1",
+            "quote": "une autre consiste à créer une sous-séquence des éléments respectant une condition donnée.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Multiple for clauses can be chained to nest loops, allowing you to flatten nested sequences.",
+            "source": "S2",
+            "quote": "[num for elem in vec for num in elem]\n[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "The expression may call functions.",
+            "source": "S4",
+            "quote": ">>> [abs(x) for x in vec]",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "The expression may call methods.",
+            "source": "S4",
+            "quote": ">>> [weapon.strip() for weapon in freshfruit]",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "The expression may create tuples.",
+            "source": "S4",
+            "quote": ">>> [(x, x**2) for x in range(6)]",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "The expression may contain other comprehensions.",
+            "source": "S2",
+            "quote": "La première expression dans une liste en compréhension peut être n'importe quelle expression, y compris une autre liste en compréhension.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "If the target of the comprehension is not parenthesized, a SyntaxError is raised.",
+            "source": "S4",
+            "quote": "[x, x**2 for x in range(6)]\nFile \"<stdin>\", line 1\n[x, x**2 for x in range(6)]\n^^^^^^^\nSyntaxError: did you forget parentheses around the comprehension target?",
+            "accepted": true
+          },
+          {
+            "status": "insufficient",
+            "text": "A list comprehension evaluates the expression for each iteration of the supplied loops, optionally filters with if, and returns the collected results as a new list."
+          }
+        ]
+      },
+      "draft_rating": "partly_correct",
+      "verified_rating": "partly_correct",
+      "review_note": "Still generalizes a tuple-expression SyntaxError to any unparenthesized comprehension target."
+    },
+    "Q31": {
+      "draft_sha256": "04478da17c79159e07dadb3134c6e20c360eb273b484399e8ff5956bfd906947",
+      "source_chunks": [
+        "PYTHON-02-phtml-c0034",
+        "PYTHON-02-phtml-c0036",
+        "PYTHON-02-phtml-c0037",
+        "PYTHON-02-phtml-c0040",
+        "PYTHON-02-phtml-c0039"
+      ],
+      "answer": "Les paramètres positionnels‑seuls sont les paramètres placés avant le caractère « / » dans la liste d’arguments d’une fonction. [S2]\n\nLe caractère « / » indique que les arguments qui le précèdent ne peuvent être transmis qu’à la fonction par position, et toute tentative de les passer avec leur nom déclenche une TypeError. [S3]\n\nL’exemple fourni montre qu’un appel positionnel fonctionne tandis qu’un appel avec nom d’argument lève une TypeError. [S3]\n\nLes paramètres positionnels‑seuls permettent de restreindre l’appel d’une fonction à un passage uniquement positionnel, ce qui améliore la lisibilité et la performance. [S1]",
+      "audit": {
+        "language": "fr",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "Les paramètres positionnels‑seuls sont les paramètres placés avant le caractère « / » dans la liste d’arguments d’une fonction.",
+            "source": "S2",
+            "quote": ">>> def pos_only_arg(arg, /):",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Le caractère « / » indique que les arguments qui le précèdent ne peuvent être transmis qu’à la fonction par position, et toute tentative de les passer avec leur nom déclenche une TypeError.",
+            "source": "S3",
+            "quote": ">>> pos_only_arg(arg=1)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: pos_only_arg() got some positional-only arguments passed as keyword arguments: 'arg'",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "L’exemple fourni montre qu’un appel positionnel fonctionne tandis qu’un appel avec nom d’argument lève une TypeError.",
+            "source": "S3",
+            "quote": ">>> pos_only_arg(1)\n1\n>>> pos_only_arg(arg=1)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: pos_only_arg() got some positional-only arguments passed as keyword arguments: 'arg'",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Les paramètres positionnels‑seuls permettent de restreindre l’appel d’une fonction à un passage uniquement positionnel, ce qui améliore la lisibilité et la performance.",
+            "source": "S1",
+            "quote": "Pour la lisibilité et la performance, il est logique de restreindre la façon dont les arguments peuvent être transmis afin qu'un développeur n'ait qu'à regarder la définition de la fonction pour déterminer si les éléments sont transmis par position seule, par position ou nommé, ou seulement nommé.",
+            "accepted": true
+          }
+        ]
+      },
+      "draft_rating": "partly_correct",
+      "verified_rating": "partly_correct",
+      "review_note": "Still answers an English question in French and presents the performance benefit as guaranteed."
+    },
+    "Q35": {
+      "draft_sha256": "6bf34914a97c4e9131f22c412916971734293caf5199bbde489ed815212a0b53",
+      "source_chunks": [
+        "ARCH-02-phtml-c0167",
+        "ARCH-02-phtml-c0168",
+        "ARCH-02-phtml-c0170",
+        "ARCH-02-phtml-c0420",
+        "ARCH-02-phtml-c0288"
+      ],
+      "answer": "Une fenêtre fixe place chaque élément dans une fenêtre de durée fixe, par exemple 60 s. [S5]\n\nUne fenêtre glissante permet à chaque élément d’appartenir à plusieurs fenêtres qui se chevauchent, par exemple des fenêtres de 30 s qui commencent toutes les 5 s. [S5]\n\nAvec les fenêtres glissantes, un même élément se retrouve dans plusieurs fenêtres, ce qui entraîne l’invocation du DoFn plusieurs fois, une fois par fenêtre. [S1]\n\nDans un DoFn on ajoute un paramètre spécial WindowParam (ou beam.Window en Java) pour accéder à la fenêtre de l’élément. [S1]\n\nLe paramètre est de type interface beam.Window ; pour les fenêtres fixes on peut le convertir en window.IntervalWindow afin d’accéder aux bornes. [S1]\n\nLorsque des déclencheurs sont utilisés, Beam fournit un objet PaneInfo qui indique si le tirage est précoce, à l’heure ou tardif, et s’il s’agit du premier ou du dernier tirage pour la fenêtre. [S2]\n\nLes sources ne permettent pas de confirmer le reste.",
+      "audit": {
+        "language": "fr",
+        "missing_required": true,
+        "claims": [
+          {
+            "status": "insufficient",
+            "text": "Le fenêtrage dans Apache Beam regroupe les éléments d’une PCollection selon leurs horodatages."
+          },
+          {
+            "status": "supported",
+            "text": "On utilise la transformation WindowInto (ou Window.<T>into) pour spécifier le type de fenêtre.",
+            "source": "S5",
+            "quote": "type: WindowInto\nwindowing:\ntype: fixed\nsize: 60s\n\nPCollection<String> items = ...;\nPCollection<String> slidingWindowedItems = items.apply(\nWindow.<String>into(SlidingWindows.of(Duration.standardSeconds(30)).every(Duration.standardSeconds(5))));",
+            "accepted": false
+          },
+          {
+            "status": "supported",
+            "text": "Une fenêtre fixe place chaque élément dans une fenêtre de durée fixe, par exemple 60 s.",
+            "source": "S5",
+            "quote": "type: fixed\nsize: 60s",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Une fenêtre glissante permet à chaque élément d’appartenir à plusieurs fenêtres qui se chevauchent, par exemple des fenêtres de 30 s qui commencent toutes les 5 s.",
+            "source": "S5",
+            "quote": "The following example code shows how to apply Window to divide a PCollection into sliding time windows. Each window is 30 seconds in length, and a new window begins every five seconds:",
+            "accepted": true
+          },
+          {
+            "status": "insufficient",
+            "text": "Le système utilise l’horodatage de chaque élément pour déterminer la ou les fenêtres auxquelles il appartient."
+          },
+          {
+            "status": "supported",
+            "text": "Avec les fenêtres glissantes, un même élément se retrouve dans plusieurs fenêtres, ce qui entraîne l’invocation du DoFn plusieurs fois, une fois par fenêtre.",
+            "source": "S1",
+            "quote": "If an element falls in multiple windows (for example, this will happen when using SlidingWindows), then the ProcessElement method will be invoked multiple time for the element, once for each window.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Dans un DoFn on ajoute un paramètre spécial WindowParam (ou beam.Window en Java) pour accéder à la fenêtre de l’élément.",
+            "source": "S1",
+            "quote": "To access the window an input element falls into, add a beam.Window parameter before the element.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Le paramètre est de type interface beam.Window ; pour les fenêtres fixes on peut le convertir en window.IntervalWindow afin d’accéder aux bornes.",
+            "source": "S1",
+            "quote": "Since beam.Window is an interface it’s possible to type assert to the concrete implementation of the window. For example, when fixed windows are being used, the window is of type window.IntervalWindow.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Lorsque des déclencheurs sont utilisés, Beam fournit un objet PaneInfo qui indique si le tirage est précoce, à l’heure ou tardif, et s’il s’agit du premier ou du dernier tirage pour la fenêtre.",
+            "source": "S2",
+            "quote": "PaneInfo: When triggers are used, Beam provides a PaneInfo object that contains information about the current firing.",
+            "accepted": true
+          }
+        ]
+      },
+      "draft_rating": "partly_correct",
+      "verified_rating": "partly_correct",
+      "review_note": "Still assigns the Go beam.Window interface to Java."
+    },
+    "Q38": {
+      "draft_sha256": "67ed6fd3ab13390a81ffd50d5d9d87ee0bc56232e7ae096e7e56f23eb5b4a101",
+      "source_chunks": [
+        "ARCH-03-phtml-c0002",
+        "ARCH-02-phtml-c0499",
+        "ARCH-02-phtml-c0006",
+        "ARCH-03-phtml-c0003",
+        "ARCH-02-phtml-c0496"
+      ],
+      "answer": "Dans le volet Ressources de fabrique, cliquez sur le signe + à côté de Factory Resources puis choisissez Data Flow pour ouvrir le canevas du flux de données. [S1]\n\nSur le canevas, cliquez sur Ajouter une source pour commencer à configurer la transformation de la source. [S1]\n\nLes sources ne permettent pas de confirmer le reste.",
+      "audit": {
+        "language": "fr",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "Dans le volet Ressources de fabrique, cliquez sur le signe + à côté de Factory Resources puis choisissez Data Flow pour ouvrir le canevas du flux de données.",
+            "source": "S1",
+            "quote": "Pour créer un data flow, sélectionnez le signe plus en regard de Factory Resources, puis sélectionnez Data Flow.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Sur le canevas, cliquez sur Ajouter une source pour commencer à configurer la transformation de la source.",
+            "source": "S1",
+            "quote": "Sélectionnez Ajouter une source pour commencer à configurer votre transformation de la source.",
+            "accepted": true
+          },
+          {
+            "status": "insufficient",
+            "text": "Dans le graphique du flux, vous pouvez également ajouter une nouvelle source en sélectionnant Ajouter une source dans la partie inférieure droite du graphique."
+          },
+          {
+            "status": "supported",
+            "text": "Ces actions placent une transformation de source sur le graphe, que vous pouvez ensuite configurer dans le panneau de configuration.",
+            "source": "S4",
+            "quote": "Pour ajouter une nouvelle source, sélectionnez Ajouter une source… Panneau de configuration",
+            "accepted": false
+          }
+        ]
+      },
+      "draft_rating": "partly_correct",
+      "verified_rating": "partly_correct",
+      "review_note": "The unsupported lower-right location is gone and the procedure is correct, but the English question is still answered in French."
+    }
+  },
+  "summary": {
+    "reviewed": 12,
+    "draft_fully_correct": 6,
+    "verified_fully_correct": 8,
+    "verified_rate": 0.6666666666666666,
+    "improved": [
+      "Q11",
+      "Q14"
+    ],
+    "regressed": [],
+    "review_method": "Source-based review on the development set with baseline ratings known; response language and completeness included."
+  }
+}

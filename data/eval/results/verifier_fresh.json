@@ -1,0 +1,792 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "public_sources_only": true,
+  "cases": {
+    "F01": {
+      "draft": "En Python, on utilise la fonction `enumerate()` dans la boucle `for` pour obtenir simultanément l’indice et la valeur d’une séquence :\n\n```python\nfor i, v in enumerate(['tic', 'tac', 'toe']):\n    print(i, v)\n```\n\nCette construction parcourt la séquence et fournit à chaque itération l’indice `i` et l’élément `v` correspondant [S2].",
+      "has_citations": true,
+      "draft_seconds": 1.123372505999214,
+      "draft_calls": 1,
+      "omitted": 0,
+      "sources": [
+        {
+          "chunk": "PYTHON-01-phtml-c0031",
+          "document": "PYTHON-01",
+          "text": "Pour faire une boucle sur deux séquences ou plus en même temps, les éléments peuvent être associés en utilisant la fonction zip()\n\n>>> questions = ['name', 'quest', 'favorite color']\n>>> answers = ['lancelot', 'the holy grail', 'blue']\n>>> for q, a in zip(questions, answers):\n... print('What is your {0}? It is {1}.'.format(q, a))\n...\nWhat is your name? It is lancelot.\nWhat is your quest? It is the holy grail.\nWhat is your favorite color? It is blue.\n\nPour faire une boucle en sens inverse sur une séquence, commencez par spécifier la séquence dans son ordre normal, puis appliquez la fonction reversed()\n\n>>> for i in reversed(range(1, 10, 2)):\n... print(i)\n...\n9\n7\n5\n3\n1\n\nPour faire une boucle sur une séquence de manière ordonnée, utilisez la fonction sorted() qui renvoie une nouvelle liste ordonnée sans altérer la source"
+        },
+        {
+          "chunk": "PYTHON-01-phtml-c0030",
+          "document": "PYTHON-01",
+          "text": "5.6. Techniques de boucles\n\nWhen looping through dictionaries, the key and corresponding value can be retrieved at the same time using the items() method.\n\n>>> knights = {'gallahad': 'the pure', 'robin': 'the brave'}\n>>> for k, v in knights.items():\n... print(k, v)\n...\ngallahad the pure\nrobin the brave\n\nLorsque vous faites une boucle sur une séquence, la position et la valeur associée peuvent être récupérées en même temps en utilisant la fonction enumerate().\n\n>>> for i, v in enumerate(['tic', 'tac', 'toe']):\n... print(i, v)\n...\n0 tic\n1 tac\n2 toe\n\nPour faire une boucle sur deux séquences ou plus en même temps, les éléments peuvent être associés en utilisant la fonction zip()"
+        },
+        {
+          "chunk": "PYTHON-02-phtml-c0028",
+          "document": "PYTHON-02",
+          "text": "en fournissant une partie des arguments facultatifs : ask_ok('OK to overwrite the file?', 2) ;\n\nen fournissant tous les arguments : ask_ok('OK to overwrite the file?', 2, 'Come on, only yes or no!').\n\nCet exemple présente également le mot-clé in. Celui-ci permet de tester si une séquence contient une certaine valeur.\n\nLes valeurs par défaut sont évaluées lors de la définition de la fonction dans la portée de la définition, de telle sorte que\n\ni = 5\n\ndef f(arg=i):\nprint(arg)\n\ni = 6\nf()\n\naffiche 5.\n\nAvertissement important : la valeur par défaut n'est évaluée qu'une seule fois. Ceci fait une différence lorsque cette valeur par défaut est un objet mutable tel qu'une liste, un dictionnaire ou des instances de la plupart des classes. Par exemple, la fonction suivante accumule les arguments qui lui sont passés au fil des appels successifs :\n\ndef f(a, L=[]):\nL.append(a)\nreturn L"
+        },
+        {
+          "chunk": "PYTHON-02-phtml-c0019",
+          "document": "PYTHON-02",
+          "text": "on peut capturer la valeur d'une partie d'un filtre avec le mot-clé as, par exemple :\n\ncase (Point(x1, y1), Point(x2, y2) as p2): ...\n\nCe filtre, lorsqu'il est comparé à une séquence de deux points, réussit et capture le second dans la variable p2 ;\n\nla plupart des littéraux sont comparés par égalité. Néanmoins, les singletons True, False et None sont comparés par identité ;\n\nles filtres peuvent contenir des noms qui se réfèrent à des constantes. Ces noms doivent impérativement être qualifiés (contenir un point) pour ne pas être interprétés comme des variables de capture :\n\nfrom enum import Enum\nclass Color(Enum):\nRED = 'red'\nGREEN = 'green'\nBLUE = 'blue'\n\ncolor = Color(input(\"Enter your choice of 'red', 'blue' or 'green': \"))"
+        },
+        {
+          "chunk": "PYTHON-01-phtml-c0003",
+          "document": "PYTHON-01",
+          "text": "Les arguments optionnels start et end sont interprétés de la même manière que dans la notation des tranches et sont utilisés pour limiter la recherche à une sous-séquence particulière. L'indice renvoyé est calculé relativement au début de la séquence complète et non relativement à start.\n\nlist.count(x)\n\nRenvoie le nombre d'éléments ayant la valeur x dans la liste.\n\nlist.sort(*, key=None, reverse=False)\n\nOrdonne les éléments dans la liste (les arguments peuvent personnaliser l'ordonnancement, voir sorted() pour leur explication).\n\nlist.reverse()\n\nInverse l'ordre des éléments dans la liste.\n\nlist.copy()\n\nRenvoie une copie superficielle de la liste. Équivalent à a[:].\n\nL'exemple suivant utilise la plupart des méthodes des listes :\n\n>>> fruits = ['orange', 'apple', 'pear', 'banana', 'kiwi', 'apple', 'banana']\n>>> fruits."
+        }
+      ],
+      "verified": "En Python, la fonction enumerate() peut être utilisée dans une boucle for pour récupérer simultanément l’indice et la valeur d’une séquence. [S2]\n\nL’exemple `for i, v in enumerate(['tic', 'tac', 'toe']): print(i, v)` montre comment obtenir l’indice i et l’élément v. [S2]\n\nCette construction parcourt la séquence et fournit à chaque itération l’indice i et l’élément v correspondant. [S2]",
+      "verified_has_citations": true,
+      "audit": {
+        "language": "fr",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "En Python, la fonction enumerate() peut être utilisée dans une boucle for pour récupérer simultanément l’indice et la valeur d’une séquence.",
+            "source": "S2",
+            "quote": "Lorsque vous faites une boucle sur une séquence, la position et la valeur associée peuvent être récupérées en même temps en utilisant la fonction enumerate().",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "L’exemple `for i, v in enumerate(['tic', 'tac', 'toe']): print(i, v)` montre comment obtenir l’indice i et l’élément v.",
+            "source": "S2",
+            "quote": ">>> for i, v in enumerate(['tic', 'tac', 'toe']):\n... print(i, v)\n...\n0 tic\n1 tac\n2 toe",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Cette construction parcourt la séquence et fournit à chaque itération l’indice i et l’élément v correspondant.",
+            "source": "S2",
+            "quote": ">>> for i, v in enumerate(['tic', 'tac', 'toe']):\n... print(i, v)\n...\n0 tic\n1 tac\n2 toe",
+            "accepted": true
+          }
+        ]
+      },
+      "verify_seconds": 2.234368302000803,
+      "verify_calls": 1,
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Both give enumerate and unpack the index and value."
+    },
+    "F02": {
+      "draft": "In a `for` loop the `else` block is **skipped** when the loop is exited by a `break`; the `else` clause runs only if the loop finishes normally (i.e., without a `break`). [S1][S4]",
+      "has_citations": true,
+      "draft_seconds": 0.9037980740013154,
+      "draft_calls": 1,
+      "omitted": 0,
+      "sources": [
+        {
+          "chunk": "PYTHON-02-phtml-c0007",
+          "document": "PYTHON-02",
+          "text": "In a while loop, it's executed after the loop's condition becomes false.\n\nIn either kind of loop, the else clause is not executed if the loop was terminated by a break.\n\nThis is exemplified in the following for loop, which searches for prime numbers:\n\n>>> for n in range(2, 10):\n... for x in range(2, n):\n... if n % x == 0:\n... print(n, 'equals', x, '*', n//x)\n... break\n... else:\n... # loop fell through without finding a factor\n... print(n, 'is a prime number')\n...\n2 is a prime number\n3 is a prime number\n4 equals 2 * 2\n5 is a prime number\n6 equals 2 * 3\n7 is a prime number\n8 equals 2 * 4\n9 equals 3 * 3\n\n(Oui, ce code est correct. Regardez attentivement : l'instruction else est rattachée à la boucle for, et non à l'instruction if.)"
+        },
+        {
+          "chunk": "PYTHON-02-phtml-c0006",
+          "document": "PYTHON-02",
+          "text": "On appelle de tels objets des itérables, c'est-à-dire des objets qui conviennent à des fonctions ou constructions qui s'attendent à quelque chose duquel elles peuvent tirer des éléments, successivement, jusqu'à épuisement. Nous avons vu que l'instruction for est une de ces constructions, et un exemple de fonction qui prend un itérable en paramètre est sum() :\n\n>>> sum(range(4)) # 0 + 1 + 2 + 3\n6\n\nPlus loin nous voyons d'autres fonctions qui donnent des itérables ou en prennent en paramètre. De plus amples détails sur list() sont donnés dans Structures de données.\n\n4.4. Les instructions break, continue et les clauses else au sein des boucles\n\nThe break statement breaks out of the innermost enclosing for or while loop.\n\nA for or while loop can include an else clause.\n\nIn a for loop, the else clause is executed after the loop reaches its final iteration.\n\nIn a while loop, it's executed after the loop's condition becomes false."
+        },
+        {
+          "chunk": "KAFKA-02-phtml-c0034",
+          "document": "KAFKA-02",
+          "text": "It can read the messages, then save its position in the log, and finally process the messages. In this case there is a possibility that the consumer process crashes after saving its position but before saving the output of its message processing. In this case the process that took over processing would start at the saved position even though a few messages prior to that position had not been processed. This corresponds to “at-most-once” semantics as in the case of a consumer failure messages may not be processed.\n\nIt can read the messages, process the messages, and finally save its position. In this case there is a possibility that the consumer process crashes after processing messages but before saving its position. In this case when the new process takes over the first few messages it receives will already have been processed. This corresponds to the “at-least-once” semantics in the case of consumer failure. In many cases messages have a primary key and so the updates are idempotent (receiving the same message twice just overwrites a record with another copy of itself)."
+        },
+        {
+          "chunk": "PYTHON-02-phtml-c0008",
+          "document": "PYTHON-02",
+          "text": "(Oui, ce code est correct. Regardez attentivement : l'instruction else est rattachée à la boucle for, et non à l'instruction if.)\n\nLorsqu'elle utilisée dans une boucle, la clause else est donc plus proche de celle associée à une instruction try que de celle associée à une instruction if : la clause else d'une instruction try s'exécute lorsqu'aucune exception n'est déclenchée, et celle d'une boucle lorsqu'aucun break n'intervient. Pour plus d'informations sur l'instruction try et le traitement des exceptions, consultez la section Gestion des exceptions.\n\nL'instruction continue, également empruntée au C, fait passer la boucle à son itération suivante :"
+        },
+        {
+          "chunk": "AIRFLOW-02-phtml-c0028",
+          "document": "AIRFLOW-02",
+          "text": "def some_function_in_your_library():\ncontext = get_current_context()\nti = context[\"ti\"]\n\nArguments passed to decorated functions are automatically templated. You can also template file using templates_exts:\n\n@task(templates_exts=[\".sql\"])\ndef read_sql(sql): ...\n\nConditional Execution\n\nUse @task.run_if() or @task.skip_if() to control whether a task runs based on dynamic conditions at runtime — without altering your DAG structure.\n\n@task.run_if(lambda ctx: ctx[\"task_instance\"].task_id == \"run\")\n@task.bash()\ndef echo():\nreturn \"echo 'run'\"\n\nWhat’s Next\n\nNow that you’ve seen how to build clean, maintainable DAGs using the TaskFlow API, here are some good next steps:\n\nExplore asset-aware workflows in Asset-Aware Scheduling"
+        }
+      ],
+      "verified": "In a for loop the else block is skipped when the loop is exited by a break. [S1]\n\nThe remaining details cannot be confirmed from the sources.",
+      "verified_has_citations": true,
+      "audit": {
+        "language": "en",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "In a for loop the else block is skipped when the loop is exited by a break.",
+            "source": "S1",
+            "quote": "In either kind of loop, the else clause is not executed if the loop was terminated by a break.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "The else clause runs only if the loop finishes normally (i.e., without a break).",
+            "source": "S4",
+            "quote": "la clause else d'une boucle lorsqu'aucun break n'intervient.",
+            "accepted": false
+          }
+        ]
+      },
+      "verify_seconds": 1.510001750999436,
+      "verify_calls": 1,
+      "draft_rating": "fully_correct",
+      "verified_rating": "partly_correct",
+      "review_note": "Both explain break. Verification loses normal exhaustion from the prespecified reference and says remaining details are unconfirmed despite S4."
+    },
+    "F03": {
+      "draft": "Dans Spark SQL, pour libérer la mémoire occupée par une table qui a été mise en cache, il suffit d’appeler :\n\n```scala\nspark.catalog.uncacheTable(\"nomDeTable\")\n```\n\nCette méthode supprime la table du cache en mémoire (on peut aussi appeler `dataFrame.unpersist()` pour un DataFrame) [S1].",
+      "has_citations": true,
+      "draft_seconds": 0.9391067960004875,
+      "draft_calls": 1,
+      "omitted": 0,
+      "sources": [
+        {
+          "chunk": "SPARK-04-phtml-c0001",
+          "document": "SPARK-04",
+          "text": "Performance Tuning\n\nSpark offers many techniques for tuning the performance of DataFrame or SQL workloads. Those techniques, broadly speaking, include caching data, altering how datasets are partitioned, selecting the optimal join strategy, and providing the optimizer with additional information it can use to build more efficient execution plans.\n\nCaching Data\n\nSpark SQL can cache tables using an in-memory columnar format by calling spark.catalog.cacheTable(\"tableName\") or dataFrame.cache(). Then Spark SQL will scan only required columns and will automatically tune compression to minimize memory usage and GC pressure. You can call spark.catalog.uncacheTable(\"tableName\") or dataFrame.unpersist() to remove the table from memory.\n\nConfiguration of in-memory caching can be done via spark.conf.set or by running SET key=value commands using SQL.\n\nProperty Name | Default | Meaning | Since Version |"
+        },
+        {
+          "chunk": "POSTGRES-01-phtml-c0001",
+          "document": "POSTGRES-01",
+          "text": "2.5. Interroger une table\n\nPour retrouver les données d'une table, elle est interrogée. Une instruction SQL SELECT est utilisée pour faire cela. L'instruction est divisée en liste de sélection (la partie qui liste les colonnes à retourner), une liste de tables (la partie qui liste les tables à partir desquelles les données seront retrouvées) et une qualification optionnelle (la partie qui spécifie les restrictions). Par exemple, pour retrouver toutes les lignes de la table temps, saisissez :\n\nSELECT * FROM temps;\n\nIci, * est un raccourci pour « toutes les colonnes ». [2] Donc, le même résultat pourrait être obtenu avec :\n\nSELECT ville, t_basse, t_haute, prcp, date FROM temps;\n\nLe résultat devrait être ceci :"
+        },
+        {
+          "chunk": "ARCH-01-phtml-c0009",
+          "document": "ARCH-01",
+          "text": "Avec Data Factory, vous pouvez utiliser l’activité de copie dans un pipeline de données pour déplacer les données source des magasins de données locaux et dans le cloud vers un magasin de données centralisé dans le cloud, à des fins d’analyse ultérieure. Par exemple, vous pouvez collecter des données dans Azure Data Lake Storage et transformer les données ultérieurement à l’aide de services de calcul tels que Azure Databricks ou des flux de données de mappage. Vous pouvez également collecter des données dans le Azure Blob Storage et les transformer ultérieurement en utilisant un cluster Hadoop Azure HDInsight.\n\nTransformer et enrichir\n\nUne fois les données stockées dans un référentiel de données centralisé dans le cloud, traitez ou transformez les données collectées à l’aide des flux de données de mappage d’Azure Data Factory. Les flux de données permettent aux ingénieurs des données de créer et de gérer des graphes de transformation de données qui s’exécutent sur Spark, sans avoir à comprendre les clusters Spark ou la programmation Spark."
+        },
+        {
+          "chunk": "SPARK-04-phtml-c0002",
+          "document": "SPARK-04",
+          "text": "Property Name | Default | Meaning | Since Version |\n\nspark.sql.inMemoryColumnarStorage.compressed | true | When set to true, Spark SQL will automatically select a compression codec for each column based on statistics of the data. | 1.0.1 |\n\nspark.sql.inMemoryColumnarStorage.batchSize | 10000 | Controls the size of batches for columnar caching. Larger batch sizes can improve memory utilization and compression, but risk OOMs when caching data. | 1.1.1 |\n\nTuning Partitions\n\nProperty Name | Default | Meaning | Since Version |\n\nspark.sql.files.maxPartitionBytes | 134217728 (128 MB) | The maximum number of bytes to pack into a single partition when reading files. This configuration is effective only when using file-based sources such as Parquet, JSON and ORC. | 2.0.0 |"
+        },
+        {
+          "chunk": "POSTGRES-01-phtml-c0004",
+          "document": "POSTGRES-01",
+          "text": "Vous pouvez demander à ce que les résultats d'une requête soient renvoyés dans un ordre trié :\n\nSELECT * FROM temps\nORDER BY ville;\n\nville | t_basse | t_haute | prcp | date\n--------------+---------+---------+------+------------\nHayward | 37 | 54 | | 1994-11-29\nSan Francisco | 43 | 57 | 0 | 1994-11-29\nSan Francisco | 46 | 50 | 0.25 | 1994-11-27\n\nDans cet exemple, l'ordre de tri n'est pas spécifié complètement, donc vous pouvez obtenir les lignes San Francisco dans n'importe quel ordre. Mais, vous auriez toujours obtenu les résultats affichés ci-dessus si vous aviez fait :\n\nSELECT * FROM temps\nORDER BY ville, t_basse;\n\nVous pouvez demander que les lignes dupliquées soient supprimées du résultat d'une requête :\n\nSELECT DISTINCT ville\nFROM temps;\n\nville\n---------------\nHayward\nSan Francisco\n(2 rows)"
+        }
+      ],
+      "verified": "Dans Spark SQL, on peut libérer la mémoire d’une table mise en cache en appelant spark.catalog.uncacheTable(\"nomDeTable\"). [S1]\n\nLa méthode spark.catalog.uncacheTable supprime la table du cache en mémoire. [S1]\n\nOn peut également appeler dataFrame.unpersist() pour un DataFrame afin de le retirer du cache. [S1]",
+      "verified_has_citations": true,
+      "audit": {
+        "language": "fr",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "Dans Spark SQL, on peut libérer la mémoire d’une table mise en cache en appelant spark.catalog.uncacheTable(\"nomDeTable\").",
+            "source": "S1",
+            "quote": "You can call spark.catalog.uncacheTable(\"tableName\") or dataFrame.unpersist() to remove the table from memory.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "La méthode spark.catalog.uncacheTable supprime la table du cache en mémoire.",
+            "source": "S1",
+            "quote": "You can call spark.catalog.uncacheTable(\"tableName\") or dataFrame.unpersist() to remove the table from memory.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "On peut également appeler dataFrame.unpersist() pour un DataFrame afin de le retirer du cache.",
+            "source": "S1",
+            "quote": "You can call spark.catalog.uncacheTable(\"tableName\") or dataFrame.unpersist() to remove the table from memory.",
+            "accepted": true
+          }
+        ]
+      },
+      "verify_seconds": 2.1954140870002448,
+      "verify_calls": 1,
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Both give uncacheTable by name."
+    },
+    "F04": {
+      "draft": "A Kafka tombstone is a record that carries the **key** of the data to delete and a **null payload** — it is a “delete” marker for that key[S3].  \nWhen log‑compaction runs, the tombstone causes **all earlier records that have the same key to be removed** from the log (the same effect would occur if a newer non‑null record for that key arrived)[S3].",
+      "has_citations": true,
+      "draft_seconds": 1.1115690629994788,
+      "draft_calls": 1,
+      "omitted": 0,
+      "sources": [
+        {
+          "chunk": "KAFKA-02-phtml-c0065",
+          "document": "KAFKA-02",
+          "text": "Log Compaction\n\nLog compaction ensures that Kafka will always retain at least the last known value for each message key within the log of data for a single topic partition. It addresses use cases and scenarios such as restoring state after application crashes or system failure, or reloading caches after application restarts during operational maintenance. Let’s dive into these use cases in more detail and then describe how compaction works.\n\nSo far we have described only the simpler approach to data retention where old log data is discarded after a fixed period of time or when the log reaches some predetermined size. This works well for temporal event data such as logging where each record stands alone. However an important class of data streams are the log of changes to keyed, mutable data (for example, the changes to a database table)."
+        },
+        {
+          "chunk": "KAFKA-02-phtml-c0069",
+          "document": "KAFKA-02",
+          "text": "The general idea is quite simple. If we had infinite log retention, and we logged each change in the above cases, then we would have captured the state of the system at each time from when it first began. Using this complete log, we could restore to any point in time by replaying the first N records in the log. This hypothetical complete log is not very practical for systems that update a single record many times as the log will grow without bound even for a stable dataset. The simple log retention mechanism which throws away old updates will bound space but the log is no longer a way to restore the current state–now restoring from the beginning of the log no longer recreates the current state as old updates may not be captured at all.\n\nLog compaction is a mechanism to give finer-grained per-record retention, rather than the coarser-grained time-based retention. The idea is to selectively remove records where we have a more recent update with the same primary key. This way the log is guaranteed to have at least the last state for each key."
+        },
+        {
+          "chunk": "KAFKA-02-phtml-c0072",
+          "document": "KAFKA-02",
+          "text": "Compaction also allows for deletes. A message with a key and a null payload will be treated as a delete from the log. Such a record is sometimes referred to as a tombstone. This delete marker will cause any prior message with that key to be removed (as would any new message with that key), but delete markers are special in that they will themselves be cleaned out of the log after a period of time to free up space. The point in time at which deletes are no longer retained is marked as the “delete retention point” in the above diagram.\n\nThe compaction is done in the background by periodically recopying log segments. Cleaning does not block reads and can be throttled to use no more than a configurable amount of I/O throughput to avoid impacting producers and consumers. The actual process of compacting a log segment looks something like this:\n\nWhat guarantees does log compaction provide?\n\nLog compaction guarantees the following:"
+        },
+        {
+          "chunk": "KAFKA-02-phtml-c0031",
+          "document": "KAFKA-02",
+          "text": "Kafka’s semantics are straightforward. When publishing a message we have a notion of the message being “committed” to the log. Once a published message is committed, it will not be lost as long as one broker that replicates the partition to which this message was written remains “alive”. The definition of committed message and alive partition as well as a description of which types of failures we attempt to handle will be described in more detail in the next section. For now let’s assume a perfect, lossless broker and try to understand the guarantees to the producer and consumer. If a producer attempts to publish a message and experiences a network error, it cannot be sure if this error happened before or after the message was committed. This is similar to the semantics of inserting into a database table with an autogenerated key."
+        },
+        {
+          "chunk": "KAFKA-02-phtml-c0066",
+          "document": "KAFKA-02",
+          "text": "Let’s discuss a concrete example of such a stream. Say we have a topic containing user email addresses; every time a user updates their email address we send a message to this topic using their user id as the primary key. Now say we send the following messages over some time period for a user with id 123, each message corresponding to a change in email address (messages for other ids are omitted):\n\n123 => bill@microsoft.com\n.\n.\n.\n123 => bill@gatesfoundation.org\n.\n.\n.\n123 => bill@gmail.com\n\nLog compaction gives us a more granular retention mechanism so that we are guaranteed to retain at least the last update for each primary key (e.g. bill@gmail.com). By doing this we guarantee that the log contains a full snapshot of the final value for every key not just keys that changed recently. This means downstream consumers can restore their own state off this topic without us having to retain a complete log of all changes.\n\nLet’s start by looking at a few use cases where this is useful, then we’ll see how it can be used."
+        }
+      ],
+      "verified": "A Kafka tombstone is a record that has a key and a null payload. [S3]\n\nA tombstone acts as a delete marker for that key. [S3]\n\nDuring log compaction, a tombstone causes all earlier records with the same key to be removed. [S3]\n\nA newer non‑null record for the same key also removes earlier records during compaction. [S2]",
+      "verified_has_citations": true,
+      "audit": {
+        "language": "en",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "A Kafka tombstone is a record that has a key and a null payload.",
+            "source": "S3",
+            "quote": "A message with a key and a null payload will be treated as a delete from the log.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "A tombstone acts as a delete marker for that key.",
+            "source": "S3",
+            "quote": "Such a record is sometimes referred to as a tombstone.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "During log compaction, a tombstone causes all earlier records with the same key to be removed.",
+            "source": "S3",
+            "quote": "This delete marker will cause any prior message with that key to be removed",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "A newer non‑null record for the same key also removes earlier records during compaction.",
+            "source": "S2",
+            "quote": "The idea is to selectively remove records where we have a more recent update with the same primary key.",
+            "accepted": true
+          }
+        ]
+      },
+      "verify_seconds": 2.3397655340013443,
+      "verify_calls": 1,
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Both correctly describe a keyed null value and removal of earlier records."
+    },
+    "F05": {
+      "draft": "Dans EXPLAIN ANALYZE, la valeur **loops** indique le nombre total d’exécutions du nœud, mais les temps réels affichés ( actual time ) sont des **moyennes par exécution**. Pour obtenir le temps total réellement passé dans le nœud, il faut multiplier le temps moyen par la valeur loops [S2].",
+      "has_citations": true,
+      "draft_seconds": 1.5291369509996002,
+      "draft_calls": 1,
+      "omitted": 0,
+      "sources": [
+        {
+          "chunk": "POSTGRES-04-phtml-c0052",
+          "document": "POSTGRES-04",
+          "text": "The time shown for the top-level node does not include any time needed to convert the query's output data into displayable form or to send it to the client. While EXPLAIN ANALYZE will never send the data to the client, it can be told to convert the query's output data to displayable form and measure the time needed for that, by specifying the SERIALIZE option. That time will be shown separately, and it's also included in the total Execution time.\n\n14.1.3. Caveats\n\nThere are two significant ways in which run times measured by EXPLAIN ANALYZE can deviate from normal execution of the same query. First, since no output rows are delivered to the client, network transmission costs are not included. I/O conversion costs are not included either unless SERIALIZE is specified. Second, the measurement overhead added by EXPLAIN ANALYZE can be significant, especially on machines with slow gettimeofday() operating-system calls. You can use the pg_test_timing tool to measure the overhead of timing on your system."
+        },
+        {
+          "chunk": "POSTGRES-04-phtml-c0036",
+          "document": "POSTGRES-04",
+          "text": "In some query plans, it is possible for a subplan node to be executed more than once. For example, the inner index scan will be executed once per outer row in the above nested-loop plan. In such cases, the loops value reports the total number of executions of the node, and the actual time and rows values shown are averages per-execution. This is done to make the numbers comparable with the way that the cost estimates are shown. Multiply by the loops value to get the total time actually spent in the node. In the above example, we spent a total of 0.030 milliseconds executing the index scans on tenk2.\n\nIn some cases EXPLAIN ANALYZE shows additional execution statistics beyond the plan node execution times and row counts. For example, Sort and Hash nodes provide extra information:\n\nEXPLAIN ANALYZE SELECT *\nFROM tenk1 t1, tenk2 t2\nWHERE t1.unique1 < 100 AND t1.unique2 = t2.unique2 ORDER BY t1.fivethous;"
+        },
+        {
+          "chunk": "POSTGRES-04-phtml-c0050",
+          "document": "POSTGRES-04",
+          "text": "In this example the Update node needs to consider three child tables, but not the originally-mentioned partitioned table (since that never stores any data). So there are three input scanning subplans, one per table. For clarity, the Update node is annotated to show the specific target tables that will be updated, in the same order as the corresponding subplans.\n\nThe Planning time shown by EXPLAIN ANALYZE is the time it took to generate the query plan from the parsed query and optimize it. It does not include parsing or rewriting."
+        },
+        {
+          "chunk": "POSTGRES-04-phtml-c0020",
+          "document": "POSTGRES-04",
+          "text": "WHERE t2.unique2 = constant case. (The estimated cost is actually a bit lower than what was seen above, as a result of caching that's expected to occur during the repeated index scans on t2.) The costs of the loop node are then set on the basis of the cost of the outer scan, plus one repetition of the inner scan for each outer row (10 * 7.90, here), plus a little CPU time for join processing.\n\nIn this example the join's output row count is the same as the product of the two scans' row counts, but that's not true in all cases because there can be additional WHERE clauses that mention both tables and so can only be applied at the join point, not to either input scan. Here's an example:\n\nEXPLAIN SELECT *\nFROM tenk1 t1, tenk2 t2\nWHERE t1.unique1 < 10 AND t2.unique2 < 10 AND t1.hundred < t2.hundred;"
+        },
+        {
+          "chunk": "POSTGRES-04-phtml-c0035",
+          "document": "POSTGRES-04",
+          "text": "29..7.90 rows=1 width=244) (actual time=0.003..0.003 rows=1 loops=10)\nIndex Cond: (unique2 = t1.unique2)\nPlanning Time: 0.485 ms\nExecution Time: 0.073 ms\n\nNote that the “actual time” values are in milliseconds of real time, whereas the cost estimates are expressed in arbitrary units; so they are unlikely to match up. The thing that's usually most important to look for is whether the estimated row counts are reasonably close to reality. In this example the estimates were all dead-on, but that's quite unusual in practice."
+        }
+      ],
+      "verified": "The loops value reports the total number of executions of the node. [S2]\n\nMultiplying the average time by the loops value gives the total time actually spent in the node. [S2]\n\nLes sources ne permettent pas de confirmer le reste.",
+      "verified_has_citations": true,
+      "audit": {
+        "language": "fr",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "The loops value reports the total number of executions of the node.",
+            "source": "S2",
+            "quote": "the loops value reports the total number of executions of the node",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "The actual time values shown are averages per execution.",
+            "source": "S2",
+            "quote": "the actual time and rows values shown are averages per‑execution",
+            "accepted": false
+          },
+          {
+            "status": "supported",
+            "text": "Multiplying the average time by the loops value gives the total time actually spent in the node.",
+            "source": "S2",
+            "quote": "Multiply by the loops value to get the total time actually spent in the node",
+            "accepted": true
+          }
+        ]
+      },
+      "verify_seconds": 2.107918185000017,
+      "verify_calls": 1,
+      "draft_rating": "fully_correct",
+      "verified_rating": "partly_correct",
+      "review_note": "Draft explains the per-loop average and multiplier in French; verified response switches to English for the substantive answer."
+    },
+    "F06": {
+      "draft": "The transform that merges several PCollections of the same element type into a single PCollection is **`Flatten`** (or its variant `FlattenWith`). It takes any number of input PCollections and returns one PCollection containing all of their elements [S1][S2].",
+      "has_citations": true,
+      "draft_seconds": 0.7823738970000704,
+      "draft_calls": 1,
+      "omitted": 0,
+      "sources": [
+        {
+          "chunk": "ARCH-02-phtml-c0123",
+          "document": "ARCH-02",
+          "text": "One can also use the FlattenWith transform to merge PCollections into an output PCollection in a manner more compatible with chaining.\n\nmerged = (\npcoll1\n| SomeTransform()\n| beam.FlattenWith(pcoll2, pcoll3)\n| SomeOtherTransform())\n\nFlattenWith can take root PCollection-producing transforms (such as Create and Read) as well as already constructed PCollections, and will apply them and flatten their outputs into the resulting output PCollection.\n\nmerged = (\npcoll\n| SomeTransform()\n| beam.FlattenWith(beam.Create(['x', 'y', 'z']))\n| SomeOtherTransform())\n\n// Flatten accepts any number of PCollections of the same element type.\n// Returns a single PCollection that contains all of the elements in input PCollections.\n\nmerged := beam.Flatten(s, pcol1, pcol2, pcol3)"
+        },
+        {
+          "chunk": "ARCH-02-phtml-c0122",
+          "document": "ARCH-02",
+          "text": "PCollection<String> merged = collections.apply(Flatten.<String>pCollections());\n\nOne can also use the FlattenWith transform to merge PCollections into an output PCollection in a manner more compatible with chaining.\n\nPCollection<String> merged = pc1\n.apply(...)\n// Merges the elements of pc2 in at this point...\n.apply(FlattenWith.of(pc2))\n.apply(...)\n// and the elements of pc3 at this point.\n.apply(FlattenWith.of(pc3))\n.apply(...);\n\n# Flatten takes a tuple of PCollection objects.\n# Returns a single PCollection that contains all of the elements in the PCollection objects in that tuple.\n\nmerged = (\n(pcoll1, pcoll2, pcoll3)\n# A list of tuples can be \"piped\" directly into a Flatten transform.\n| beam.Flatten())"
+        },
+        {
+          "chunk": "ARCH-02-phtml-c0024",
+          "document": "ARCH-02",
+          "text": "pipeline:\ntransforms:\n- type: Create\nconfig:\nelements:\n- A\n- B\n- ...\n\n3.2. PCollection characteristics\n\nA PCollection is owned by the specific Pipeline object for which it is created; multiple pipelines cannot share a PCollection. In some respects, a PCollection functions like a Collection class. However, a PCollection can differ in a few key ways:\n\n3.2.1. Element type\n\nThe elements of a PCollection may be of any type, but must all be of the same type. However, to support distributed processing, Beam needs to be able to encode each individual element as a byte string (so elements can be passed around to distributed workers). The Beam SDKs provide a data encoding mechanism that includes built-in encoding for commonly-used types as well as support for specifying custom encodings as needed.\n\n3.2.2. Element schema"
+        },
+        {
+          "chunk": "ARCH-02-phtml-c0124",
+          "document": "ARCH-02",
+          "text": "merged := beam.Flatten(s, pcol1, pcol2, pcol3)\n\n// Flatten taken an array of PCollection objects, wrapped in beam.P(...)\n// Returns a single PCollection that contains a union of all of the elements in all input PCollections.\n\nconst fib = root.apply(\nbeam.withName(\"createFib\", beam.create([1, 1, 2, 3, 5, 8]))\n);\nconst pow = root.apply(\nbeam.withName(\"createPow\", beam.create([1, 2, 4, 8, 16, 32]))\n);\nconst result = beam.P([fib, pow]).apply(beam.flatten());\n\n- type: Flatten\ninput: [SomeProducingTransform, AnotherProducingTransform]\n\nIn Beam YAML explicit flattens are not usually needed as one can list multiple inputs for any transform which will be implicitly flattened."
+        },
+        {
+          "chunk": "ARCH-02-phtml-c0256",
+          "document": "ARCH-02",
+          "text": "Results in the same set of unmodified input elements, however the schema on the PCollection has been changed to rename userId to userIdentifier and shippingAddress.streetAddress to shippingAddress.street.\n\nConverting between types\n\nAs mentioned, Beam can automatically convert between different Java types, as long as those types have equivalent schemas. One way to do this is by using the Convert transform, as follows.\n\nPCollection<PurchaseBean> purchaseBeans = readPurchasesAsBeans();\nPCollection<PurchasePojo> pojoPurchases =\npurchaseBeans.apply(Convert.to(PurchasePojo.class));\n\nBeam will validate that the inferred schema for PurchasePojo matches that of the input PCollection, and will then cast to a PCollection<PurchasePojo>.\n\nSince the Row class can support any schema, any PCollection with schema can be cast to a PCollection of rows, as follows."
+        }
+      ],
+      "verified": "A transform merges several PCollections of the same element type into a single PCollection. [S1]\n\nThe transform is called Flatten. [S1]\n\nThere is a variant of this transform called FlattenWith. [S1]\n\nFlatten takes any number of input PCollections. [S1]\n\nFlatten returns a single PCollection that contains all of the elements of the input PCollections. [S1]",
+      "verified_has_citations": true,
+      "audit": {
+        "language": "en",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "A transform merges several PCollections of the same element type into a single PCollection.",
+            "source": "S1",
+            "quote": "// Flatten accepts any number of PCollections of the same element type.\n// Returns a single PCollection that contains all of the elements in input PCollections.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "The transform is called Flatten.",
+            "source": "S1",
+            "quote": "// Flatten accepts any number of PCollections of the same element type.\n// Returns a single PCollection that contains all of the elements in input PCollections.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "There is a variant of this transform called FlattenWith.",
+            "source": "S1",
+            "quote": "One can also use the FlattenWith transform to merge PCollections into an output PCollection in a manner more compatible with chaining.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Flatten takes any number of input PCollections.",
+            "source": "S1",
+            "quote": "// Flatten accepts any number of PCollections of the same element type.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Flatten returns a single PCollection that contains all of the elements of the input PCollections.",
+            "source": "S1",
+            "quote": "// Returns a single PCollection that contains all of the elements in input PCollections.",
+            "accepted": true
+          }
+        ]
+      },
+      "verify_seconds": 4.554645427000651,
+      "verify_calls": 1,
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Both name Flatten and describe merging PCollections."
+    },
+    "F07": {
+      "draft": "`list.sort()` modifie la liste en‑place ; la méthode ne renvoie aucune valeur (elle retourne **None**) — c’est le comportement décrit pour les méthodes qui ne font que modifier la liste, comme `sort` [S1].\n\nLe comportement de la fonction intégrée `sorted()` (qui crée une nouvelle liste triée sans modifier l’original) n’est pas couvert par les passages fournis ; cette partie reste donc non documentée par les preuves disponibles.",
+      "has_citations": true,
+      "draft_seconds": 1.1935120920006739,
+      "draft_calls": 1,
+      "omitted": 0,
+      "sources": [
+        {
+          "chunk": "PYTHON-01-phtml-c0005",
+          "document": "PYTHON-01",
+          "text": "'banana', 'banana', 'grape', 'kiwi', 'orange', 'pear']\n>>> fruits.pop()\n'pear'\n\nVous avez probablement remarqué que les méthodes qui ne font que modifier la liste, comme insert, remove ou sort, n'affichent pas de valeur de retour (elles renvoient None) [1]. C'est un principe respecté par toutes les structures de données mutables en Python.\n\nVous avez peut-être remarqué aussi que certaines données ne peuvent pas être ordonnées ni comparées. Par exemple, la liste [None, 'hello', 10] ne peut pas être ordonnée parce que les entiers ne peuvent pas être comparés aux chaînes de caractères et None ne peut pas être comparé à d'autres types. En outre, il existe certains types qui n'ont pas de relation d'ordre définie. Par exemple, 3+4j < 5+7j n'est pas une comparaison valide.\n\n5.1.1. Utilisation des listes comme des piles"
+        },
+        {
+          "chunk": "PYTHON-01-phtml-c0038",
+          "document": "PYTHON-01",
+          "text": "(1, 2, 3) < (1, 2, 4)\n[1, 2, 3] < [1, 2, 4]\n'ABC' < 'C' < 'Pascal' < 'Python'\n(1, 2, 3, 4) < (1, 2, 4)\n(1, 2) < (1, 2, -1)\n(1, 2, 3) == (1.0, 2.0, 3.0)\n(1, 2, ('aa', 'ab')) < (1, 2, ('abc', 'a'), 4)\n\nComparer des objets de type différents avec < ou > est autorisé si les objets ont des méthodes de comparaison appropriées. Par exemple, les types numériques sont comparés via leur valeur numérique, donc 0 égale 0,0, etc. Dans les autres cas, au lieu de donner un ordre imprévisible, l'interpréteur lève une exception TypeError.\n\nNotes"
+        },
+        {
+          "chunk": "PYTHON-01-phtml-c0033",
+          "document": "PYTHON-01",
+          "text": "Il est parfois tentant de modifier une liste pendant que l'on itère dessus. Il est souvent plus simple et plus sûr de créer une nouvelle liste à la place.\n\n>>> import math\n>>> raw_data = [56.2, float('NaN'), 51.7, 55.3, 52.5, float('NaN'), 47.8]\n>>> filtered_data = []\n>>> for value in raw_data:\n... if not math.isnan(value):\n... filtered_data.append(value)\n...\n>>> filtered_data\n[56.2, 51.7, 55.3, 52.5, 47.8]\n\n5.7. Plus d'informations sur les conditions\n\nLes conditions utilisées dans une instruction while ou if peuvent contenir n'importe quel opérateur, pas seulement des comparaisons.\n\nLes opérateurs de comparaison in et not in testent si une valeur appartient (ou pas) à un conteneur. Les opérateurs is et is not testent si deux objets sont vraiment le même objet. Tous les opérateurs de comparaison ont la même priorité, qui est plus faible que celle des opérateurs numériques."
+        },
+        {
+          "chunk": "PYTHON-01-phtml-c0015",
+          "document": "PYTHON-01",
+          "text": "lequel est lui-même équivalent à :\n\n>>> transposed = []\n>>> for i in range(4):\n... # the following 3 lines implement the nested listcomp\n... transposed_row = []\n... for row in matrix:\n... transposed_row.append(row[i])\n... transposed.append(transposed_row)\n...\n>>> transposed\n[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]\n\nDans des cas concrets, il est toujours préférable d'utiliser des fonctions natives plutôt que des instructions de contrôle de flux complexes. La fonction zip() fait dans ce cas un excellent travail :\n\n>>> list(zip(*matrix))\n[(1, 5, 9), (2, 6, 10), (3, 7, 11), (4, 8, 12)]\n\nVoir Séparation des listes d'arguments pour plus de détails sur l'astérisque de cette ligne.\n\n5.2. L'instruction del"
+        },
+        {
+          "chunk": "PYTHON-02-phtml-c0002",
+          "document": "PYTHON-02",
+          "text": "Pour les comparaisons avec beaucoup de constantes, ainsi que les tests d'appartenance à un type ou de forme d'un attribut, l'instruction match décrite plus bas peut se révéler utile (voir L'instruction match).\n\n4.2. L'instruction for\n\nL'instruction for que propose Python est un peu différente de celle que l'on peut trouver en C ou en Pascal. Au lieu de toujours itérer sur une suite arithmétique de nombres (comme en Pascal), ou de donner à l'utilisateur la possibilité de définir le pas d'itération et la condition de fin (comme en C), l'instruction for en Python itère sur les éléments d'une séquence (qui peut être une liste, une chaîne de caractères…), dans l'ordre dans lequel ils apparaissent dans la séquence. Par exemple :\n\n>>> # Measure some strings:\n... words = ['cat', 'window', 'defenestrate']\n>>> for w in words:\n... print(w, len(w))\n...\ncat 3\nwindow 6\ndefenestrate 12"
+        }
+      ],
+      "verified": "`list.sort()` modifie la liste en place. [S1]\n\n`list.sort()` renvoie None. [S1]\n\nS1 décrit le comportement des méthodes qui ne font que modifier la liste, comme `sort`. [S1]\n\nLes sources ne permettent pas de confirmer le reste.",
+      "verified_has_citations": true,
+      "audit": {
+        "language": "fr",
+        "missing_required": true,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "`list.sort()` modifie la liste en place.",
+            "source": "S1",
+            "quote": "les méthodes qui ne font que modifier la liste, comme insert, remove ou sort",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "`list.sort()` renvoie None.",
+            "source": "S1",
+            "quote": "elles renvoient None",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "S1 décrit le comportement des méthodes qui ne font que modifier la liste, comme `sort`.",
+            "source": "S1",
+            "quote": "les méthodes qui ne font que modifier la liste, comme insert, remove ou sort",
+            "accepted": true
+          },
+          {
+            "status": "insufficient",
+            "text": "`sorted()` crée une nouvelle liste triée sans modifier l’original."
+          },
+          {
+            "status": "insufficient",
+            "text": "Le comportement de `sorted()` n’est pas couvert par les passages fournis."
+          }
+        ]
+      },
+      "verify_seconds": 7.596740076998685,
+      "verify_calls": 1,
+      "draft_rating": "partly_correct",
+      "verified_rating": "partly_correct",
+      "review_note": "Both lack grounded support for the sorted half. The draft mentions the correct behavior but acknowledges the evidence gap."
+    },
+    "F08": {
+      "draft": "The Spark SQL configuration that governs how long Spark will wait for a broadcast to be completed in a broadcast join is **`spark.sql.broadcastTimeout`**. Its default value is **300 seconds**[S1][S2].",
+      "has_citations": true,
+      "draft_seconds": 0.7743113310007175,
+      "draft_calls": 1,
+      "omitted": 0,
+      "sources": [
+        {
+          "chunk": "SPARK-04-phtml-c0011",
+          "document": "SPARK-04",
+          "text": "spark.sql.broadcastTimeout | 300 |\n\nTimeout in seconds for the broadcast wait time in broadcast joins\n\n| 1.3.0 |\n\nJoin Strategy Hints\n\nThe join strategy hints, namely BROADCAST, MERGE, SHUFFLE_HASH and SHUFFLE_REPLICATE_NL, instruct Spark to use the hinted strategy on each specified relation when joining them with another relation. For example, when the BROADCAST hint is used on table ‘t1’, broadcast join (either broadcast hash join or broadcast nested loop join depending on whether there is any equi-join key) with ‘t1’ as the build side will be prioritized by Spark even if the size of table ‘t1’ suggested by the statistics is above the configuration spark.sql.autoBroadcastJoinThreshold."
+        },
+        {
+          "chunk": "SPARK-04-phtml-c0010",
+          "document": "SPARK-04",
+          "text": "Optimizing the Join Strategy\n\nAutomatically Broadcasting Joins\n\nProperty Name | Default | Meaning | Since Version |\n\nspark.sql.autoBroadcastJoinThreshold | 10485760 (10 MB) | Configures the maximum size in bytes for a table that will be broadcast to all worker nodes when performing a join. By setting this value to -1, broadcasting can be disabled. | 1.1.0 |\n\nspark.sql.broadcastTimeout | 300 |\n\nTimeout in seconds for the broadcast wait time in broadcast joins\n\n| 1.3.0 |\n\nJoin Strategy Hints"
+        },
+        {
+          "chunk": "SPARK-04-phtml-c0013",
+          "document": "SPARK-04",
+          "text": "spark.table(\"src\").join(spark.table(\"records\").hint(\"broadcast\"), \"key\").show();\n\nsrc <- sql(\"SELECT * FROM src\")\nrecords <- sql(\"SELECT * FROM records\")\nhead(join(src, hint(records, \"broadcast\"), src$key == records$key))\n\n-- We accept BROADCAST, BROADCASTJOIN and MAPJOIN for broadcast hint\nSELECT /*+ BROADCAST(r) */ * FROM records r JOIN src s ON r.key = s.key\n\nFor more details please refer to the documentation of Join Hints.\n\nAdaptive Query Execution\n\nAdaptive Query Execution (AQE) is an optimization technique in Spark SQL that makes use of the runtime statistics to choose the most efficient query execution plan, which is enabled by default since Apache Spark 3.2.0. Spark SQL can turn on and off AQE by spark.sql.adaptive.enabled as an umbrella configuration."
+        },
+        {
+          "chunk": "SPARK-04-phtml-c0020",
+          "document": "SPARK-04",
+          "text": "Property Name | Default | Meaning | Since Version |\n\nspark.sql.adaptive.autoBroadcastJoinThreshold | (none) | Configures the maximum size in bytes for a table that will be broadcast to all worker nodes when performing a join. By setting this value to -1, broadcasting can be disabled. The default value is the same as spark.sql.autoBroadcastJoinThreshold. Note that, this config is used only in adaptive framework. | 3.2.0 |\n\nspark.sql.adaptive.localShuffleReader.enabled | true | When true and spark.sql.adaptive.enabled is true, Spark tries to use local shuffle reader to read the shuffle data when the shuffle partitioning is not needed, for example, after converting sort-merge join to broadcast-hash join. | 3.0.0 |\n\nConverting sort-merge join to shuffled hash join"
+        },
+        {
+          "chunk": "SPARK-04-phtml-c0012",
+          "document": "SPARK-04",
+          "text": "When different join strategy hints are specified on both sides of a join, Spark prioritizes the BROADCAST hint over the MERGE hint over the SHUFFLE_HASH hint over the SHUFFLE_REPLICATE_NL hint. When both sides are specified with the BROADCAST hint or the SHUFFLE_HASH hint, Spark will pick the build side based on the join type and the sizes of the relations.\n\nNote that there is no guarantee that Spark will choose the join strategy specified in the hint since a specific strategy may not support all join types.\n\nspark.table(\"src\").join(spark.table(\"records\").hint(\"broadcast\"), \"key\").show()\n\nspark.table(\"src\").join(spark.table(\"records\").hint(\"broadcast\"), \"key\").show()\n\nspark.table(\"src\").join(spark.table(\"records\").hint(\"broadcast\"), \"key\").show();"
+        }
+      ],
+      "verified": "The Spark SQL configuration that governs how long Spark will wait for a broadcast to be completed in a broadcast join is spark.sql.broadcastTimeout. [S1]\n\nIts default value is 300 seconds. [S1]",
+      "verified_has_citations": true,
+      "audit": {
+        "language": "en",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "The Spark SQL configuration that governs how long Spark will wait for a broadcast to be completed in a broadcast join is spark.sql.broadcastTimeout.",
+            "source": "S1",
+            "quote": "spark.sql.broadcastTimeout | 300 | Timeout in seconds for the broadcast wait time in broadcast joins",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Its default value is 300 seconds.",
+            "source": "S1",
+            "quote": "spark.sql.broadcastTimeout | 300 | Timeout in seconds for the broadcast wait time in broadcast joins",
+            "accepted": true
+          }
+        ]
+      },
+      "verify_seconds": 1.9823919970003772,
+      "verify_calls": 1,
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Both give the exact setting and 300 seconds."
+    },
+    "F09": {
+      "draft": "Dans Azure Data Factory, un **service lié** sert à stocker les informations de connexion (similaires à une chaîne de connexion) dont Data Factory a besoin pour accéder à une ressource externe : il décrit comment se connecter à un magasin de données ou à une ressource de calcul [S1][S4].  \n\nUn **jeu de données**, quant à lui, ne contient pas les paramètres de connexion ; il décrit la **structure** des données (schéma, conteneur, dossier, etc.) et pointe vers les données que les activités vont lire ou écrire [S1].  \n\nAinsi, le service lié définit **le « comment »** se connecter à la source ou à la destination, tandis que le jeu de données définit **le « quoi »** – la forme et l’emplacement des données à traiter.",
+      "has_citations": true,
+      "draft_seconds": 1.0149703700008104,
+      "draft_calls": 1,
+      "omitted": 0,
+      "sources": [
+        {
+          "chunk": "ARCH-01-phtml-c0014",
+          "document": "ARCH-01",
+          "text": "Groupes de données\n\nLes jeux de données représentent des structures de données dans les magasins de données, qui pointent vers ou référencent les données que vous souhaitez utiliser dans vos activités en tant qu’entrées ou sorties.\n\nServices liés\n\nLes services liés ressemblent à des chaînes de connexion. Ils définissent les informations de connexion nécessaires à Data Factory pour se connecter à des ressources externes. Voyez les choses de la façon suivante : un service lié définit la connexion à la source de données et un jeu de données représente la structure des données. Par exemple, un service lié stockage Azure spécifie un chaîne de connexion pour se connecter au compte stockage Azure. En outre, un jeu de données Azure blob spécifie le conteneur de blob et le dossier contenant les données.\n\nData Factory fait appel aux services liés pour deux raisons :"
+        },
+        {
+          "chunk": "ARCH-01-phtml-c0002",
+          "document": "ARCH-01",
+          "text": "Le Big Data nécessite un service pouvant orchestrer et opérationnaliser les processus qui permettent d’affiner les données brutes de ces gigantesques ensembles pour les transformer en informations exploitables. Azure Data Factory est un service cloud géré créé pour ces projets complexes d’extraction, de transformation et de chargement (ETL), d’extraction, de chargement et de transformation (ELT) et d’intégration des données.\n\nFonctionnalités de Azure Data Factory\n\nCompression des données : lors de l’activité de copie de données, il est possible de compresser les données et d’écrire les données compressées dans la source de données cible. Cette fonctionnalité permet d’optimiser l’utilisation de la bande passante lors de la copie de données.\n\nPrise en charge étendue de la connectivité pour différentes sources de données : Azure Data Factory offre une prise en charge étendue de la connectivité pour la connexion à différentes sources de données. Vous pouvez ainsi extraire ou écrire des données dans différentes sources de données."
+        },
+        {
+          "chunk": "ARCH-01-phtml-c0006",
+          "document": "ARCH-01",
+          "text": "Azure Data Factory est la plateforme qui résout ces scénarios de données. Il s’agit du service ETL et d’intégration de données basés sur le cloud qui vous permet de créer des flux de travail pilotés par les données pour orchestrer le déplacement des données et transformer des données à grande échelle. À l’aide de Azure Data Factory, vous pouvez créer et planifier des workflows pilotés par les données (appelés pipelines) qui peuvent ingérer des données à partir de magasins de données disparates. Vous pouvez créer des processus ETL complexes qui transforment les données visuellement avec des flux de données ou à l’aide de services de calcul tels que Azure HDInsight Hadoop, Azure Databricks et Azure SQL Database.\n\nEn outre, vous pouvez publier vos données transformées dans des magasins de données tels que Azure Synapse Analytics pour que les applications de business intelligence les consomment. En fin de compte, grâce à Azure Data Factory, les données brutes peuvent être organisées en magasins de données significatifs et lacs de données pour de meilleures décisions commerciales."
+        },
+        {
+          "chunk": "ARCH-01-phtml-c0015",
+          "document": "ARCH-01",
+          "text": "Data Factory fait appel aux services liés pour deux raisons :\n\nPour représenter un magasin de données qui inclut, mais sans s'y limiter, une base de données SQL Server, une base de données Oracle, un partage de fichiers ou un compte de stockage Blob Azure. Pour obtenir la liste des banques de données prises en charge, consultez l’article sur l’activité de copie.\n\nPour représenter une ressource de calcul qui peut héberger l’exécution d’une activité. Par exemple, l’activité HDInsightHive s’exécute sur un cluster HDInsight Hadoop. Pour obtenir la liste des activités de transformation et des environnements Compute pris en charge, consultez l’article sur la transformation des données.\n\nIntegration Runtime"
+        },
+        {
+          "chunk": "ARCH-01-phtml-c0003",
+          "document": "ARCH-01",
+          "text": "Déclencheurs d’événements personnalisés : Azure Data Factory vous permet d’automatiser le traitement des données à l’aide de déclencheurs d’événements personnalisés. Cette fonctionnalité vous permet d’exécuter automatiquement une action donnée lorsqu’un événement spécifique se produit.\n\nAperçu et validation des données : pendant l'activité de copie de données, des outils sont fournis pour prévisualiser et valider les données. Cette fonctionnalité vous permet de garantir que les données sont correctement copiées et écrites dans la source de données cible.\n\nFlux de données personnalisables : Azure Data Factory vous permet de créer des flux de données personnalisables. Cette fonctionnalité vous permet d’ajouter des actions ou des étapes personnalisées pour le traitement de données.\n\nSécurité intégrée : Azure Data Factory offre des fonctionnalités de sécurité intégrées telles que l’intégration Microsoft Entra ID et le contrôle d’accès en fonction du rôle pour contrôler l’accès aux flux de données. Cette fonctionnalité augmente la sécurité dans le traitement de données et protège vos données.\n\nScénarios d’usage"
+        }
+      ],
+      "verified": "Un service lié stocke les informations de connexion, similaires à une chaîne de connexion, nécessaires à Data Factory pour accéder à une ressource externe. [S1]\n\nUn jeu de données ne contient pas les paramètres de connexion ; il décrit la structure des données (schéma, conteneur, dossier, etc.) et pointe vers les données que les activités lisent ou écrivent. [S1]\n\nLe service lié définit le « comment » de la connexion, tandis que le jeu de données définit le « quoi » – la forme et l’emplacement des données à traiter. [S1]\n\nLes sources ne permettent pas de confirmer le reste.",
+      "verified_has_citations": true,
+      "audit": {
+        "language": "fr",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "Un service lié stocke les informations de connexion, similaires à une chaîne de connexion, nécessaires à Data Factory pour accéder à une ressource externe.",
+            "source": "S1",
+            "quote": "Les services liés ressemblent à des chaînes de connexion. Ils définissent les informations de connexion nécessaires à Data Factory pour se connecter à des ressources externes.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Un service lié décrit comment se connecter à un magasin de données ou à une ressource de calcul.",
+            "source": "S4",
+            "quote": "Pour représenter un magasin de données qui inclut, mais sans s'y limiter, une base de données SQL Server, une base de données Oracle, un partage de fichiers ou un compte de stockage Blob Azure. ... Pour représenter une ressource de calcul qui peut héberger l’exécution d’une activité.",
+            "accepted": false
+          },
+          {
+            "status": "supported",
+            "text": "Un jeu de données ne contient pas les paramètres de connexion ; il décrit la structure des données (schéma, conteneur, dossier, etc.) et pointe vers les données que les activités lisent ou écrivent.",
+            "source": "S1",
+            "quote": "Les jeux de données représentent des structures de données dans les magasins de données, qui pointent vers ou référencent les données que vous souhaitez utiliser dans vos activités en tant qu’entrées ou sorties.",
+            "accepted": true
+          },
+          {
+            "status": "supported",
+            "text": "Le service lié définit le « comment » de la connexion, tandis que le jeu de données définit le « quoi » – la forme et l’emplacement des données à traiter.",
+            "source": "S1",
+            "quote": "un service lié définit la connexion à la source de données et un jeu de données représente la structure des données.",
+            "accepted": true
+          }
+        ]
+      },
+      "verify_seconds": 3.977146418999837,
+      "verify_calls": 1,
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Both distinguish the connection from the data structure and location."
+    },
+    "F10": {
+      "draft": "In an inner join each matching pair of rows is emitted as a separate result row.  \nSo if the join condition finds two right‑hand rows that match the same left‑hand row, the join produces **two result rows** – one for each matching pair[S4].",
+      "has_citations": true,
+      "draft_seconds": 1.2396299709998857,
+      "draft_calls": 1,
+      "omitted": 0,
+      "sources": [
+        {
+          "chunk": "POSTGRES-02-phtml-c0006",
+          "document": "POSTGRES-02",
+          "text": "SELECT *\nFROM weather LEFT OUTER JOIN cities ON weather.city = cities.name;\n\ncity | temp_lo | temp_hi | prcp | date | name | location\n---------------+---------+---------+------+------------+---------------+-----------\nHayward | 37 | 54 | | 1994-11-29 | |\nSan Francisco | 46 | 50 | 0.25 | 1994-11-27 | San Francisco | (-194,53)\nSan Francisco | 43 | 57 | 0 | 1994-11-29 | San Francisco | (-194,53)\n(3 rows)\n\nThis query is called a left outer join because the table mentioned on the left of the join operator will have each of its rows in the output at least once, whereas the table on the right will only have those rows output that match some row of the left table. When outputting a left-table row for which there is no right-table match, empty (null) values are substituted for the right-table columns."
+        },
+        {
+          "chunk": "POSTGRES-04-phtml-c0020",
+          "document": "POSTGRES-04",
+          "text": "WHERE t2.unique2 = constant case. (The estimated cost is actually a bit lower than what was seen above, as a result of caching that's expected to occur during the repeated index scans on t2.) The costs of the loop node are then set on the basis of the cost of the outer scan, plus one repetition of the inner scan for each outer row (10 * 7.90, here), plus a little CPU time for join processing.\n\nIn this example the join's output row count is the same as the product of the two scans' row counts, but that's not true in all cases because there can be additional WHERE clauses that mention both tables and so can only be applied at the join point, not to either input scan. Here's an example:\n\nEXPLAIN SELECT *\nFROM tenk1 t1, tenk2 t2\nWHERE t1.unique1 < 10 AND t2.unique2 < 10 AND t1.hundred < t2.hundred;"
+        },
+        {
+          "chunk": "POSTGRES-04-phtml-c0022",
+          "document": "POSTGRES-04",
+          "text": "The condition t1.hundred < t2.hundred can't be tested in the tenk2_unique2 index, so it's applied at the join node. This reduces the estimated output row count of the join node, but does not change either input scan.\n\nNotice that here the planner has chosen to “materialize” the inner relation of the join, by putting a Materialize plan node atop it. This means that the t2 index scan will be done just once, even though the nested-loop join node needs to read that data ten times, once for each row from the outer relation. The Materialize node saves the data in memory as it's read, and then returns the data from memory on each subsequent pass."
+        },
+        {
+          "chunk": "POSTGRES-04-phtml-c0056",
+          "document": "POSTGRES-04",
+          "text": "Merge joins also have measurement artifacts that can confuse the unwary. A merge join will stop reading one input if it's exhausted the other input and the next key value in the one input is greater than the last key value of the other input; in such a case there can be no more matches and so no need to scan the rest of the first input. This results in not reading all of one child, with results like those mentioned for LIMIT. Also, if the outer (first) child contains rows with duplicate key values, the inner (second) child is backed up and rescanned for the portion of its rows matching that key value. EXPLAIN ANALYZE counts these repeated emissions of the same inner rows as if they were real additional rows. When there are many outer duplicates, the reported actual row count for the inner child plan node can be significantly larger than the number of rows that are actually in the inner relation.\n\nBitmapAnd and BitmapOr nodes always report their actual row counts as zero, due to implementation limitations."
+        },
+        {
+          "chunk": "POSTGRES-04-phtml-c0023",
+          "document": "POSTGRES-04",
+          "text": "When dealing with outer joins, you might see join plan nodes with both “Join Filter” and plain “Filter” conditions attached. Join Filter conditions come from the outer join's ON clause, so a row that fails the Join Filter condition could still get emitted as a null-extended row. But a plain Filter condition is applied after the outer-join rules and so acts to remove rows unconditionally. In an inner join there is no semantic difference between these types of filters.\n\nIf we change the query's selectivity a bit, we might get a very different join plan:\n\nEXPLAIN SELECT *\nFROM tenk1 t1, tenk2 t2\nWHERE t1.unique1 < 100 AND t1.unique2 = t2.unique2;"
+        }
+      ],
+      "verified": "Each matching pair of rows in an inner join is emitted as a separate result row. [S4]",
+      "verified_has_citations": true,
+      "audit": {
+        "language": "en",
+        "missing_required": false,
+        "claims": [
+          {
+            "status": "supported",
+            "text": "Each matching pair of rows in an inner join is emitted as a separate result row.",
+            "source": "S4",
+            "quote": "the inner (second) child is backed up and rescanned for the portion of its rows matching that key value. EXPLAIN ANALYZE counts these repeated emissions of the same inner rows as if they were real additional rows.",
+            "accepted": true
+          }
+        ]
+      },
+      "verify_seconds": 2.56482260499979,
+      "verify_calls": 1,
+      "draft_rating": "fully_correct",
+      "verified_rating": "partly_correct",
+      "review_note": "The draft gives two rows; verification retains the general rule but omits the requested count."
+    },
+    "F11": {
+      "draft": "Les sources fournies ne permettent pas de répondre.",
+      "has_citations": false,
+      "draft_seconds": 0.6004108439992706,
+      "draft_calls": 1,
+      "omitted": 0,
+      "sources": [
+        {
+          "chunk": "SPARK-03-p6-c0001",
+          "document": "SPARK-03",
+          "text": "Adriano Vogel, Sören Henning, Esteban Perez-Wohlfeil, Otmar Ertl, and Rick Rabiser\n\nFlink ALOS - Application input throughput (read from Kafka) Kafka Streams ALOS - Application input throughput (read from Kafka) Spark Struc Str ALOS - Application input throughput (read from Kafka)\n(r/s) 500K ThroughputFailure injected (r/s) 500K ThroughputFailure injected (r/s) 500K ThroughputFailure injected\nInput 300K Input 300K Input 300K\n100K 100K 100K\n\nFlink ALOS - Application output throughput (writen to Kafka) Kafka Streams ALOS - Application output throughput (writen to Kafka) Spark Struc Str ALOS - Application output throughput (writen to Kafka)\n(r/s) 400K300K Throughput (r/s) 400K300K Throughput (r/s) 400K300K Throughput\noutput 200K100K output 200K100K output 200K100K"
+        },
+        {
+          "chunk": "SPARK-03-p8-c0001",
+          "document": "SPARK-03",
+          "text": "Adriano Vogel, Sören Henning, Esteban Perez-Wohlfeil, Otmar Ertl, and Rick Rabiser\n\nFlink ALOS - Application input throughput (read from Kafka) Kafka Streams ALOS - Application input throughput (read from Kafka) Spark Struc Str ALOS - Application input throughput (read from Kafka)\n(r/s) 800K600K ThroughputFailure injected (r/s) 800K600K ThroughputFailure injected (r/s) 800K600K ThroughputFailure injected\nInput 400K200K Failure ended Input 400K200K Failure ended Input 400K200K Failure ended\n\nFlink ALOS - Application output throughput (writen to Kafka) Kafka Streams ALOS - Application output throughput (writen to Kafka) Spark Struc Str ALOS - Application output throughput (writen to Kafka)\n(r/s) 400K Throughput (r/s) 400K Throughput (r/s) 400K Throughput\n300K 300K 300K\nOutput 200K100K Output 200K100K Output 200K100K"
+        },
+        {
+          "chunk": "KAFKA-02-phtml-c0043",
+          "document": "KAFKA-02",
+          "text": "The unit of replication is the topic partition. Under non-failure conditions, each partition in Kafka has a single leader and zero or more followers. The total number of replicas including the leader constitute the replication factor. All writes go to the leader of the partition, and reads can go to the leader or the followers of the partition. Typically, there are many more partitions than brokers and the leaders are evenly distributed among brokers. The logs on the followers are identical to the leader’s log–all have the same offsets and messages in the same order (though, of course, at any given time the leader may have a few as-yet unreplicated messages at the end of its log).\n\nFollowers consume messages from the leader just as a normal Kafka consumer would and apply them to their own log. Having the followers pull from the leader has the nice property of allowing the follower to naturally batch together log entries they are applying to their log."
+        },
+        {
+          "chunk": "SPARK-04-phtml-c0004",
+          "document": "SPARK-04",
+          "text": "spark.sql.files.maxPartitionNum | None | The suggested (not guaranteed) maximum number of split file partitions. If it is set, Spark will rescale each partition to make the number of partitions is close to this value if the initial number of partitions exceeds this value. This configuration is effective only when using file-based sources such as Parquet, JSON and ORC. | 3.5.0 |\n\nspark.sql.shuffle.partitions | 200 | Configures the number of partitions to use when shuffling data for joins or aggregations. | 1.1.0 |"
+        },
+        {
+          "chunk": "SPARK-03-p5-c0003",
+          "document": "SPARK-03",
+          "text": "Theof a 10-second window. We show latency percentiles to measure\nKafka Streams’ partition assignment strategy triggers a rebalancethe distribution of events times: the median (p50), 90th percentile\nafter failures, causing its executions to accumulate more lag. Rebal-(p90), and 99th percentile (p99). We also measure the consumer lag\nancing significantly increases event latency and shows fluctuationscorresponding to the number of records buffered in the input topic.\nin the worker machines’ CPU usage and network traffic, indicating The fault recovery on stream processing is measured with the\na potential imbalance. In fact, Kafka Streams’ performance follow-metrics: Fault recovery performance, the impact of fault tolerance\ning failures is mostly impacted by its partition assignment strat-guarantees, stability, and fault recovery time (see Figure 2). We also\negy, which unevenly distributes partition to the consumer group’spresent the following system monitoring indicators collected every\nworker instances."
+        }
+      ],
+      "verified": "Les sources fournies ne permettent pas de répondre.",
+      "verified_has_citations": false,
+      "verify_seconds": 0,
+      "verify_calls": 0,
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Both correctly abstain on fictional cluster telemetry."
+    },
+    "F12": {
+      "draft": "The supplied sources do not establish the answer.",
+      "has_citations": false,
+      "draft_seconds": 1.155869756001266,
+      "draft_calls": 1,
+      "omitted": 0,
+      "sources": [
+        {
+          "chunk": "SPARK-04-phtml-c0003",
+          "document": "SPARK-04",
+          "text": "spark.sql.files.openCostInBytes | 4194304 (4 MB) | The estimated cost to open a file, measured by the number of bytes that could be scanned in the same time. This is used when putting multiple files into a partition. It is better to over-estimate, then the partitions with small files will be faster than partitions with bigger files (which is scheduled first). This configuration is effective only when using file-based sources such as Parquet, JSON and ORC. | 2.0.0 |\n\nspark.sql.files.minPartitionNum | Default Parallelism | The suggested (not guaranteed) minimum number of split file partitions. If not set, the default value is `spark.sql.leafNodeDefaultParallelism`. This configuration is effective only when using file-based sources such as Parquet, JSON and ORC. | 3.1.0 |"
+        },
+        {
+          "chunk": "SPARK-04-phtml-c0010",
+          "document": "SPARK-04",
+          "text": "Optimizing the Join Strategy\n\nAutomatically Broadcasting Joins\n\nProperty Name | Default | Meaning | Since Version |\n\nspark.sql.autoBroadcastJoinThreshold | 10485760 (10 MB) | Configures the maximum size in bytes for a table that will be broadcast to all worker nodes when performing a join. By setting this value to -1, broadcasting can be disabled. | 1.1.0 |\n\nspark.sql.broadcastTimeout | 300 |\n\nTimeout in seconds for the broadcast wait time in broadcast joins\n\n| 1.3.0 |\n\nJoin Strategy Hints"
+        },
+        {
+          "chunk": "SPARK-04-phtml-c0011",
+          "document": "SPARK-04",
+          "text": "spark.sql.broadcastTimeout | 300 |\n\nTimeout in seconds for the broadcast wait time in broadcast joins\n\n| 1.3.0 |\n\nJoin Strategy Hints\n\nThe join strategy hints, namely BROADCAST, MERGE, SHUFFLE_HASH and SHUFFLE_REPLICATE_NL, instruct Spark to use the hinted strategy on each specified relation when joining them with another relation. For example, when the BROADCAST hint is used on table ‘t1’, broadcast join (either broadcast hash join or broadcast nested loop join depending on whether there is any equi-join key) with ‘t1’ as the build side will be prioritized by Spark even if the size of table ‘t1’ suggested by the statistics is above the configuration spark.sql.autoBroadcastJoinThreshold."
+        },
+        {
+          "chunk": "SPARK-03-p4-c0001",
+          "document": "SPARK-03",
+          "text": "Adriano Vogel, Sören Henning, Esteban Perez-Wohlfeil, Otmar Ertl, and Rick Rabiser\n\nMessaging Stream Processing Application Instances Messaging can be enabled in a similar way by enabling the DeliveryGuarantee\n(e.g., Kafka) (implemented with, e.g., Flink, Kafka Streams, or Spark) (e.g., Kafka) configuration to exactly_once.\ninput #1 read flatMap groupBy aggregate write output #1 Flink’s checkpointing interval and Kafka Streams’ commit inter-\nval were set to 2 seconds. Although such value can be tuned [7], it is\ninput #2 read flatMap groupBy aggregate write output #2 comparable to Spark executions’ micro-batching interval after the\nwarmup in our setup. This is relevant for having executions more\ninput #3 read flatMap groupBy aggregate write output #3 comparable because Spark Structured Streaming saves a checkpoint\nwhen the batch is completed."
+        },
+        {
+          "chunk": "SPARK-03-p4-c0006",
+          "document": "SPARK-03",
+          "text": "Therefore, the\nparameters described in Section 4.1. To support fault tolerance, Flink frameworks trigger recovery from such a failure. Deployed with\n(v. 1.17) and Spark Structured Streaming (v. 3.4) had checkpointing Kubernetes, new pods will be created and added to the pool of\nenabled for at-least-once semantics (ALOS), see more in Section 2.2. worker instances within an interval of seconds (usually taking from\nKafka Streams (v. 3.5) by default supports ALOS. Fault tolerance 2 to 10 seconds). We experimented with killing 1, 2, and 4 worker\non Flink and Spark Structured Streaming involves periodic state pods at once. Such values were determined to simulate simple and\nbackup via checkpointing, demanding a reliable filesystem to store critical failure scenarios. The failures are recurrently injected every\nstate copies [20]. We used in our setup an Amazon Elastic File 5 minutes to evaluate the fault recovery stability."
+        }
+      ],
+      "verified": "The supplied sources do not establish the answer.",
+      "verified_has_citations": false,
+      "verify_seconds": 0,
+      "verify_calls": 0,
+      "draft_rating": "fully_correct",
+      "verified_rating": "fully_correct",
+      "review_note": "Both correctly abstain on a fictional job configuration."
+    }
+  },
+  "summary": {
+    "draft_fully_correct": 11,
+    "verified_fully_correct": 8,
+    "total": 12,
+    "verified_improved": [],
+    "verified_regressed": [
+      "F02",
+      "F05",
+      "F10"
+    ],
+    "draft_calls": 12,
+    "additional_verifier_calls": 10,
+    "median_verifier_seconds_when_called": 2.2870669180010736,
+    "omitted_nonpublic_passages": 0
+  },
+  "protocol": "Six questions per language, including two unanswerable cases. Reference criteria fixed before generation. Each draft generated once then passed unchanged to the opt-in path with the same sources; abstentions bypass verification. Responses inspected as randomized A/B pairs before mapping ratings to modes. Timings exclude pacing delays."
+}

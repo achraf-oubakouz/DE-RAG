@@ -113,6 +113,25 @@ class GenerationTests(unittest.TestCase):
         with self.assertRaises(GenerationError):
             generator.answer("Question")
 
+    def test_rejects_uncited_assertion(self):
+        generator, _ = make_generator([self.source], "The job takes ten minutes.")
+        with self.assertRaises(GenerationError):
+            generator.answer("How long does it take?")
+
+    def test_can_abstain_with_retrieved_but_insufficient_evidence(self):
+        generator, _ = make_generator([self.source], "INSUFFICIENT_EVIDENCE_EN")
+        result = generator.answer("How long does it take?")
+        self.assertEqual(result.citations, [])
+        self.assertEqual(result.retrieved_sources, [self.source])
+        self.assertIn("do not establish", result.answer)
+
+    def test_retries_missing_citation_once_with_original_evidence(self):
+        llm = RecordingChatModel(responses=["ROLLBACK.", "ROLLBACK [S1]."])
+        generator = AnswerGenerator(retriever=FakeRetriever([self.source]), llm=llm)
+        self.assertEqual(generator.answer("Comment annuler ?").answer, "ROLLBACK [S1].")
+        self.assertEqual(len(llm.calls), 2)
+        self.assertEqual(llm.calls[0][1].content, llm.calls[1][1].content)
+
     def test_passes_search_parameters_through_langchain_retriever(self):
         retriever = FakeRetriever([self.source])
         generator = AnswerGenerator(retriever=retriever, llm=RecordingChatModel(responses=["Oui [S1]."]))

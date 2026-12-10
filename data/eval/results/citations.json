@@ -8,7 +8,10 @@
     "mean_support": 0.7600705277691003,
     "supported_share": 0.8055555555555556,
     "best_passage_share": 0.6944444444444444,
-    "expected_document_share": 0.9722222222222222
+    "expected_document_share": 0.9722222222222222,
+    "answers_reviewed": 12,
+    "fully_correct_answers": 7,
+    "fully_correct_answer_rate": 0.5833333333333334
   },
   "questions": [
     {
@@ -25,7 +28,8 @@
           "expected_document": true
         }
       ],
-      "abstained": false
+      "abstained": false,
+      "answer_rating": "fully_correct"
     },
     {
       "id": "Q04",
@@ -49,7 +53,8 @@
           "expected_document": true
         }
       ],
-      "abstained": false
+      "abstained": false,
+      "answer_rating": "partly_correct"
     },
     {
       "id": "Q07",
@@ -97,7 +102,8 @@
           "expected_document": true
         }
       ],
-      "abstained": false
+      "abstained": false,
+      "answer_rating": "fully_correct"
     },
     {
       "id": "Q11",
@@ -121,7 +127,8 @@
           "expected_document": true
         }
       ],
-      "abstained": false
+      "abstained": false,
+      "answer_rating": "partly_correct"
     },
     {
       "id": "Q14",
@@ -169,7 +176,8 @@
           "expected_document": false
         }
       ],
-      "abstained": false
+      "abstained": false,
+      "answer_rating": "partly_correct"
     },
     {
       "id": "Q18",
@@ -209,7 +217,8 @@
           "expected_document": true
         }
       ],
-      "abstained": false
+      "abstained": false,
+      "answer_rating": "fully_correct"
     },
     {
       "id": "Q21",
@@ -225,7 +234,8 @@
           "expected_document": true
         }
       ],
-      "abstained": false
+      "abstained": false,
+      "answer_rating": "fully_correct"
     },
     {
       "id": "Q24",
@@ -257,7 +267,8 @@
           "expected_document": true
         }
       ],
-      "abstained": false
+      "abstained": false,
+      "answer_rating": "partly_correct"
     },
     {
       "id": "Q28",
@@ -297,7 +308,8 @@
           "expected_document": true
         }
       ],
-      "abstained": false
+      "abstained": false,
+      "answer_rating": "fully_correct"
     },
     {
       "id": "Q31",
@@ -329,7 +341,8 @@
           "expected_document": true
         }
       ],
-      "abstained": false
+      "abstained": false,
+      "answer_rating": "fully_correct"
     },
     {
       "id": "Q35",
@@ -369,7 +382,8 @@
           "expected_document": true
         }
       ],
-      "abstained": false
+      "abstained": false,
+      "answer_rating": "fully_correct"
     },
     {
       "id": "Q38",
@@ -393,7 +407,8 @@
           "expected_document": true
         }
       ],
-      "abstained": false
+      "abstained": false,
+      "answer_rating": "partly_correct"
     }
   ]
 }

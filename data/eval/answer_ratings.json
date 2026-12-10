@@ -1,0 +1,70 @@
+{
+  "review_date": "2026-12-10",
+  "criteria": {
+    "fully_correct": "Répond entièrement à la question ; les affirmations factuelles sont exactes et étayées par les passages fournis.",
+    "partly_correct": "Le fond de la réponse est utile, mais une précision est erronée, manquante ou insuffisamment étayée.",
+    "incorrect": "La réponse centrale est erronée ou ne répond pas à la question."
+  },
+  "ratings": {
+    "Q01": {
+      "entry_sha256": "7cd354ddfb1de689710da04c11cd69ef73d1872737fd35bf6e8f9ff017f8fa26",
+      "rating": "fully_correct",
+      "reason": "S2 donne les deux commandes et précise quand utiliser chacune."
+    },
+    "Q04": {
+      "entry_sha256": "682d5686d60add042c986d8e446bab5bdf53d41fc6cea3a16a1cda3036956600",
+      "rating": "partly_correct",
+      "reason": "S1 et S2 étayent la distinction et les langages disponibles. Seul Scala définit un alias DataFrame ; en Java on écrit Dataset<Row>."
+    },
+    "Q07": {
+      "entry_sha256": "db9727b62aa802cc020db91bee06069cdf488d455f5f75038fc28f87b53cd7a4",
+      "rating": "fully_correct",
+      "reason": "Les exemples SQL et DataFrame correspondent à S2 ; la réponse précise la priorité du hint et la limite liée au type de jointure (S1, S3)."
+    },
+    "Q11": {
+      "entry_sha256": "15fa30501f6b0ad007330b1451e4a5639f35cfd049324768b380da0633e63a1d",
+      "rating": "partly_correct",
+      "reason": "La réplication et le rôle de l’ISR sont expliqués. S1 autorise zéro follower ; la réponse en impose au moins un."
+    },
+    "Q14": {
+      "entry_sha256": "3c3742feae6176b710d1e16248ee885d19502bfa5f39108ea1af81836f7d9de2",
+      "rating": "partly_correct",
+      "reason": "Le dictionnaire default_args et la surcharge par tâche sont corrects (S1–S5). Le code emploie schedule_interval au lieu de schedule pour le DAG Airflow 3.0.6."
+    },
+    "Q18": {
+      "entry_sha256": "d3c25380e209cf744c4847c06e991f866ef62ccd91600f0ec2267a16751a04ab",
+      "rating": "fully_correct",
+      "reason": "S1, S2 et S4 étayent le passage automatique par XCom, les sorties multiples et la consultation des valeurs."
+    },
+    "Q21": {
+      "entry_sha256": "dafa3ed0bfc00cbf05cb3635eb179702bed7841a1037b4113453737479edfa94",
+      "rating": "fully_correct",
+      "reason": "S1 confirme la conservation de chaque ligne gauche et les valeurs NULL à droite en l’absence de correspondance."
+    },
+    "Q24": {
+      "entry_sha256": "7657963da5e188f21b6f4c6728ace6f933d0839f1f358b669852f1abf7dee7a7",
+      "rating": "partly_correct",
+      "reason": "S1 et S2 confirment le retour partiel et la reprise après erreur. La conclusion laisse entendre qu’un savepoint valide une partie des opérations avant COMMIT ; celles conservées restent annulables."
+    },
+    "Q28": {
+      "entry_sha256": "c18e3614cfff9748148519cb55e063e8a38304aa1024c7786d0d1f9a573119b9",
+      "rating": "fully_correct",
+      "reason": "La construction, le filtrage et les boucles imbriquées sont expliqués correctement ; les exemples concordent avec le tutoriel (S1, S2, S4)."
+    },
+    "Q31": {
+      "entry_sha256": "77d6cdc467c876cb25e1c8a1b31341ab79a673e94b3b9eba78279dd6a620e077",
+      "rating": "fully_correct",
+      "reason": "S1 explique le séparateur / ; le succès de l’appel positionnel et le TypeError de l’appel nommé correspondent à S3."
+    },
+    "Q35": {
+      "entry_sha256": "13dbb24914d82cb8a9fd3da6f4912446135b2abf7983cfa62f0b43bed960d07b",
+      "rating": "fully_correct",
+      "reason": "Les fenêtres fixes et glissantes, leurs durées et leur chevauchement sont illustrés en S5 ; S1–S3 étayent le contexte de fenêtre et les déclenchements."
+    },
+    "Q38": {
+      "entry_sha256": "3d1103f3d0987017b714ed353760831d0e52049c9e9c4291c5c813a74f2c5147",
+      "rating": "partly_correct",
+      "reason": "S1 et S4 confirment Ajouter une source sur le graphe. Les passages ne confirment ni les champs de connexion et de requête annoncés ni l’ouverture automatique du panneau. La réponse est aussi en français à une question anglaise."
+    }
+  }
+}

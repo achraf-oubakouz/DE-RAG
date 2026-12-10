@@ -40,12 +40,23 @@ _SYSTEM_INSTRUCTION = (
     "Cite supported factual claims inline using the passage label, for example [S1]. "
     "Write citation labels as plain text between ASCII square brackets, never in bold, "
     "italics or other bracket styles. "
-    "If the evidence does not answer the question, say so clearly without guessing."
+    "Answer every part of the question briefly. For each factual sentence, check that "
+    "the cited text supports the whole sentence, including quantities, exceptions, "
+    "language-specific behavior and version constraints. Preserve those distinctions. "
+    "Only include code when needed; use syntax shown for the relevant API and version. "
+    "Do not add plausible implementation details, options or recommendations. "
+    "If only part is supported, answer that part and identify what remains unknown. "
+    "If no passage answers the question, return exactly INSUFFICIENT_EVIDENCE_EN "
+    "for an English question or INSUFFICIENT_EVIDENCE_FR for a French question."
 )
 _NO_RESULTS_MESSAGE = (
     "Je n’ai trouvé aucun passage pertinent dans le corpus. / "
     "I couldn't find a relevant passage in the corpus."
 )
+_ABSTENTIONS = {
+    "INSUFFICIENT_EVIDENCE_EN": "The supplied sources do not establish the answer.",
+    "INSUFFICIENT_EVIDENCE_FR": "Les sources fournies ne permettent pas de répondre.",
+}
 
 
 class GenerationError(RuntimeError):
@@ -161,6 +172,7 @@ def _build_prompt(query: str, sources: list[SearchResult]) -> str:
         passages.append(
             f"[S{source_number}]\n"
             f"Titre: {metadata.get('title', metadata.get('document_id', 'Sans titre'))}\n"
+            f"Version: {metadata.get('version', 'non disponible')}\n"
             f"URL: {metadata.get('source_url', 'non disponible')}\n"
             f"Page: {page}\n"
             f"Passage:\n{source.text}"
@@ -188,6 +200,8 @@ def _parse_answer(
     answer = normalize_citations(response_text.strip())
     if not answer:
         raise GenerationError("La réponse Groq ne contient pas de texte")
+    if answer in _ABSTENTIONS:
+        return GeneratedAnswer(_ABSTENTIONS[answer], [], sources)
 
     available_sources = {
         f"S{position}": source for position, source in enumerate(sources, start=1)
@@ -200,6 +214,8 @@ def _parse_answer(
         )
     )
     unknown_citations = set(citation_ids).difference(available_sources)
+    if not citation_ids:
+        raise GenerationError("La réponse ne cite aucun passage de preuve.")
     if unknown_citations:
         labels = ", ".join(sorted(unknown_citations))
         raise GenerationError(f"Le modèle a cité des passages non fournis: {labels}")
@@ -237,12 +253,14 @@ class AnswerGenerator:
             backend=retriever if retriever is not None else Retriever()
         )
         self._chain = _PROMPT | llm | StrOutputParser()
+        self._llm = llm
 
     def answer(
         self,
         query: str,
         top_k: int = 5,
         min_score: float | None = None,
+        *, verify: bool = False,
     ) -> GeneratedAnswer:
         if not query.strip():
             raise ValueError("La question ne peut pas être vide")
@@ -252,13 +270,26 @@ class AnswerGenerator:
         if not sources:
             return GeneratedAnswer(answer=_NO_RESULTS_MESSAGE, citations=[], retrieved_sources=[])
 
-        text = self._chain.invoke({
+        request = {
             "system_instruction": _SYSTEM_INSTRUCTION,
             "evidence_prompt": _build_prompt(query, sources),
-        })
+        }
+        text = self._chain.invoke(request)
         if not isinstance(text, str) or not text.strip():
             raise GenerationError("Groq a renvoyé une réponse vide")
-        return _parse_answer(text, sources)
+        if (text.strip() not in _ABSTENTIONS
+                and not _CITATION_PATTERN.search(normalize_citations(text))):
+            request["system_instruction"] += (
+                " Your previous response lacked a valid citation. Give a short answer with "
+                "a plain [S1]-style reference for each claim, or the evidence-insufficient marker."
+            )
+            text = self._chain.invoke(request)
+        result = _parse_answer(text, sources)
+        if verify and result.citations:
+            from de_rag_assistant.verification import verify_answer
+
+            result, _ = verify_answer(self._llm, query, result.answer, sources)
+        return result
 
 
 def main() -> None:
@@ -267,10 +298,11 @@ def main() -> None:
     parser.add_argument("query", help="Question en français ou en anglais")
     parser.add_argument("--top-k", type=int, default=5, help="Nombre de passages à fournir (défaut: 5)")
     parser.add_argument("--min-score", type=float, default=None, help="Seuil cosinus optionnel entre -1 et 1")
+    parser.add_argument("--verify", action="store_true", help="Vérifier les affirmations avec un second appel au modèle")
     arguments = parser.parse_args()
 
     generator = AnswerGenerator()
-    answer = generator.answer(arguments.query, arguments.top_k, arguments.min_score)
+    answer = generator.answer(arguments.query, arguments.top_k, arguments.min_score, verify=arguments.verify)
     output = {
         "answer": answer.answer,
         "citations": [asdict(citation) for citation in answer.citations],

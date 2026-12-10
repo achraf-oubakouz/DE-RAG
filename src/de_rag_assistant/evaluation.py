@@ -26,6 +26,7 @@ from typing import Any, Sequence
 QUESTIONS_PATH = Path("data/eval/questions.jsonl")
 RESULTS_DIR = Path("data/eval/results")
 ANSWERS_CACHE_PATH = Path("data/eval/answers_cache.json")
+ANSWER_RATINGS_PATH = Path("data/eval/answer_ratings.json")
 CROSS_ENCODER_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
 MINILM = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 E5_SMALL = "intfloat/multilingual-e5-small"
@@ -236,7 +237,9 @@ def _sigmoid(value: float) -> float:
 
 
 def _cache_key(question: str, model_name: str, index_fingerprint: str) -> str:
-    raw = json.dumps([question, model_name, index_fingerprint], ensure_ascii=False)
+    from de_rag_assistant.generation import _SYSTEM_INSTRUCTION
+
+    raw = json.dumps([question, model_name, index_fingerprint, _SYSTEM_INSTRUCTION], ensure_ascii=False)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
 
@@ -245,11 +248,33 @@ def _index_fingerprint(index_dir: Path = Path("data/index")) -> str:
     return hashlib.sha256(metadata).hexdigest()[:16]
 
 
+def reviewed_rating(entry: dict, ratings: dict) -> str | None:
+    """Ne reprendre une note que pour la réponse et les sources effectivement relues."""
+    review = ratings.get(entry["id"])
+    if review is None:
+        return None
+    serialized = json.dumps(entry, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    if hashlib.sha256(serialized.encode()).hexdigest() != review["entry_sha256"]:
+        return None
+    return review["rating"]
+
+
+def correctness_metrics(rows: Sequence[dict]) -> dict:
+    reviewed = [row["answer_rating"] for row in rows if row["answer_rating"] is not None]
+    correct = reviewed.count("fully_correct")
+    return {
+        "answers_reviewed": len(reviewed),
+        "fully_correct_answers": correct,
+        "fully_correct_answer_rate": correct / len(reviewed) if reviewed else None,
+    }
+
+
 def evaluate_citations(
     max_questions: int = 12,
     questions_path: Path = QUESTIONS_PATH,
     cache_path: Path = ANSWERS_CACHE_PATH,
     delay_seconds: float = 25.0,
+    ratings_path: Path = ANSWER_RATINGS_PATH,
 ) -> dict[str, Any]:
     """Génère (ou relit en cache) les réponses puis note chaque citation localement.
 
@@ -268,6 +293,7 @@ def evaluate_citations(
     questions = spread(load_questions(questions_path), max_questions)
     cache_path = Path(cache_path)
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.is_file() else {}
+    ratings = json.loads(ratings_path.read_text(encoding="utf-8"))["ratings"] if ratings_path.is_file() else {}
     model_name = resolved_model_name()
     fingerprint = _index_fingerprint()
     retriever = Retriever()
@@ -289,6 +315,7 @@ def evaluate_citations(
             "question": question["question"],
             "model": model_name,
             "answer": result.answer,
+            "abstained": not result.citations,
             "sources": [
                 {"label": f"S{position}", "chunk_id": source.chunk_id, "text": source.text,
                  "document_id": source.metadata.get("document_id")}
@@ -332,15 +359,18 @@ def evaluate_citations(
             "question": question["question"],
             "cited_sentences": len(pairs),
             "citations": details,
-            "abstained": not entry["sources"],
+            "abstained": entry.get("abstained", not entry["sources"]),
+            "answer_rating": reviewed_rating(entry, ratings),
         })
 
     answered = [item for item in per_question if not item["abstained"]]
     summary = {
+        **correctness_metrics(per_question),
         "model": model_name,
         "questions": len(per_question),
         "llm_requests_sent": requests_sent,
-        "answers_with_citations": sum(bool(item["citations"]) for item in answered) / len(answered),
+        "answers_with_citations": (sum(bool(item["citations"]) for item in answered) / len(answered)
+                                  if answered else None),
         "citations": len(citation_scores),
         "mean_support": mean(item["support"] for item in citation_scores) if citation_scores else 0.0,
         "supported_share": (

@@ -312,9 +312,27 @@ form.addEventListener("submit", async event => {
   }
 });
 
-fetch("/api/corpus").then(response => response.json()).then(stats => {
-  if (Number.isInteger(stats.documents)) document.querySelector("#stat-documents").textContent = stats.documents;
-  if (Number.isInteger(stats.passages)) {
-    document.querySelector("#stat-passages").textContent = stats.passages.toLocaleString("fr-FR");
+const sidebar = document.querySelector("#research-sidebar");
+const sidebarToggle = document.querySelector("#sidebar-toggle");
+const mobileLayout = matchMedia("(max-width: 700px)");
+
+function setSidebar(open) {
+  sidebar.hidden = !open;
+  const label = open ? "Masquer le menu" : "Afficher le menu";
+  sidebarToggle.setAttribute("aria-expanded", String(open));
+  sidebarToggle.setAttribute("aria-label", label);
+  sidebarToggle.title = label;
+}
+
+setSidebar(!mobileLayout.matches);
+mobileLayout.addEventListener("change", () => setSidebar(!mobileLayout.matches));
+sidebarToggle.addEventListener("click", () => setSidebar(sidebar.hidden));
+sidebar.addEventListener("click", event => {
+  if (mobileLayout.matches && event.target.closest("#new-search, .history-open")) setSidebar(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && mobileLayout.matches && !sidebar.hidden) {
+    setSidebar(false);
+    sidebarToggle.focus();
   }
-}).catch(() => {});
+});

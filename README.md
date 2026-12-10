@@ -154,6 +154,12 @@ uv run python -m de_rag_assistant.summarization POSTGRES-03
 
 ## Évaluation
 
+Pour vérifier une réponse avant de l'afficher, ajouter `--verify` à la
+commande de génération. Cette option, désactivée par défaut, demande au modèle
+de confronter chaque affirmation aux mêmes passages. Une affirmation conservée
+doit être accompagnée d'un extrait retrouvé dans le passage indiqué. La présence
+de cet extrait ne garantit pas à elle seule que l'affirmation est exacte.
+
 ```powershell
 # Compare découpages et embeddings : local, aucune requête au LLM.
 uv run python -m de_rag_assistant.evaluation retrieval

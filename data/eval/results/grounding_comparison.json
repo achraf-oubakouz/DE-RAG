@@ -1,0 +1,193 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "protocol": "Same question and five cached passages as the baseline. Source title, URL and version taken from the manifest. Development sample.",
+  "planned": 12,
+  "completed": 12,
+  "status": "Reviewed all 12 against the original rubric and cached evidence.",
+  "answers": {
+    "Q01": {
+      "question": "How do I start the interactive Spark shell in Python?",
+      "answer": "To launch the interactive Spark shell for Python (PySpark), run one of the following commands:\n\n* From the Spark installation directory:  \n\n  ```bash\n  ./bin/pyspark\n  ```\n\n* If PySpark was installed with pip in the current environment:  \n\n  ```bash\n  pyspark\n  ```\n\nThese commands start the Python‑based interactive Spark shell. [S2]",
+      "source_chunks": [
+        "SPARK-01-phtml-c0001",
+        "SPARK-01-phtml-c0002",
+        "SPARK-01-phtml-c0014",
+        "SPARK-01-phtml-c0011",
+        "SPARK-01-phtml-c0020"
+      ],
+      "baseline_rating": "fully_correct",
+      "rating": "fully_correct",
+      "reason": "S2 gives both launch commands and when each applies."
+    },
+    "Q04": {
+      "question": "Quelle est la différence entre un Dataset et un DataFrame dans Spark ?",
+      "answer": "**Différence principale**\n\n- **Dataset** : collection distribuée typée (strong‑typing) qui combine les avantages des RDD (possibilité d’utiliser des fonctions lambda, typage fort) avec le moteur d’exécution optimisé de Spark SQL. Il peut être construit à partir d’objets JVM et manipulé avec des transformations fonctionnelles ; l’API est disponible en Scala et Java (pas de support natif en Python) [S1].\n\n- **DataFrame** : Dataset organisé en colonnes nommées. C’est essentiellement un **Dataset[Row]** (alias de type en Scala) ; il représente une table relationnelle ou un « data frame » de R/Python, avec des optimisations supplémentaires. Il est disponible en Python, Scala, Java et R, et peut être créé à partir de nombreux sources (fichiers structurés, tables Hive, bases externes, RDD existants) [S2].\n\nEn résumé, un DataFrame est un cas particulier de Dataset : un Dataset dont les éléments sont des lignes (`Row`) avec des colonnes nommées, tandis que le Dataset général peut contenir tout type d’objet JVM et offrir un typage fort.",
+      "source_chunks": [
+        "SPARK-02-phtml-c0003",
+        "SPARK-02-phtml-c0004",
+        "SPARK-01-phtml-c0004",
+        "SPARK-01-phtml-c0002",
+        "SPARK-02-phtml-c0001"
+      ],
+      "baseline_rating": "partly_correct",
+      "rating": "fully_correct",
+      "reason": "S1 and S2 support the typed Dataset distinction, named columns, and the Scala-specific type alias."
+    },
+    "Q07": {
+      "question": "How can I force a broadcast join with a hint in Spark SQL?",
+      "answer": "You can tell Spark to treat a side of the join as a broadcasted table by using the **BROADCAST** join‑strategy hint.\n\n* **DataFrame API** – add the hint to the table that should be broadcast and then join it:\n\n```scala\nspark.table(\"src\")\n     .join(spark.table(\"records\").hint(\"broadcast\"), \"key\")\n     .show()\n```\n\n* **SQL** – place the hint in a comment‑style hint before the table alias:\n\n```sql\nSELECT /*+ BROADCAST(r) */ *\nFROM records r\nJOIN src s ON r.key = s.key\n```\n\nWhen the hint is present Spark will prioritize a broadcast hash (or broadcast nested‑loop) join for that relation even if its size exceeds `spark.sql.autoBroadcastJoinThreshold` [S1][S2]. The hint is respected unless the chosen strategy cannot support the specific join type, in which case Spark may fall back to another plan [S3].",
+      "source_chunks": [
+        "SPARK-04-phtml-c0011",
+        "SPARK-04-phtml-c0013",
+        "SPARK-04-phtml-c0012",
+        "SPARK-04-phtml-c0010",
+        "SPARK-04-phtml-c0020"
+      ],
+      "baseline_rating": "fully_correct",
+      "rating": "fully_correct",
+      "reason": "S1–S3 support the two hint forms, priority, and the join-type caveat."
+    },
+    "Q11": {
+      "question": "How does Kafka replicate partitions and what is the set of in-sync replicas?",
+      "answer": "Kafka replicates a topic **partition** by assigning one replica as the **leader** and the remaining replicas as **followers**. All producers write only to the leader, while each follower pulls the leader’s log (as a normal consumer) and appends the same records, so the follower logs are identical to the leader’s log — same offsets and order [S1].\n\nKafka keeps a dynamically‑updated **in‑sync replica (ISR) set** that contains every replica that is caught‑up to the leader. Only replicas in the ISR can be elected leader, and a write to a partition is not considered committed until **all** ISR members have received it. The ISR is persisted in cluster metadata whenever it changes [S2].",
+      "source_chunks": [
+        "KAFKA-02-phtml-c0043",
+        "KAFKA-02-phtml-c0054",
+        "KAFKA-02-phtml-c0048",
+        "KAFKA-02-phtml-c0047",
+        "KAFKA-02-phtml-c0058"
+      ],
+      "baseline_rating": "partly_correct",
+      "rating": "partly_correct",
+      "reason": "The leader, follower and ISR mechanisms are correct. The unqualified statement that follower logs are identical omits the temporary unreplicated tail explicitly allowed by S1."
+    },
+    "Q14": {
+      "question": "How do I set default arguments such as retries for the tasks of an Airflow DAG?",
+      "answer": "Define a dictionary that contains the arguments you want every task to inherit (e.g., `retries`) and pass it to the DAG via the `default_args` parameter. All operators created inside that DAG will use those values unless you override them when you instantiate the operator.\n\n```python\nfrom datetime import timedelta\nfrom airflow.sdk import DAG\n\ndefault_args = {\n    \"depends_on_past\": False,\n    \"retries\": 1,                     # default number of retries\n    \"retry_delay\": timedelta(minutes=5),\n    # other optional defaults …\n}\n\nwith DAG(\n    \"my_dag\",\n    default_args=default_args,\n    schedule_interval=\"@daily\",\n) as dag:\n    # tasks here inherit the defaults above\n    ...\n```\n\nYou can still specify a different value for a particular task by providing the argument again in that operator’s constructor. [S1][S2][S3][S4]",
+      "source_chunks": [
+        "AIRFLOW-01-phtml-c0007",
+        "AIRFLOW-01-phtml-c0019",
+        "AIRFLOW-01-phtml-c0009",
+        "AIRFLOW-01-phtml-c0002",
+        "AIRFLOW-02-phtml-c0015"
+      ],
+      "generation_calls": 1,
+      "baseline_rating": "partly_correct",
+      "rating": "partly_correct",
+      "reason": "The default_args mechanism is correct, but the example still uses schedule_interval for an Airflow 3.0.6 DAG instead of schedule."
+    },
+    "Q18": {
+      "question": "Comment les tâches TaskFlow échangent-elles des données avec XCom ?",
+      "answer": "Les tâches décorées avec **@task** transmettent leurs résultats via les XComs sans que l’on ait à les manipuler : la valeur retournée par une fonction est automatiquement enregistrée comme XCom et récupérée par la tâche suivante lorsqu’on l’appelle comme une fonction Python [S1][S4].  \n\nSi la fonction renvoie un dictionnaire, on peut préciser `@task(multiple_outputs=True)` ; Airflow découpe alors chaque clé du dictionnaire en un XCom séparé, ce qui permet de référencer individuellement les valeurs en aval [S2].  \n\nLe mécanisme sous‑jacent reste le même : les valeurs sont stockées comme XComs (consultables dans l’onglet “XCom” de l’UI) et il reste possible d’utiliser `xcom_pull()` de façon manuelle si besoin [S4].",
+      "source_chunks": [
+        "AIRFLOW-02-phtml-c0007",
+        "AIRFLOW-02-phtml-c0008",
+        "AIRFLOW-02-phtml-c0011",
+        "AIRFLOW-02-phtml-c0015",
+        "AIRFLOW-02-phtml-c0012"
+      ],
+      "generation_calls": 1,
+      "baseline_rating": "fully_correct",
+      "rating": "fully_correct",
+      "reason": "S1, S2 and S4 support automatic XCom return values, multiple_outputs and downstream access."
+    },
+    "Q21": {
+      "question": "What is a left outer join?",
+      "answer": "A left outer join returns every row from the table that appears on the left side of the join operator at least once, and includes rows from the right‑hand table only when they match a left‑hand row. For left‑hand rows that have no matching right‑hand row, the columns from the right table are filled with null values. [S1]",
+      "source_chunks": [
+        "POSTGRES-02-phtml-c0006",
+        "POSTGRES-04-phtml-c0023",
+        "ARCH-02-phtml-c0250",
+        "ARCH-02-phtml-c0251",
+        "POSTGRES-02-phtml-c0008"
+      ],
+      "generation_calls": 1,
+      "baseline_rating": "fully_correct",
+      "rating": "fully_correct",
+      "reason": "S1 confirms preservation of left rows and NULL right columns when there is no match."
+    },
+    "Q24": {
+      "question": "À quoi servent les points de sauvegarde (SAVEPOINT) dans une transaction ?",
+      "answer": "Les points de sauvegarde ( SAVEPOINT ) permettent de contrôler plus finement le contenu d’une transaction : après avoir défini un savepoint, on peut annuler uniquement les modifications effectuées depuis ce point avec ROLLBACK TO, tout en conservant les changements antérieurs. Ainsi on peut « défaire » une partie de la transaction sans tout annuler, libérer le savepoint lorsqu’il n’est plus utile, et même récupérer le contrôle d’une transaction mise en état d’erreur en revenant au dernier savepoint [S1][S2][S4].",
+      "source_chunks": [
+        "POSTGRES-03-phtml-c0007",
+        "POSTGRES-03-phtml-c0009",
+        "POSTGRES-03-phtml-c0001",
+        "POSTGRES-03-phtml-c0008",
+        "ARCH-01-phtml-c0006"
+      ],
+      "generation_calls": 1,
+      "baseline_rating": "partly_correct",
+      "rating": "fully_correct",
+      "reason": "S1 and S2 support selective rollback, retention of earlier changes, release and recovery after an error. No partial commit is implied."
+    },
+    "Q28": {
+      "question": "How do list comprehensions work in Python?",
+      "answer": "List comprehensions are a compact syntax for building a new list by evaluating an expression for each item taken from an iterable.  \nThe basic form is  \n\n```python\n[expression for item in iterable]\n```  \n\nwhere *expression* can be any Python expression that uses *item*. An optional `if` clause can filter items, producing only those that satisfy a condition [S1].  \n\nMultiple `for` clauses can be chained to nest loops, allowing you to flatten nested sequences or combine elements from several iterables, e.g.  \n\n```python\n[num for elem in vec for num in elem]          # flatten a list of lists\n```  \n\n[S2].  \n\nThe expression may call functions or methods, create tuples, or contain other comprehensions, for example  \n\n```python\n[abs(x) for x in vec]                          # apply a function\n[weapon.strip() for weapon in freshfruit]      # call a method\n[(x, x**2) for x in range(6)]                  # create (number, square) tuples\n[str(round(pi, i)) for i in range(1, 6)]       # complex expression\n```  \n\n[S4][S2].  \n\nIf the target of the comprehension is not parenthesized (e.g., `[x, x**2 for x in range(6)]`), a `SyntaxError` is raised [S4].  \n\nThus, a list comprehension evaluates the expression for each iteration of the supplied loops, optionally filters with `if`, and returns the collected results as a new list.",
+      "source_chunks": [
+        "PYTHON-01-phtml-c0008",
+        "PYTHON-01-phtml-c0013",
+        "PYTHON-02-phtml-c0016",
+        "PYTHON-01-phtml-c0012",
+        "PYTHON-01-phtml-c0025"
+      ],
+      "generation_calls": 1,
+      "baseline_rating": "fully_correct",
+      "rating": "partly_correct",
+      "reason": "The examples work, but the general syntax-error rule is false. A tuple-valued output expression needs parentheses in that example; an ordinary loop target need not be parenthesized."
+    },
+    "Q31": {
+      "question": "What are positional-only parameters in a Python function definition?",
+      "answer": "Les paramètres positionnels‑seuls sont les paramètres placés **avant le caractère « / »** dans la liste d’arguments d’une fonction.  \nLe « / » indique que les arguments qui le précèdent **ne peuvent être transmis qu’à la fonction par position**, et toute tentative de les passer avec leur nom déclenche une `TypeError` : ils ne sont pas acceptés comme arguments nommés.  \n\nExemple tiré de la documentation :  \n\n```python\ndef pos_only_arg(arg, /):\n    print(arg)\n\npos_only_arg(1)          # OK, passage positionnel\npos_only_arg(arg=1)      # TypeError : argument positionnel‑seul passé comme mot‑clé\n```  \n\nAinsi, les paramètres positionnels‑seuls permettent de restreindre l’appel d’une fonction à un passage uniquement positionnel, ce qui améliore la lisibilité et la performance [S1][S3].",
+      "source_chunks": [
+        "PYTHON-02-phtml-c0034",
+        "PYTHON-02-phtml-c0036",
+        "PYTHON-02-phtml-c0037",
+        "PYTHON-02-phtml-c0040",
+        "PYTHON-02-phtml-c0039"
+      ],
+      "generation_calls": 1,
+      "baseline_rating": "fully_correct",
+      "rating": "partly_correct",
+      "reason": "The slash and TypeError example are correct. S1 motivates restrictions by readability and performance but does not establish that this example improves both. The English question also received a French answer."
+    },
+    "Q35": {
+      "question": "Comment fonctionne le fenêtrage (windowing) dans Apache Beam ?",
+      "answer": "Le fenêtrage (windowing) dans Apache Beam consiste à regrouper les éléments d’une PCollection selon leurs horodatages :\n\n* **Définition des fenêtres** – on applique la transformation `WindowInto` (ou `Window.<T>into`) pour spécifier le type de fenêtre :  \n  * *fixed* : chaque élément est placé dans une fenêtre de durée fixe (ex. 60 s) [S5]  \n  * *sliding* : chaque élément peut appartenir à plusieurs fenêtres qui se chevauchent (ex. fenêtres de 30 s qui commencent toutes les 5 s) [S5].  \n\n* **Assignation des éléments** – le système utilise l’horodatage de chaque élément pour déterminer la ou les fenêtres auxquelles il appartient. Avec les fenêtres glissantes, un même élément se retrouve dans plusieurs fenêtres, ce qui entraîne l’invocation du `DoFn` plusieurs fois — une fois par fenêtre [S1].\n\n* **Accès à la fenêtre dans le code** – dans un `DoFn` on ajoute un paramètre spécial `WindowParam` (ou `beam.Window` en Java) :  \n\n  ```python\n  def process(self, element, window=beam.DoFn.WindowParam):\n      # window.end.micros, etc.\n  ```\n\n  ```java\n  public void processElement(@Element String word, IntervalWindow window) { … }\n  ```\n\n  Le paramètre est de type interface `beam.Window`; pour les fenêtres fixes on peut le convertir en `window.IntervalWindow` afin d’accéder aux bornes [S1][S2].\n\n* **Déclencheurs et informations de pane** – lorsqu’on utilise des déclencheurs, Beam fournit un objet `PaneInfo` qui indique si le tirage est précoce, à l’heure ou tardif, et si c’est le premier ou le dernier tirage pour la fenêtre [S2][S3] (facultatif pour le fonctionnement de base du fenêtrage).\n\nEn résumé, le fenêtrage se configure avec `WindowInto` (fixed ou sliding), les éléments sont assignés aux fenêtres selon leurs timestamps, et le code de traitement récupère la fenêtre courante via le paramètre `WindowParam`, pouvant être castée en `IntervalWindow` pour les fenêtres fixes.",
+      "source_chunks": [
+        "ARCH-02-phtml-c0167",
+        "ARCH-02-phtml-c0168",
+        "ARCH-02-phtml-c0170",
+        "ARCH-02-phtml-c0420",
+        "ARCH-02-phtml-c0288"
+      ],
+      "generation_calls": 1,
+      "baseline_rating": "fully_correct",
+      "rating": "partly_correct",
+      "reason": "The windows and Python example are supported. The answer attributes the Go beam.Window interface and type assertion in S1–S2 to Java, whose example takes IntervalWindow."
+    },
+    "Q38": {
+      "question": "How do I add a source transformation in a mapping data flow?",
+      "answer": "Dans un **flux de données de mappage** d’Azure Data Factory, vous ajoutez une source en suivant ces étapes :\n\n1. Dans le volet **Ressources de fabrique**, cliquez sur le signe + à côté de *Factory Resources* puis choisissez **Data Flow** pour ouvrir le canevas du flux de données.  \n2. Sur le canevas, cliquez sur **Ajouter une source** pour commencer à configurer la transformation de la source [S1].  \n3. Dans le graphique du flux, vous pouvez également ajouter une nouvelle source en sélectionnant **Ajouter une source** dans la partie inférieure droite du graphique [S4].  \n\nCes actions placent une transformation de source sur le graphe, que vous pouvez ensuite configurer dans le panneau de configuration.",
+      "source_chunks": [
+        "ARCH-03-phtml-c0002",
+        "ARCH-02-phtml-c0499",
+        "ARCH-02-phtml-c0006",
+        "ARCH-03-phtml-c0003",
+        "ARCH-02-phtml-c0496"
+      ],
+      "generation_calls": 1,
+      "baseline_rating": "partly_correct",
+      "rating": "partly_correct",
+      "reason": "Add Source is the right action. S4 locates the plus on an existing transformation, not Add Source at the lower right of the graph. The English question also received a French answer."
+    }
+  },
+  "summary": {
+    "reviewed": 12,
+    "fully_correct": 6,
+    "fully_correct_answer_rate": 0.5,
+    "baseline_fully_correct": 7,
+    "baseline_answer_rate": 0.5833333333333334,
+    "delta_percentage_points": -8.333333333333334
+  }
+}
