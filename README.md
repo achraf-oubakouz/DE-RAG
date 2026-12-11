@@ -83,7 +83,7 @@ questions dans le navigateur (rouvrir une réponse ne consomme aucune requête),
 vérificateur facultatif des affirmations (`--verify`).
 
 ## Architecture
-
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/achraf-oubakouz/de-rag?utm_source=readme&utm_medium=badge)
 ### Indexation (à la construction de l'image)
 
 ```mermaid
