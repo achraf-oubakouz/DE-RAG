@@ -1,184 +1,344 @@
-# Assistant RAG pour l'ingénierie des données
+# DataLoom : assistant RAG pour l'ingénierie des données
 
-Projet académique visant à créer un assistant de recherche bilingue (français
-et anglais) dans les domaines de l'ingénierie des données et du Big Data. Le
-corpus comprend 17 documents publics (pages HTML et articles PDF) dont les
-sources, métadonnées et état de collecte sont suivis dans
-[`data/manifest.csv`](data/manifest.csv), et une base documentaire interne
-([`data/raw/internal/`](data/raw/internal/)).
+Assistant de recherche bilingue (français et anglais) qui répond aux questions
+techniques sur l'ingénierie des données à partir d'un corpus de documents
+hétérogènes, et **cite la source de chaque affirmation**. Projet d'agent IA du
+cours *Développement et déploiement d'applications intelligentes*.
 
-## Fonctionnalités
+- **Corpus** : 17 documents publics (16 pages HTML de documentations officielles
+  et 1 article PDF) suivis dans [`data/manifest.csv`](data/manifest.csv), et une
+  base documentaire interne ([`data/raw/internal/`](data/raw/internal/)).
+- **Thèmes** : Spark, Kafka, Airflow, PostgreSQL, Python, Apache Beam, Azure
+  Data Factory.
+- **Fiche de cadrage** : [`docs/Oubakouz-Sadoumi_ProjetXX.md`](docs/Oubakouz-Sadoumi_ProjetXX.md)
 
-| Exigence | Mise en œuvre |
-|---|---|
-| Chercher dans des PDF, des articles et des bases internes | PDF (PyMuPDF), pages HTML (Beautiful Soup), documents internes Markdown, texte, Word et PDF (LlamaIndex `SimpleDirectoryReader`) |
-| Répondre avec des références | Chaîne LangChain (retriever FAISS → prompt → `ChatGroq`) ; chaque citation [S1] doit désigner un passage fourni, sinon la réponse est rejetée |
-| Résumer les sources | Bouton « Résumer » sur chaque source citée et commande `summarization` : résumé du document entier, chaque point cite ses passages |
-| Qualité du découpage | `SentenceSplitter` de LlamaIndex, taille mesurée en jetons du modèle d'embeddings ; aucun segment tronqué |
-| Choix de l'embedding | `intfloat/multilingual-e5-small`, retenu après comparaison chiffrée |
-| Évaluation de la pertinence des citations | Jeu de 41 questions annotées, métriques de recherche, notation des citations par cross-encoder |
+![Réponse sourcée et résumé d'un document](docs/images/maquette-reponse.png)
 
-Les choix et les résultats sont détaillés dans
-[`docs/evaluation.md`](docs/evaluation.md).
+## Sommaire
 
-## Architecture
+1. [Démarrage rapide](#démarrage-rapide)
+2. [Fonctionnalités](#fonctionnalités)
+3. [Architecture](#architecture)
+4. [Utilisation](#utilisation)
+5. [Configuration](#configuration)
+6. [Résultats mesurés](#résultats-mesurés)
+7. [Tests et intégration continue](#tests-et-intégration-continue)
+8. [Sécurité et garde-fous](#sécurité-et-garde-fous)
+9. [Limites et pistes d'amélioration](#limites-et-pistes-damélioration)
+10. [Développement local](#développement-local)
+11. [Organisation du dépôt](#organisation-du-dépôt)
+12. [Équipe](#équipe)
 
-```text
-Manifeste (HTML, PDF) ─┐
-                       ├─ ingestion ─ découpage LlamaIndex ─ embeddings E5 ─ index FAISS
-data/raw/internal/ ────┘   (250 jetons, chevauchement 40)
+## Démarrage rapide
 
-Question ─ retriever LangChain (FAISS) ─ prompt ─ ChatGroq ─ vérification des citations ─ réponse
-Document ─ sélection MMR des passages ─ prompt ─ ChatGroq ─ vérification des citations ─ résumé (cache)
-```
-
-- **LlamaIndex** prend en charge l'ingestion de la base interne et le découpage.
-- **LangChain** prend en charge la recherche (un `BaseRetriever` sur l'index FAISS)
-  et les chaînes de génération et de résumé avec `ChatGroq`.
-- **FAISS** sert de base vectorielle locale (`IndexFlatIP` sur vecteurs normalisés).
-
-## Démonstration Docker (L3)
-
-Pour utiliser l'interface web locale, renseigner `GROQ_API_KEY` dans
-`.env`, puis lancer `docker compose up --build -d ui` et ouvrir
-[l’assistant](http://localhost:8080). Le formulaire utilise la même génération
-que la CLI, affiche les sources citées et propose de résumer chaque document
-cité. L'historique des questions est gardé dans le navigateur : rouvrir une
-réponse ne consomme aucune requête. Les résumés sont mis en cache dans un
-volume Docker et survivent aux reconstructions de l'image. Pour arrêter l'interface, exécuter
-`docker compose stop ui`.
-
-Depuis la racine d'un clone vierge, avec Docker et Compose en mode conteneurs
-Linux, lancer la démonstration en une commande :
+Prérequis : Docker et Docker Compose (conteneurs Linux), une connexion Internet
+pour la première construction.
 
 ```sh
+git clone https://github.com/achraf-oubakouz/DE-RAG.git
+cd DE-RAG
 docker compose run --build --rm assistant
 ```
 
-La première construction nécessite Internet. Elle installe les dépendances
-verrouillées, télécharge le modèle et construit l'index à partir du corpus.
-Les exécutions suivantes réutilisent l'image. Sans clé, la démo affiche le
-passage PostgreSQL qui explique `ROLLBACK`, puis vérifie qu'une question météo
-ne renvoie aucun passage avec un seuil de démonstration de 0,99.
+Cette commande unique installe les dépendances figées (`uv.lock`), télécharge
+le modèle d'embeddings, construit l'index à partir du corpus puis lance une
+démonstration :
 
-Pour la génération en direct, renseigner `GROQ_API_KEY` dans l'environnement
-ou dans un fichier local `.env` (voir `.env.example`), puis relancer la même
-commande. La réponse PostgreSQL doit citer ses sources, puis l'assistant doit
-s'abstenir sur la météo. Seul l'appel à Groq nécessite Internet à l'exécution.
-Pour poser une autre question dans l'image construite :
+1. **Scénario principal** : la question « Comment annuler une transaction
+   PostgreSQL avant sa validation ? » retrouve le passage du tutoriel
+   PostgreSQL 17 qui explique `ROLLBACK`.
+2. **Scénario dégradé** : une question hors corpus (« Quelle météo est prévue
+   demain à Casablanca ? ») ne renvoie aucun passage au seuil de démonstration
+   de 0,99, et l'assistant s'abstient.
+
+Sans clé API, la démonstration s'arrête à la recherche locale. Avec une clé,
+elle génère aussi la réponse citée.
+
+### Interface web
+
+1. Créer une clé gratuite sur [console.groq.com](https://console.groq.com).
+2. Copier `.env.example` en `.env` et y renseigner `GROQ_API_KEY`.
+3. Lancer l'interface puis ouvrir [http://localhost:8080](http://localhost:8080) :
 
 ```sh
+docker compose up --build -d ui
+```
+
+Pour l'arrêter : `docker compose stop ui`.
+
+## Fonctionnalités
+
+| Exigence du sujet | Mise en œuvre |
+|---|---|
+| Interroger un corpus hétérogène en langage naturel | Questions en français ou en anglais ; recherche sémantique interlingue (une question en français trouve un document anglais) |
+| Chercher dans des PDF, des articles et des bases internes | PDF (PyMuPDF), pages HTML (Beautiful Soup), base interne Markdown, texte, Word et PDF (LlamaIndex `SimpleDirectoryReader`) |
+| Répondre avec des références | Chaque affirmation cite son passage ([S1], [S2]…) avec un lien vers la page d'origine ; une citation vers un passage non fourni fait rejeter la réponse |
+| Résumer les sources | Bouton « Résumer » sur chaque source citée : résumé du document entier, chaque point cité ; mis en cache |
+| Qualité du découpage | `SentenceSplitter` de LlamaIndex, 250 jetons du modèle d'embeddings ; aucun segment tronqué |
+| Choix de l'embedding | `intfloat/multilingual-e5-small`, retenu après comparaison de six configurations |
+| Évaluation de la pertinence des citations | 41 questions annotées, métriques de recherche, citations notées par un cross-encoder, relecture manuelle |
+
+Autres fonctions : abstention quand le corpus ne répond pas, historique des
+questions dans le navigateur (rouvrir une réponse ne consomme aucune requête),
+vérificateur facultatif des affirmations (`--verify`).
+
+## Architecture
+
+### Indexation (à la construction de l'image)
+
+```mermaid
+flowchart LR
+    M[Manifeste<br/>16 HTML + 1 PDF] --> I[Ingestion<br/>Beautiful Soup, PyMuPDF]
+    B[Base interne<br/>Markdown, texte, Word, PDF] --> L[LlamaIndex<br/>SimpleDirectoryReader]
+    L --> I
+    I --> C[Nettoyage<br/>menus, bandeaux, commentaires retirés]
+    C --> D[Découpage LlamaIndex<br/>SentenceSplitter, 250 jetons, chevauchement 40]
+    D --> E[Embeddings<br/>multilingual-e5-small, CPU]
+    E --> F[(Index FAISS<br/>IndexFlatIP, 1 029 segments)]
+```
+
+### Réponse à une question
+
+```mermaid
+flowchart LR
+    U[Utilisateur] -->|question| W[Interface web / CLI]
+    W --> R[Retriever LangChain]
+    R -->|query: + question| F[(Index FAISS)]
+    F -->|5 passages + provenance| P[Prompt LangChain<br/>passages = données non fiables]
+    P --> G[ChatGroq<br/>openai/gpt-oss-120b]
+    G --> V{Contrôle des citations}
+    V -->|citations valides| W
+    V -->|citation inventée| X[Réponse rejetée]
+    V -->|aucune preuve| A[Abstention]
+```
+
+### Parcours d'une requête
+
+1. L'interface envoie la question au serveur (`POST /api/question`), qui vérifie
+   sa longueur (1 à 2 000 caractères) et la présence de la clé.
+2. Le retriever LangChain encode `query: <question>` avec E5-small et récupère
+   les 5 segments les plus proches dans FAISS, avec titre, URL et page.
+   Un segment contenant un identifiant technique de la question
+   (`spark.sql.shuffle.partitions`) est remonté en tête.
+3. Si aucun segment n'est retrouvé, l'assistant s'abstient sans appeler le
+   modèle.
+4. Le prompt présente les passages numérotés [S1] à [S5] comme des données non
+   fiables ; `ChatGroq` rédige la réponse dans la langue de la question.
+5. Le code normalise les marqueurs (`【S1】`, `[**S1**]` → `[S1]`) et rejette la
+   réponse si elle cite un passage non fourni.
+6. L'interface affiche la réponse, les citations cliquables et les sources, et
+   l'enregistre dans l'historique du navigateur.
+
+Rôle des bibliothèques :
+
+- **LlamaIndex** : lecture de la base interne et découpage en jetons.
+- **LangChain** : retriever sur l'index FAISS, prompts et chaînes `ChatGroq`
+  pour les réponses et les résumés.
+- **FAISS** : base vectorielle locale, recherche exacte par similarité cosinus.
+
+## Utilisation
+
+### Interface web
+
+- Poser une question ou choisir une suggestion ; cliquer sur une citation pour
+  ouvrir la source.
+- « Résumer » à côté d'une source : résumé du document entier, avec ses
+  citations. Un résumé déjà demandé est servi depuis le cache, sans requête.
+- Le menu de gauche (repliable) contient l'historique : cliquer sur une question
+  rouvre sa réponse, « × » la supprime.
+
+### Ligne de commande (dans l'image)
+
+```sh
+# Réponse citée
 docker compose run --rm assistant python -m de_rag_assistant.generation "Comment fonctionne une transaction PostgreSQL ?"
+# Avec le vérificateur des affirmations (un second appel au modèle)
+docker compose run --rm assistant python -m de_rag_assistant.generation --verify "What is log compaction in Kafka?"
+# Recherche seule, sans appel au modèle
+docker compose run --rm assistant python -m de_rag_assistant.retrieval "Qu'est-ce qu'une PCollection ?"
+# Résumé d'un document
+docker compose run --rm assistant python -m de_rag_assistant.summarization POSTGRES-03
 ```
 
-La CI GitHub Actions construit l'image depuis un checkout propre, exécute
-la démonstration sans clé et lance les tests dans cette image. Le journal
-du job `clean-clone` conserve le résultat pour le commit testé.
+### Ajouter un document à la base interne
 
-## Environnement de développement
+Déposer un fichier `.md`, `.txt`, `.docx` ou `.pdf` dans `data/raw/internal/`,
+puis reconstruire l'image (`docker compose up --build -d ui`). Aucun manifeste
+n'est nécessaire : l'identifiant, le titre et la langue sont déduits du fichier.
+Pour un document public, ajouter une ligne au manifeste avec sa source et sa
+licence.
 
-Le projet utilise Python 3.13 et `uv` pour déclarer les dépendances, produire
-le fichier de verrouillage et synchroniser l'environnement virtuel.
+## Configuration
 
-```powershell
-uv sync --locked
-uv run python -m unittest discover -s tests
-```
+| Variable | Rôle | Défaut |
+|---|---|---|
+| `GROQ_API_KEY` | Clé de l'API Groq ; sans elle, seule la recherche locale fonctionne | aucune |
+| `GROQ_MODEL` | Modèle de génération | `openai/gpt-oss-120b` |
+| `DE_RAG_CACHE_DIR` | Dossier du cache des résumés | `data/cache` (volume `summaries-cache` dans Docker) |
 
-PyMuPDF est utilisé pour extraire le texte des PDF et Beautiful Soup pour
-extraire le contenu principal des pages HTML : menus, bandeaux, fils d'Ariane et
-commentaires sont retirés, et le texte en ligne (code, liens) reste sur sa ligne.
-Le `SentenceSplitter` de LlamaIndex découpe ensuite le texte en segments de
-250 jetons du modèle d'embeddings, avec un chevauchement de 40 jetons, en
-privilégiant les frontières de paragraphe puis de phrase. Les métadonnées et
-les numéros de page des PDF sont conservés.
+La clé se place dans `.env` (voir [`.env.example`](.env.example)). Ce fichier
+est ignoré par Git et n'est pas copié dans l'image : ne jamais le commiter.
 
-Les embeddings utilisent `intfloat/multilingual-e5-small` (512 jetons au
-maximum) sur CPU, avec les préfixes `query:` et `passage:` attendus par le
-modèle. L'indexation refuse de construire un index si un segment dépasse la
-limite du modèle : aucun texte n'est tronqué en silence. FAISS indexe les
-vecteurs normalisés avec `IndexFlatIP`; le produit scalaire correspond ainsi à
-la similarité cosinus. Les fichiers d'index conservent les métadonnées et le
-texte de chaque segment dans `data/index/`. Le premier lancement télécharge le
-modèle.
+## Résultats mesurés
 
-Pour ajouter un document à la base interne, déposez un fichier `.md`, `.txt`,
-`.docx` ou `.pdf` dans `data/raw/internal/` puis relancez les trois étapes
-ci-dessous (ou reconstruisez l'image Docker).
+Détails, méthode et analyse des erreurs : [`docs/evaluation.md`](docs/evaluation.md).
+Résultats bruts : [`data/eval/results/`](data/eval/results/).
 
-Pour extraire le corpus et enregistrer le résultat dans
-`data/processed/documents.json`:
+**Recherche** (41 questions annotées, dont 19 posées dans l'autre langue que
+leur document ; calcul local, sans LLM) :
 
-```powershell
-uv run python -m de_rag_assistant.ingestion
-```
+| Configuration | Part du segment encodée | hit@1 | hit@5 | MRR@10 |
+|---|---|---|---|---|
+| Version initiale : MiniLM, 1 200 caractères | 48 % | 87,8 % | 100 % | 0,929 |
+| **Version actuelle : E5-small, 250 jetons** | **100 %** | **95,1 %** | 95,1 % | **0,951** |
 
-Pour générer les segments dans `data/processed/chunks.json`:
+**Citations** (12 questions réparties sur tous les thèmes, pipeline complet) :
 
-```powershell
-uv run python -m de_rag_assistant.chunking
-```
+| Mesure | Résultat |
+|---|---|
+| Réponses qui citent leurs sources | 100 % (12/12) |
+| Citations vers un document attendu | 97 % |
+| Citations jugées pertinentes par le cross-encoder | 81 % |
 
-Pour générer les embeddings et enregistrer l'index FAISS:
+**Vérificateur** : sur 12 questions inédites, 11/12 réponses entièrement
+correctes sans vérification contre 8/12 avec ; il reste donc désactivé par
+défaut.
+
+Reproduire :
 
 ```powershell
-uv run python -m de_rag_assistant.indexing
-```
-
-Pour rechercher les cinq segments les plus proches d'une question:
-
-```powershell
-uv run python -m de_rag_assistant.retrieval "Comment fonctionnent les transactions SQL ?"
-```
-
-Le seuil de similarité est désactivé par défaut afin de ne pas imposer une
-valeur arbitraire avant l'évaluation; il peut être fourni avec `--min-score`.
-
-La génération est une chaîne LangChain qui utilise `ChatGroq`
-(`langchain-groq`) et le modèle `openai/gpt-oss-120b` par défaut. La clé doit être ajoutée dans le fichier local `.env`, chargé via
-`python-dotenv`. Le fichier `.env` est ignoré par Git; ne partagez et ne
-commitez jamais sa valeur. `.env.example` indique les variables attendues.
-`GROQ_MODEL` permet de remplacer le modèle sans modifier le code.
-
-Pour générer une réponse avec ses citations:
-
-```powershell
-uv run python -m de_rag_assistant.generation "Comment fonctionnent les transactions SQL ?"
-```
-
-Pour résumer un document du corpus (une requête, puis mise en cache) :
-
-```powershell
-uv run python -m de_rag_assistant.summarization POSTGRES-03
-```
-
-## Évaluation
-
-Pour vérifier une réponse avant de l'afficher, ajouter `--verify` à la
-commande de génération. Cette option, désactivée par défaut, demande au modèle
-de confronter chaque affirmation aux mêmes passages. Une affirmation conservée
-doit être accompagnée d'un extrait retrouvé dans le passage indiqué. La présence
-de cet extrait ne garantit pas à elle seule que l'affirmation est exacte.
-
-```powershell
-# Compare découpages et embeddings : local, aucune requête au LLM.
-uv run python -m de_rag_assistant.evaluation retrieval
-# Note la pertinence des citations : une requête par question non encore en cache.
+uv run python -m de_rag_assistant.evaluation retrieval          # local, aucune requête au LLM
 uv run python -m de_rag_assistant.evaluation citations --max-questions 12
 ```
 
-Les questions annotées sont dans `data/eval/questions.jsonl`, les résultats
-dans `data/eval/results/` et les réponses générées pour l'évaluation dans
-`data/eval/answers_cache.json` (relancer l'évaluation ne consomme alors aucune
-requête). L'analyse est dans [`docs/evaluation.md`](docs/evaluation.md).
+Les réponses générées pour l'évaluation sont en cache
+(`data/eval/answers_cache.json`) : relancer l'évaluation ne consomme aucune
+requête.
 
-## Organisation
+## Tests et intégration continue
 
-- `data/raw/html/` et `data/raw/pdf/` : documents sources collectés.
-- `data/raw/internal/` : base documentaire interne (Markdown, texte, Word, PDF).
-- `data/eval/` : questions annotées, résultats et réponses de l'évaluation.
-- `data/processed/` : documents extraits et segments.
-- `data/index/` : index FAISS persisté et métadonnées des segments.
-- `src/de_rag_assistant/` : code source Python.
-- `tests/` : tests automatisés.
+```powershell
+uv run python -m unittest discover -s tests
+```
 
+46 tests couvrent l'extraction, le découpage, l'indexation, la recherche, la
+génération, les résumés, la vérification et l'évaluation. Ils utilisent un
+modèle de chat simulé : **aucun test n'appelle Groq**.
+
+La CI GitHub Actions ([`deployment.yml`](.github/workflows/deployment.yml))
+s'exécute à chaque push et pull request : construction de l'image depuis un
+checkout propre, démonstration sans clé, puis tests dans la même image.
+[`docs/verification-l3.md`](docs/verification-l3.md) consigne la vérification
+manuelle d'un clone vierge du 7 décembre (version initiale, avant le passage à
+Groq).
+
+## Sécurité et garde-fous
+
+- **Réponses limitées au corpus** : le modèle ne reçoit que les passages
+  retrouvés et doit s'abstenir s'ils ne suffisent pas.
+- **Citations contrôlées** : une réponse qui cite un passage non fourni est
+  rejetée ; une réponse vide aussi.
+- **Injection de consignes** : le contenu des documents est présenté au modèle
+  comme des données non fiables, dont il ne doit jamais suivre les instructions.
+- **Agent en lecture seule** : l'assistant n'exécute aucun code, n'écrit dans
+  aucune base et n'agit sur aucun système ; il lit le corpus et répond.
+- **Données envoyées** : seuls la question et les passages retenus sont transmis
+  à Groq, ce que l'interface indique.
+- **Entrées validées** : longueur des questions, format JSON, identifiants de
+  document ; messages d'erreur sans détail technique.
+- **Exposition locale** : l'interface n'écoute que sur `127.0.0.1:8080`.
+- **Secrets** : la clé reste dans `.env`, hors de Git et de l'image.
+
+## Limites et pistes d'amélioration
+
+**Limites constatées**
+
+1. **Questions en anglais sur un document français** : E5-small manque
+   complètement deux questions de ce type (Q20 sur `DISTINCT`, Q41 sur le guide
+   interne), que la version initiale classait encore dans ses 5 premiers
+   résultats.
+2. **Citations trop larges** : le modèle cite parfois des passages d'exemples de
+   code pour une affirmation générale. Le juge automatique sous-estime aussi la
+   pertinence des paraphrases et des passages bilingues : les 81 % sont une
+   borne basse.
+3. **Vérificateur peu fiable** : sur des questions inédites, il a retiré des
+   informations utiles (3 régressions sur 12) ; il reste facultatif.
+4. **Pas de mémoire de conversation** : chaque question est traitée seule.
+5. **Pas de journal des requêtes** : les questions, sources retenues et temps de
+   réponse ne sont pas enregistrés.
+6. **Quota de l'offre gratuite Groq** et serveur qui traite une question à la
+   fois : non adapté à plusieurs utilisateurs simultanés.
+7. **Corpus figé** : documents à une version donnée ; ajouter un document
+   demande de reconstruire l'index.
+8. **Évaluation limitée** : 41 questions rédigées par le binôme, pertinence
+   mesurée au niveau du document et non du passage.
+
+**Pistes, par priorité**
+
+1. Recherche hybride (dense + lexicale) ou reranker multilingue sur les
+   20 premiers candidats, pour les questions interlingues (limite 1).
+2. Demander une citation par affirmation, vers le passage qui la contient
+   (limite 2).
+3. Journal structuré de chaque requête : question, passages, réponse, latence
+   (limite 5).
+4. Élargir le jeu d'évaluation avec des questions écrites par d'autres
+   personnes et annoter le passage de réponse (limite 8).
+5. Mémoire de conversation pour les questions de suivi (limite 4).
+
+## Développement local
+
+Python 3.13 et [`uv`](https://docs.astral.sh/uv/) :
+
+```powershell
+uv sync --locked
+uv run python -m de_rag_assistant.ingestion   # documents -> data/processed/documents.json
+uv run python -m de_rag_assistant.chunking    # segments  -> data/processed/chunks.json
+uv run python -m de_rag_assistant.indexing    # index     -> data/index/
+uv run python -m web.server                   # interface -> http://127.0.0.1:8080
+```
+
+Détails du pipeline :
+
+- **Extraction** : Beautiful Soup garde le contenu principal des pages HTML et
+  retire menus, barres d'outils, fils d'Ariane, bandeaux et commentaires ; le
+  texte en ligne (code, liens) reste dans sa phrase. PyMuPDF extrait les PDF
+  page par page.
+- **Découpage** : `SentenceSplitter` de LlamaIndex, 250 jetons du tokenizer
+  d'E5 avec 40 jetons de chevauchement, en privilégiant paragraphes puis
+  phrases. Le découpeur de phrases est une expression régulière
+  français/anglais, sans dépendance à des fichiers NLTK.
+- **Embeddings** : `intfloat/multilingual-e5-small` (512 jetons au maximum) sur
+  CPU, avec les préfixes `query:` et `passage:`. L'indexation refuse de
+  construire l'index si un segment dépasse la limite du modèle.
+- **Index** : FAISS `IndexFlatIP` sur vecteurs normalisés (produit scalaire =
+  similarité cosinus) ; métadonnées et texte des segments dans `data/index/`.
+- **Seuil** : aucun seuil de similarité par défaut ; `--min-score` dans la CLI.
+
+## Organisation du dépôt
+
+```text
+.github/workflows/   CI : construction depuis un clone vierge, démo, tests
+data/manifest.csv    inventaire du corpus public (source, version, licence)
+data/raw/            documents HTML, PDF et base interne
+data/eval/           questions annotées, réponses en cache, résultats
+docs/                fiche de cadrage, évaluation, vérification, maquettes
+src/de_rag_assistant/
+  ingestion.py       extraction HTML, PDF et base interne (LlamaIndex)
+  chunking.py        nettoyage et découpage (LlamaIndex SentenceSplitter)
+  indexing.py        embeddings E5 et index FAISS
+  retrieval.py       recherche sémantique
+  generation.py      chaîne LangChain + ChatGroq, contrôle des citations
+  summarization.py   résumé d'un document (sélection MMR, cache)
+  verification.py    vérificateur facultatif des affirmations
+  evaluation.py      évaluation de la recherche et des citations
+  demo.py            démonstration de la CI
+web/                 serveur HTTP et interface (HTML, CSS, JavaScript)
+tests/               tests unitaires (modèle de chat simulé)
+```
+
+## Équipe
+
+| Membre | Contributions principales (historique Git) |
+|---|---|
+| Achraf Oubakouz | Corpus et manifeste, ingestion et découpage initiaux, embeddings et index FAISS, recherche et génération initiale, Docker, Compose et CI, première interface, vérificateur et évaluation du vérificateur |
+| Hala Sadoumi | Refonte de l'interface, passage à Groq, historique, LangChain et LlamaIndex, base interne, résumés, évaluation de la recherche et des citations |
