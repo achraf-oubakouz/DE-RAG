@@ -6,7 +6,7 @@
 
 **Dépôt** : [github.com/achraf-oubakouz/DE-RAG](https://github.com/achraf-oubakouz/DE-RAG)
 
-**Version décrite** : version L3 du 10 décembre 2026
+**Version décrite** : version actuelle du 24 décembre 2026
 
 ## Résumé
 
@@ -17,10 +17,13 @@ documentaire interne. Chaque affirmation de la réponse cite le passage dont ell
 provient ; une réponse sans citation, ou qui cite un passage non fourni, est
 rejetée. L'agent combine LlamaIndex pour l'ingestion et le découpage, un index
 FAISS local, LangChain pour la recherche et la génération, et le modèle
-`openai/gpt-oss-120b` servi par Groq. Il propose aussi le résumé d'un document
-cité, un historique des questions et un vérificateur facultatif des
-affirmations. L'application se lance en une commande avec Docker et est vérifiée
-à chaque push par une intégration continue qui part d'un clone vierge.
+`openai/gpt-oss-120b` servi par Groq. Avant tout appel au modèle, un détecteur
+d'apprentissage supervisé décide si la question relève du corpus : une question
+hors corpus reçoit une réponse immédiate, sans requête Groq. L'agent propose
+aussi le résumé d'un document cité, un historique des questions et un
+vérificateur facultatif des affirmations. L'application se lance en une commande
+avec Docker et est vérifiée à chaque push par une intégration continue qui part
+d'un clone vierge.
 
 Entre la version L2 et la version L3, la part de chaque segment réellement prise
 en compte par le modèle d'embeddings est passée de 48 % à 100 %, et la part des
@@ -29,8 +32,13 @@ de 41 questions annotées. Toutes les réponses évaluées citent leurs sources,
 97 % des citations pointent vers le bon document et 81 % sont jugées pertinentes
 par un modèle de notation local. L'évaluation a aussi révélé un défaut réel,
 corrigé depuis : une partie des citations n'était pas reconnue par l'interface.
-Les limites restantes concernent surtout les questions posées en anglais sur un
-document français et des citations parfois trop larges.
+Depuis le 24 décembre, le détecteur hors corpus, une régression logistique
+entraînée sur 137 questions, atteint 95,7 % d'exactitude équilibrée en
+validation croisée ; au seuil de production, 95 % des questions hors sujet sont
+bloquées avant le LLM, pour 3,9 % de vraies questions refusées. Les limites
+restantes concernent surtout les questions posées dans l'autre langue que leur
+document, des citations parfois trop larges et un détecteur encore évalué sur
+un petit jeu écrit par le binôme.
 
 <!-- toc -->
 
@@ -41,7 +49,7 @@ document français et des citations parfois trop larges.
 ### 1.1 Contexte et besoin
 
 Un ingénieur des données consulte en permanence des documentations dispersées,
-en français et en anglais, et les documents internes de son équipe. Trois
+en français et en anglais, et les documents internes de son équipe. Quatre
 situations reviennent souvent :
 
 - **La reformulation.** La question « comment annuler une transaction ? » ne
@@ -52,6 +60,9 @@ situations reviennent souvent :
 - **L'absence de preuve.** Un assistant conversationnel généraliste répond vite,
   mais sans source vérifiable, et peut inventer une option ou une API qui
   n'existe pas.
+- **La question hors corpus.** Une recherche vectorielle renvoie toujours les
+  passages « les plus proches », même pour une recette ou un outil absent de la
+  documentation. Sans filtre, chaque question consomme une requête au modèle.
 
 Le projet vise donc un agent de recherche documentaire qui interroge en langage
 naturel un corpus hétérogène (pages HTML, PDF, documents internes), répond avec
@@ -66,18 +77,19 @@ L'utilisateur visé est un étudiant ou un ingénieur des données. Il ouvre
 l'interface web dans son navigateur, tape sa question dans sa langue et lit une
 réponse courte dont chaque affirmation renvoie à sa source. Il peut cliquer sur
 une citation pour ouvrir la page d'origine, demander le résumé d'un document
-cité ou rouvrir une question précédente depuis l'historique. Un utilisateur plus
-technique peut utiliser les commandes en ligne pour la recherche, la génération
-et les résumés.
+cité ou rouvrir une question précédente depuis l'historique. Si la question sort
+du corpus, l'interface l'indique (« HORS CORPUS · SANS APPEL AU LLM ») et
+n'affiche aucune citation. Un utilisateur plus technique peut utiliser les
+commandes en ligne pour la recherche, la génération et les résumés.
 
 ### 1.3 Périmètre
 
 | Inclus | Exclu |
 |---|---|
 | 17 documents publics (16 pages HTML, 1 article PDF) et une base interne (Markdown, texte, Word, PDF) | Recherche sur le web en direct, ajout de documents pendant une conversation |
-| Réponses citées, abstention, résumé d'un document cité, vérificateur facultatif | Conversation à plusieurs tours, mémoire entre les questions |
+| Réponses citées, abstention, détection des questions hors corpus, résumé d'un document cité, vérificateur facultatif | Conversation à plusieurs tours, mémoire entre les questions |
 | Interface web locale, ligne de commande, historique dans le navigateur | Comptes utilisateurs, hébergement public, montée en charge |
-| Évaluation chiffrée de la recherche, des citations et des réponses | Annotation du passage exact de chaque réponse |
+| Évaluation chiffrée de la recherche, des citations, des réponses et du détecteur hors corpus | Annotation du passage exact de chaque réponse |
 
 ### 1.4 Évolution du projet et écarts avec la fiche de cadrage
 
@@ -98,6 +110,22 @@ chaque écart est justifié par une contrainte ou par une mesure.
 | Sources | Manifeste public | Manifeste et base interne | Exigence « bases internes » du sujet |
 | Fonctions | Réponse citée | Résumé de document, historique, vérificateur facultatif | Exigence « résumer les sources » ; économie de requêtes |
 | Interface | Formulaire minimal | Interface refondue (nom DataLoom), menu latéral repliable | Lisibilité, accès à l'historique |
+
+Après la version L3, la version actuelle (24 décembre) ajoute la partie
+d'apprentissage automatique demandée par le module. La recherche renvoyait
+toujours cinq passages, même pour une question sans rapport avec le corpus, et
+les scores cosinus d'E5 sont trop serrés pour qu'un seuil unique suffise : une
+recette de couscous obtient environ 0,83, contre 0,87 pour une vraie question
+PostgreSQL. Un classifieur, entraîné à la construction de l'image, décide donc
+avant l'appel au LLM. Le pipeline de recherche, de génération et de citations
+reste celui de la version L3.
+
+| Écart | Version L3 | Version actuelle | Raison |
+|---|---|---|---|
+| Questions hors corpus | Abstention seulement si aucun passage ne passe un seuil, sinon appel au LLM | Régression logistique sur 12 signaux, réponse immédiate sans requête Groq | Scores cosinus trop proches ; économie de quota (partie 6.7) |
+| Apprentissage | Aucun modèle entraîné sur les questions | scikit-learn, validation croisée, modèle enregistré à côté de l'index | Exigence d'une partie apprentissage automatique |
+| Interface | Étiquette « SOURCES VÉRIFIABLES » | Même étiquette, ou « HORS CORPUS · SANS APPEL AU LLM » | Rendre visible qu'aucune génération n'a eu lieu |
+| Tests | 46 tests | 60 tests | Couvrir le détecteur et le refus d'appeler le LLM |
 
 ## 2. Données
 
@@ -204,26 +232,48 @@ Q02 ou Q20 ci-dessus, pour mesurer la recherche interlingue. Une question
 (Q15, sur les dépendances entre tâches) accepte deux documents, car la réponse
 figure dans les deux tutoriels Airflow.
 
+### 2.5 Jeu du détecteur hors corpus
+
+Le fichier `data/eval/scope_questions.jsonl` ajoute 96 questions, 48 en français
+et 48 en anglais. Avec les 41 questions d'évaluation, toutes considérées comme
+couvertes, le détecteur dispose de **137 questions étiquetées** : 77 dans le
+corpus et 60 hors corpus.
+
+| Catégorie | Nombre | Exemple |
+|---|---:|---|
+| Dans le corpus | 77 | « How do I use the REPARTITION hint in Spark SQL? » |
+| Hors sujet | 20 | « Quelle est la capitale de l'Australie ? » |
+| Piège : outil de data absent du corpus | 30 | « How do I create an index on a MongoDB collection? » |
+| Non couvert : vocabulaire du corpus, réponse absente | 10 | « Combien coûte un abonnement à Azure Data Factory par mois ? » |
+
+Les outils des questions pièges ont été choisis après vérification dans le texte
+du corpus : Flink, Docker ou Kubernetes ont été écartés, car le corpus en parle.
+Ces questions servent uniquement à entraîner et à évaluer le détecteur ; elles
+ne font pas partie du corpus documentaire.
+
 ## 3. Architecture et parcours d'une requête
 
 ### 3.1 Vue d'ensemble
 
-![Figure 1 : architecture de l'agent, en deux étapes](images/architecture.png)
+![Figure 1 : architecture de l'agent, en deux étapes](images/architecture-actuelle.png)
 
 L'architecture sépare deux moments (figure 1). L'**indexation** a lieu une seule
 fois, pendant la construction de l'image Docker : les documents du manifeste et
 de la base interne sont extraits et nettoyés, découpés par LlamaIndex en
 segments de 250 jetons avec un chevauchement de 40 jetons, encodés par
 `multilingual-e5-small` sur CPU et rangés dans un index FAISS de 1 029 vecteurs de
-dimension 384. La **réponse** à une question n'utilise ensuite que l'index local
-et un appel au modèle de langage.
+dimension 384. Le détecteur hors corpus est ensuite entraîné sur les 137
+questions étiquetées et enregistré à côté de l'index. La **réponse** à une
+question n'utilise ensuite que l'index local, le détecteur et, si la question
+relève du corpus, un appel au modèle de langage.
 
 Le code est organisé en modules indépendants, un par étape, chacun exécutable
 seul en ligne de commande : `ingestion`, `chunking`, `indexing`, `retrieval`,
-`generation`, `summarization`, `verification`, `evaluation` et `demo`, plus le
-serveur web et l'interface dans `web/`. Chaque étape écrit son résultat sur
-disque (`data/processed/documents.json`, `data/processed/chunks.json`,
-`data/index/`), ce qui permet d'inspecter et de tester chaque étape séparément.
+`generation`, `summarization`, `verification`, `evaluation`, `scope` et `demo`,
+plus le serveur web et l'interface dans `web/`. Chaque étape écrit son résultat
+sur disque (`data/processed/documents.json`, `data/processed/chunks.json`,
+`data/index/`, dont `scope_model.joblib`), ce qui permet d'inspecter et de
+tester chaque étape séparément.
 
 ### 3.2 Parcours d'une requête
 
@@ -241,21 +291,29 @@ validation ? » posée dans l'interface web.
 3. **Abstention précoce.** Si aucun segment n'est retenu (par exemple avec un
    seuil de similarité sur une question hors sujet), l'agent répond qu'il n'a
    trouvé aucun passage pertinent, sans appeler le modèle.
-4. **Génération.** Le gabarit de prompt LangChain présente les passages numérotés
+4. **Détection hors corpus.** Le classifieur calcule 12 signaux à partir des
+   cinq passages et du vocabulaire du corpus. Si la probabilité d'être hors
+   corpus atteint 0,6, l'agent répond que la question sort des sources
+   disponibles, dans la langue de la question, sans appeler Groq. Pour la
+   question PostgreSQL, la probabilité reste basse et le parcours continue.
+5. **Génération.** Le gabarit de prompt LangChain présente les passages numérotés
    [S1] à [S5], avec leur titre, leur URL et leur page, comme des données non
    fiables. `ChatGroq` rédige la réponse en suivant les règles décrites en
    partie 4.5.
-5. **Contrôle.** Le code ramène les variantes de marqueurs (`【S1】`, `[**S1**]`) à
+6. **Contrôle.** Le code ramène les variantes de marqueurs (`【S1】`, `[**S1**]`) à
    la forme `[S1]`. Si la réponse ne cite rien, le modèle est relancé une fois avec
    une consigne renforcée ; si elle cite un passage non fourni, elle est rejetée.
    Chaque citation valide est associée à son document.
-6. **Affichage.** L'interface montre la réponse (exécuter `ROLLBACK` à la place
+7. **Affichage.** L'interface montre la réponse (exécuter `ROLLBACK` à la place
    de `COMMIT` annule toutes les modifications depuis `BEGIN` [S1]), les citations
    cliquables vers la page d'origine et la liste des sources, avec un bouton
    « Résumer ». La question et la réponse sont enregistrées dans l'historique du
    navigateur : les rouvrir ne coûte aucune requête.
 
-Seuls la question et les cinq passages retenus quittent la machine.
+Quand la question relève du corpus, seuls la question et les cinq passages
+retenus quittent la machine. Une question jugée hors corpus n'est pas envoyée à
+Groq. Le serveur web exige toutefois la clé même dans ce cas : sans clé, il
+répond que la génération est indisponible.
 
 ### 3.3 Exemple complet d'interaction
 
@@ -381,6 +439,11 @@ règles suivantes :
   `INSUFFICIENT_EVIDENCE_EN`, que le code traduit en un message d'abstention dans
   la langue de la question.
 
+Avant cette chaîne, le générateur charge le détecteur hors corpus s'il a été
+entraîné. La variable `DE_RAG_SCOPE=off` le désactive. Une question jugée hors
+corpus renvoie le message d'abstention correspondant, sans appel au modèle, et
+marque la réponse comme hors corpus pour l'interface.
+
 La réponse est ensuite contrôlée. Les variantes de marqueurs sont normalisées ;
 une réponse sans aucune citation déclenche un unique nouvel essai avec une
 consigne renforcée, puis est rejetée si elle n'en contient toujours pas ; une
@@ -434,7 +497,34 @@ précédent) et notées par le cross-encoder. Les notes de la relecture manuelle
 sont enregistrées dans `data/eval/answer_ratings.json`, avec une empreinte de la
 réponse relue.
 
-### 4.9 Démonstration (`demo.py`)
+### 4.9 Détecteur hors corpus (`scope.py`)
+
+Le module calcule, pour chaque question, 12 signaux locaux, sans appel au LLM :
+
+- **Scores** : meilleur score, score moyen, écart entre le 1er et le 2e passage,
+  écart entre le 1er et le 5e.
+- **Dispersion** : part des passages issus du même document que le premier,
+  nombre de documents distincts.
+- **Vocabulaire** : part et nombre de mots de la question absents du corpus ;
+  noms propres ou techniques absents (Jenkins, MongoDB) ; recouvrement lexical
+  avec le 1er passage et avec les cinq.
+- **Langue** : la question et le meilleur passage sont-ils dans la même langue ?
+
+Un mot ordinaire absent du corpus est souvent une traduction (« jointure » pour
+une question française sur un document anglais). Un nom d'outil absent signale
+plus sûrement une question hors corpus : les deux signaux sont donc séparés.
+Cet ajout a fait passer l'exactitude équilibrée de la régression logistique de
+89,8 % à 95,7 %.
+
+La commande `evaluate` compare, par validation croisée stratifiée à 5 plis
+répétée 10 fois, un seuil appris sur le meilleur score, une règle écrite à la
+main et quatre modèles scikit-learn. La commande `train` réentraîne le modèle
+retenu sur les 137 questions et l'enregistre dans `data/index/scope_model.joblib`
+avec le seuil 0,6. Au chargement, le détecteur refuse un fichier dont la liste
+de signaux ne correspond plus au code. S'il est absent, le RAG continue sans
+filtre.
+
+### 4.10 Démonstration (`demo.py`)
 
 La démonstration est la commande par défaut de l'image Docker. Elle pose la
 question PostgreSQL et **échoue si le passage attendu sur `ROLLBACK` n'est pas
@@ -444,19 +534,20 @@ prévue demain à Casablanca ? ») avec un seuil de démonstration de 0,99 et
 échoue si un passage est retourné. C'est donc un test de bout en bout, exécuté
 par l'intégration continue.
 
-### 4.10 Serveur web (`web/server.py`)
+### 4.11 Serveur web (`web/server.py`)
 
 Le serveur, écrit avec la bibliothèque standard de Python, sert l'interface et
-deux routes : `POST /api/question` et `POST /api/summary`. Il charge un seul index
-et un seul modèle d'embeddings, partagés par la génération et le résumé, au
-premier appel. Un verrou fait passer les requêtes une par une dans le pipeline.
+trois routes : `GET /api/corpus`, `POST /api/question` et `POST /api/summary`.
+La réponse d'une question indique aussi si le détecteur l'a jugée hors corpus.
+Il charge un seul index et un seul modèle d'embeddings, partagés par la
+génération et le résumé, au premier appel. Un verrou fait passer les requêtes une par une dans le pipeline.
 Les entrées sont validées : type de contenu JSON, corps de 32 Ko au plus,
 question de 1 à 2 000 caractères, identifiant de document conforme à un motif
 strict. En cas d'échec de la génération, l'interface reçoit un message générique
 et le journal du serveur ne garde que le type de l'erreur. Dans Docker, le port
 n'est publié que sur l'adresse locale de la machine.
 
-### 4.11 Interface (`web/`)
+### 4.12 Interface (`web/`)
 
 ![Figure 2 : page d'accueil de l'interface](images/maquette-accueil.png){w=0.6}
 
@@ -478,7 +569,8 @@ avec ses propres citations, et l'état précise s'il vient du cache. Le menu
 latéral, repliable, contient l'historique : les 50 dernières questions sont
 gardées dans le stockage local du navigateur avec leur réponse et leurs sources,
 une question reposée remplace son ancienne entrée, et chaque entrée peut être
-rouverte ou supprimée.
+rouverte ou supprimée. Une réponse hors corpus est rangée dans l'historique avec
+son étiquette : la rouvrir réaffiche « HORS CORPUS · SANS APPEL AU LLM ».
 
 ## 5. Choix techniques
 
@@ -545,7 +637,23 @@ entièrement correctes sur des questions inédites (partie 6.6). **Alternative
 écartée : l'activer systématiquement**, ce qui aurait aussi doublé le nombre
 d'appels au modèle.
 
-### 5.7 Déploiement
+### 5.7 Détecteur des questions hors corpus
+
+**Choix : une régression logistique, seuil 0,6, activée par défaut.** Elle
+obtient la meilleure exactitude équilibrée (95,7 %) et un poids lisible par
+signal. Le seuil 0,6, plutôt que 0,5, réduit les refus à tort : une vraie
+question refusée coûte plus cher qu'une requête Groq dépensée pour rien.
+**Alternatives écartées :**
+
+- un seuil unique sur le meilleur score cosinus : 85,7 % d'exactitude
+  équilibrée et 17,5 % de vraies questions refusées, parce que les scores E5
+  sont trop serrés ;
+- une règle écrite à la main (nom d'outil inconnu ou score faible) : 90,4 %,
+  encore 17,5 % de refus à tort ;
+- un SVM, une forêt aléatoire ou un gradient boosting : entre 91,2 % et 92,2 %,
+  moins bons et moins simples à expliquer.
+
+### 5.8 Déploiement
 
 **Choix : exécution locale dans Docker**, l'index étant construit dans l'image.
 Les documents restent sur la machine, il n'y a aucun coût d'hébergement, et la
@@ -573,6 +681,13 @@ et leurs résultats bruts sont dans `data/eval/results/`.
   est le mieux noté des cinq passages reçus, et s'il provient du document attendu.
 - **Réponses.** Relecture manuelle des 12 réponses avec trois niveaux :
   entièrement correcte, partiellement correcte, incorrecte.
+- **Détecteur hors corpus** (calcul local). Validation croisée stratifiée à
+  5 plis, répétée 10 fois, sur 137 questions. **L'exactitude équilibrée** est la
+  moyenne des taux de bonnes décisions sur les deux classes. L'**AUC** mesure
+  la capacité à classer une question hors corpus au-dessus d'une question
+  couverte, indépendamment du seuil. On compte aussi la part de vraies
+  questions refusées. Les chiffres au seuil 0,6 sont lus sur les probabilités
+  de cette validation croisée.
 
 ### 6.2 Progression entre L2 et L3
 
@@ -677,6 +792,42 @@ a aussi ajouté dix appels au modèle, avec une latence médiane de 2,3 s par
 réponse vérifiée. Le pilote surestimait donc son intérêt, d'où la décision de le
 laisser facultatif.
 
+### 6.7 Détection des questions hors corpus
+
+| Question | Nature | Meilleur score |
+|---|---|---:|
+| « Qu'est-ce qu'un DAG dans Airflow ? » | dans le corpus | 0,905 |
+| « Comment annuler une transaction PostgreSQL ? » | dans le corpus | 0,873 |
+| « Comment configurer un entrepôt Snowflake ? » | piège : data, absent du corpus | 0,857 |
+| « Donne-moi une recette de couscous » | hors sujet | 0,834 |
+
+Un seuil sur le score ne sépare pas ces cas. La comparaison porte donc sur les
+12 signaux, chaque question étant prédite par un modèle qui ne l'a pas vue.
+
+| Approche | Exactitude équilibrée | Vraies questions refusées | AUC |
+|---|---:|---:|---:|
+| Seuil sur le meilleur score | 85,7 % | 17,5 % | 0,857 |
+| Règle manuelle (nom inconnu ou score faible) | 90,4 % | 17,5 % | 0,904 |
+| **Régression logistique (retenue)** | **95,7 %** | **4,4 %** | **0,984** |
+| SVM (noyau RBF) | 91,9 % | 6,6 % | 0,972 |
+| Forêt aléatoire | 91,2 % | 8,8 % | 0,959 |
+| Gradient boosting | 92,2 % | 8,3 % | 0,958 |
+
+Les variables les plus influentes, coefficients sur variables standardisées du
+modèle réentraîné sur les 137 questions, sont les noms inconnus du corpus
+(+2,25 vers « hors corpus »), puis le score moyen (−1,47) et le meilleur score
+(−1,31).
+
+Au seuil de production 0,6, la validation croisée refuse 3,9 % des vraies
+questions et bloque 95 % des questions hors sujet, 97 % des questions sur un
+outil absent et 80 % des questions dont le vocabulaire est celui du corpus mais
+dont la réponse manque. Les trois vraies questions encore refusées sont toutes
+posées dans l'autre langue que leur document : Q41, déjà manquée par la
+recherche ; C10, « What does the configuration panel show in a mapping data
+flow? » ; et C20, « Qu'est-ce qu'une jointure externe gauche ? ». Les 12
+questions de l'évaluation des citations passent toutes ce filtre : les mesures
+de la partie 6.4 portent donc bien sur des réponses générées.
+
 ## 7. Analyse des erreurs typiques
 
 1. **Questions en anglais sur un document français.** Les deux questions que la
@@ -706,12 +857,19 @@ laisser facultatif.
 5. **Retraits utiles du vérificateur.** En exigeant un extrait exact pour chaque
    affirmation, le vérificateur supprime des explications correctes mais
    reformulées, et peut changer la langue de la réponse.
+6. **Refus à tort du détecteur, sur des questions interlingues.** C20 demande en
+   français une jointure externe gauche, alors que le tutoriel PostgreSQL qui y
+   répond est en anglais. Le mot « jointure » est une traduction, pas un nom
+   d'outil inconnu, mais le meilleur passage n'est pas dans la langue de la
+   question et le détecteur la classe hors corpus. C'est la même faiblesse que
+   la recherche : tant que le bon document n'arrive pas, le filtre ne peut pas
+   savoir que la réponse existe.
 
 ## 8. Qualité logicielle, déploiement et garde-fous
 
 ### 8.1 Tests automatisés
 
-Le projet compte 46 tests unitaires, exécutés à chaque push dans l'image Docker.
+Le projet compte 60 tests unitaires, exécutés à chaque push dans l'image Docker.
 Ils utilisent un modèle de chat simulé, qui renvoie des réponses fixées et
 enregistre les messages reçus : **aucun test n'appelle l'API**, ce qui les rend
 gratuits, rapides et déterministes.
@@ -726,6 +884,7 @@ gratuits, rapides et déterministes.
 | Résumé | 4 | Sélection MMR variée et ordonnée, citations, **un seul appel puis cache**, document inconnu |
 | Vérificateur | 3 | Seules les affirmations avec extrait exact sont gardées, audit invalide signalé |
 | Évaluation | 4 | Rangs, hit@k et MRR, association des phrases et de leurs citations |
+| Détecteur hors corpus | 14 | Mots et noms extraits, signaux d'un outil inconnu, seuil de décision, aller-retour du modèle, **question hors corpus jamais envoyée au LLM** |
 
 ### 8.2 Gestion des erreurs
 
@@ -735,6 +894,7 @@ gratuits, rapides et déterministes.
 | Clé de l'API absente | Message « Ajoutez GROQ_API_KEY… », code 503 ; la démonstration passe en recherche locale |
 | Erreur réseau ou de l'API Groq | Deux nouvelles tentatives, puis message d'indisponibilité, code 502 |
 | Aucun passage retrouvé | Abstention bilingue, sans appel au modèle |
+| Question jugée hors corpus | Réponse immédiate dans la langue de la question, sans appel au modèle ; l'interface l'indique |
 | Passages insuffisants | Marqueur d'abstention traduit dans la langue de la question |
 | Réponse sans citation | Un nouvel essai avec consigne renforcée, puis rejet |
 | Citation d'un passage non fourni, réponse vide | Rejet, code 502 |
@@ -748,8 +908,10 @@ Le `Dockerfile` part d'une image Python 3.13 réduite, installe les dépendances
 verrouillées dans une couche séparée (réutilisée tant qu'elles ne changent pas),
 copie le code et le corpus, puis **exécute l'ingestion, le découpage et
 l'indexation pendant la construction** : le modèle d'embeddings est téléchargé et
-l'index est prêt dans l'image. L'accès au dépôt de modèles est ensuite coupé
-(`HF_HUB_OFFLINE`), si bien que l'exécution ne dépend plus que de l'API Groq.
+l'index est prêt dans l'image. Le détecteur hors corpus est ensuite entraîné sur
+les questions étiquetées et enregistré à côté de l'index. L'accès au dépôt de
+modèles est ensuite coupé (`HF_HUB_OFFLINE`), si bien que l'exécution ne dépend
+plus que de l'API Groq.
 
 Le fichier `compose.yaml` déclare deux services : `assistant`, qui lance la
 démonstration, et `ui`, qui lance le serveur web sur `127.0.0.1:8080` avec un
@@ -768,7 +930,7 @@ image. Une vérification manuelle d'un clone vierge a aussi été consignée le
 ### 8.4 Garde-fous
 
 - **Réponses limitées au corpus**, avec abstention si les passages ne suffisent
-  pas.
+  pas. Une question jugée hors corpus n'est pas envoyée au modèle.
 - **Citations contrôlées** : réponse sans citation relancée puis rejetée,
   citation inventée rejetée.
 - **Injection de consignes** : le contenu des documents est présenté au modèle
@@ -778,7 +940,8 @@ image. Une vérification manuelle d'un clone vierge a aussi été consignée le
   et n'agit sur aucun système ; aucune action ne nécessite donc de validation
   humaine, et l'utilisateur garde la vérification finale grâce aux sources.
 - **Données envoyées** : seuls la question et les passages retenus sont transmis
-  à Groq, ce que l'interface signale ; la clé reste hors de Git et de l'image.
+  à Groq, et seulement si la question relève du corpus ; l'interface le signale.
+  La clé reste hors de Git et de l'image.
 - **Exposition** : interface accessible seulement depuis la machine locale.
 
 ### 8.5 Maîtrise des coûts
@@ -786,9 +949,10 @@ image. Une vérification manuelle d'un clone vierge a aussi été consignée le
 L'hébergement et le stockage sont gratuits. Le seul coût est l'appel au modèle :
 une requête par question et une par résumé, dans l'offre gratuite de Groq,
 limitée en requêtes et en jetons par minute et par jour. Pour rester dans ces
-limites : cinq passages de 250 jetons au plus par question, résumés limités en
-taille et mis en cache, historique rouvert sans appel, tests sans appel réel et
-réponses d'évaluation en cache. Avec beaucoup d'utilisateurs simultanés, il
+limites : cinq passages de 250 jetons au plus par question, questions hors
+corpus bloquées avant le LLM, résumés limités en taille et mis en cache,
+historique rouvert sans appel, tests sans appel réel et réponses d'évaluation
+en cache. Avec beaucoup d'utilisateurs simultanés, il
 faudrait une offre payante, un cache des réponses et un serveur capable de
 traiter plusieurs requêtes en parallèle.
 
@@ -804,12 +968,14 @@ traiter plusieurs requêtes en parallèle.
 | 9 décembre | Refonte de l'interface, passage à Groq | Hala Sadoumi |
 | 10 décembre | Historique ; LangChain et LlamaIndex, base interne, résumés, évaluation de la recherche et des citations | Hala Sadoumi |
 | 10 décembre | Vérificateur et son évaluation, menu latéral repliable | Achraf Oubakouz |
+| 11 décembre | Mise à jour du README et badge du schéma d'architecture | Hala Sadoumi |
+| 24 décembre | Détecteur de questions hors corpus, évaluation, tests et affichage dans l'interface | Hala Sadoumi |
 
 Le travail a été réparti par couche : Achraf Oubakouz a construit le pipeline
 initial, le déploiement et le vérificateur ; Hala Sadoumi a pris en charge
 l'interface, la migration vers Groq, l'intégration de LangChain et de LlamaIndex,
-les résumés et l'évaluation. Les deux membres ont contribué au dépôt (7 et
-6 commits). Avec le recul, deux pratiques auraient amélioré le suivi : passer par
+les résumés, l'évaluation et le détecteur hors corpus. Les deux membres ont
+contribué au dépôt (7 commits pour Achraf Oubakouz, 11 pour Hala Sadoumi). Avec le recul, deux pratiques auraient amélioré le suivi : passer par
 des pull requests relues par l'autre membre plutôt que par des commits directs
 sur la branche principale, et répartir les commits plus régulièrement au lieu de
 les concentrer sur les derniers jours.
@@ -826,6 +992,8 @@ les concentrer sur les derniers jours.
 | Quota de l'offre gratuite | Cache des résumés et des réponses d'évaluation, historique sans appel, tests sans appel réel, pause entre les requêtes d'évaluation |
 | Interface servie par une ancienne image après le changement de fournisseur | Reconstruction systématique de l'image après chaque changement de code |
 | Historique invisible sur un écran peu haut (la section se réduisait à son titre) | Section de l'historique empêchée de rétrécir, menu latéral défilant |
+| Scores cosinus trop proches pour séparer une vraie question d'une question hors corpus | Douze signaux de recherche et de vocabulaire, comparaison de plusieurs classifieurs, seuil 0,6 |
+| Questions interlingues refusées à tort, parce qu'un mot traduit était compté comme inconnu | Distinction entre noms d'outils absents et mots ordinaires absents |
 
 ## 10. Limites et regard critique
 
@@ -847,7 +1015,12 @@ les concentrer sur les derniers jours.
 7. **Passage à l'échelle** : quotas de l'offre gratuite et serveur qui traite une
    question à la fois.
 8. **Corpus figé** à une version de chaque documentation ; ajouter un document
-   demande de reconstruire l'index.
+   demande de reconstruire l'index et de réentraîner le détecteur.
+9. **Détecteur hors corpus** entraîné sur 137 questions écrites par le binôme.
+   Le seuil 0,6 a été choisi sur les mêmes données que la validation croisée :
+   les taux à ce seuil sont légèrement optimistes. Les questions non couvertes
+   restent la catégorie la plus difficile (80 % bloquées) ; celles qui passent
+   atteignent encore le LLM, qui peut s'abstenir.
 
 ### 10.2 Pistes d'amélioration, par priorité
 
@@ -859,6 +1032,7 @@ les concentrer sur les derniers jours.
 | 4 | Mesure de couverture en CI et tests d'intégration du serveur | 5 | Faible |
 | 5 | Jeu d'évaluation élargi, écrit par d'autres personnes, avec le passage de réponse annoté | 3 | Moyen |
 | 6 | Mémoire de conversation pour les questions de suivi | 6 | Moyen |
+| 7 | Élargir le jeu hors corpus, écrit par d'autres personnes, et revoir le seuil sur un jeu séparé | 9 | Moyen |
 
 La priorité est donnée à ce qui touche directement la qualité des réponses
 (pistes 1 et 2), puis à ce qui rend l'application observable et fiable en
@@ -868,18 +1042,21 @@ exploitation à faible coût (pistes 3 et 4).
 
 DataLoom remplit les fonctions demandées : il interroge un corpus hétérogène de
 pages HTML, de PDF et de documents internes, répond avec des références
-vérifiables, résume ses sources et s'abstient quand le corpus ne répond pas. Les
-trois points clés du sujet ont été traités par la mesure plutôt que par
-intuition : le découpage en jetons a supprimé la troncature des segments, le
-choix d'E5-small a été retenu contre deux alternatives, et la pertinence des
-citations a été évaluée automatiquement puis relue à la main.
+vérifiables, résume ses sources et s'abstient quand le corpus ne répond pas.
+Une question hors corpus est écartée par un classifieur local, sans appel au
+modèle de langage. Les trois points clés du sujet ont été traités par la mesure
+plutôt que par intuition : le découpage en jetons a supprimé la troncature des
+segments, le choix d'E5-small a été retenu contre deux alternatives, et la
+pertinence des citations a été évaluée automatiquement puis relue à la main.
 
 L'évaluation s'est révélée aussi utile pour trouver des défauts que pour les
-chiffrer : elle a mis au jour des citations non reconnues par l'interface et
+chiffrer : elle a mis au jour des citations non reconnues par l'interface,
 montré qu'un vérificateur prometteur sur le pilote dégradait les réponses sur des
-questions inédites. Les limites qui restent sont identifiées et mesurées ; la
-première à traiter est la recherche des questions anglaises sur des documents
-français.
+questions inédites, et montré qu'un seuil sur le score ne suffisait pas à
+reconnaître une question hors corpus. Les limites qui restent sont identifiées
+et mesurées ; la première à traiter est la recherche des questions posées dans
+l'autre langue que leur document, qui explique aussi les refus à tort du
+détecteur.
 
 ## Glossaire
 
@@ -895,6 +1072,10 @@ français.
 | MMR | Sélection qui équilibre pertinence et variété des passages retenus [5] |
 | Cross-encoder | Modèle qui lit ensemble deux textes et note leur pertinence mutuelle |
 | Abstention | Réponse qui signale que les sources ne permettent pas de répondre |
+| Régression logistique | Classifieur linéaire qui estime la probabilité qu'une question soit hors corpus |
+| Validation croisée | Évaluation où chaque question est prédite par un modèle entraîné sans elle |
+| Exactitude équilibrée | Moyenne des taux de bonnes décisions sur les questions couvertes et hors corpus |
+| AUC | Capacité d'un score à classer les questions hors corpus au-dessus des questions couvertes |
 
 ## Références
 
@@ -905,5 +1086,5 @@ français.
 5. J. Carbonell et J. Goldstein, « The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries », *SIGIR*, 1998.
 6. L. Bonifacio et al., « mMARCO: A Multilingual Version of the MS MARCO Passage Ranking Dataset », arXiv:2108.13897, 2021 (cross-encoder `mmarco-mMiniLMv2-L12-H384-v1`).
 7. A. Vogel et al., « A Comprehensive Benchmarking Analysis of Fault Recovery in Stream Processing Frameworks », arXiv:2404.06203, 2024 (document du corpus).
-8. Documentation de LangChain, de LlamaIndex et de l'API Groq, consultées en décembre 2026.
+8. Documentation de LangChain, de LlamaIndex, de l'API Groq et de scikit-learn, consultées en décembre 2026.
 9. Documentations officielles du corpus : Apache Spark 4.0.1, Apache Kafka 4.0, Apache Airflow 3.0.6, Apache Beam, PostgreSQL 17, Python 3.11, Microsoft Learn (Azure Data Factory) ; liste complète avec URL et licences dans `data/manifest.csv`.

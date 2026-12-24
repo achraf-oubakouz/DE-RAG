@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{\usepackage[english]{babel}}
+\usepackage[a4paper,margin=2cm,top=2.4cm,bottom=2.2cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\newcolumntype{L}[1]{>{\bfseries\raggedright\arraybackslash}p{#1}}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,urlcolor=blue!60!black,linkcolor=black]{hyperref}
+
+\definecolor{navy}{HTML}{1F3864}
+\definecolor{lightnavy}{HTML}{E8EDF6}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------- En-tete et pied de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{navy}{Questionnaire de fin de module}}
+\rhead{\small\textcolor{navy}{Développement et déploiement d'applications intelligentes}}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Titres de section ----------
+\newcommand{\partie}[2]{%
+  \Needspace{9cm}
+  \vspace{8pt}
+  \begin{tcolorbox}[colback=navy,colframe=navy,coltext=white,arc=2pt,boxrule=0pt,
+      left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt]
+    \textbf{\large Partie #1 : #2}
+  \end{tcolorbox}%
+}
+
+% ---------- Zone de reponse : titre, consigne, hauteur ----------
+% \zone{Titre}{Consigne}{Hauteur}
+\newcommand{\zone}[3]{%
+  \begin{tcolorbox}[enhanced,colback=white,colframe=navy!70,boxrule=0.6pt,arc=2pt,
+      title={\textbf{#1}\hfill{\footnotesize\itshape #2}},
+      fonttitle=\small,coltitle=navy,colbacktitle=lightnavy,
+      breakable,valign=top,before skip=4pt,after skip=8pt]
+  #3
+  \end{tcolorbox}\par
+}
+
+% ---------- Champ sur une ligne ----------
+\newcommand{\champ}[1]{\noindent\textbf{#1}\,\dotfill\par\vspace{2pt}}
+
+% ---------- Cases a cocher ----------
+\newcommand{\case}{$\square$\,}
+
+\begin{document}
+
+% =====================================================
+%                    PAGE DE TITRE
+% =====================================================
+\begin{center}
+  {\Large\bfseries\color{navy} Questionnaire PFA}\\[4pt]
+  {\large DataLoom --- Assistant RAG pour l’ingénierie des données}\\[2pt]
+  {\normalsize Projet de fin de module}
+\end{center}
+
+\vspace{2pt}
+\begin{tcolorbox}[colback=lightnavy,colframe=navy!50,boxrule=0.4pt,arc=2pt,left=6pt,right=6pt]
+\textbf{Consignes de remplissage}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt]
+  \item Un seul questionnaire par groupe, à remettre avant votre créneau de présentation (15 minutes).
+  \item Répondez de façon précise et concise. Les informations doivent être cohérentes avec votre dépôt GitHub, votre rapport et votre présentation.
+  \item Pour les parties «~recopier~», reprenez le texte tel qu'il figure dans votre rapport, sans le reformuler.
+  \item Tous les liens doivent être \textbf{publics} (accès «~Toute personne disposant du lien~») et testés en navigation privée avant la remise.
+\end{itemize}
+\end{tcolorbox}
+
+\partie{0}{Identification du projet}
+
+\textbf{Titre du projet} : DataLoom --- Assistant RAG pour l’ingénierie des données\par
+\textbf{Nom du groupe} : Binôme DataLoom (référence de classe à préciser)\par
+\textbf{Membre 1 (nom, prénom, matricule)} : Oubakouz, Achraf --- matricule à renseigner\par
+\textbf{Membre 2 (nom, prénom, matricule)} : Sadoumi, Hala --- matricule à renseigner\par
+\textbf{Membre 3 (nom, prénom, matricule)} : Sans objet\par
+\textbf{Membre 4 (nom, prénom, matricule)} : Sans objet\par
+\textbf{Encadrant(e)} : À renseigner\par
+\textbf{Date de remise} : À confirmer\par
+\textbf{Créneau de présentation (date et heure)} : À confirmer\par
+
+\vspace{4pt}
+\textbf{Domaine d'application} (cocher) :\quad
+\case Vision par ordinateur \quad
+$\boxtimes$ Traitement du langage naturel \quad
+\case Données tabulaires \quad
+\case Séries temporelles \quad
+\case Audio / parole \quad
+$\boxtimes$ IA générative / agents \quad
+\case Autre : \dotfill
+
+% =====================================================
+\partie{1}{Cahier des charges}
+
+\textit{Recopiez le cahier des charges tel que défini au début du projet. Indiquez ensuite les écarts éventuels.}
+
+\zone{1.1 Cahier des charges (à recopier)}{objectifs, fonctionnalités attendues, contraintes, livrables}{\emph{Extrait du rapport, section « Contexte et besoin ». À confronter à la fiche de cadrage initiale.}\par Le projet vise donc un agent de recherche documentaire qui interroge en langage naturel un corpus hétérogène (pages HTML, PDF, documents internes), répond avec des références vérifiables, sait résumer une source et s'abstient quand le corpus ne contient pas la réponse. Le sujet insistait sur trois points clés, qui structurent l'évaluation : la qualité du découpage, le choix de l'embedding et l'évaluation de la pertinence des citations.}
+
+\zone{1.2 Écarts avec la version finale}{fonctionnalités ajoutées, modifiées ou abandonnées, et pourquoi}{Le découpage initial en caractères tronquait des passages à l’encodage. Nous sommes passés à un découpage en jetons et avons comparé plusieurs modèles multilingues. Groq a remplacé Gemini. Nous avons ajouté l’historique local et testé un vérificateur de réponses, conservé en option après évaluation.}
+
+% =====================================================
+\partie{2}{Problématique}
+
+\zone{2.1 Problématique (à recopier)}{formulée sous forme de question}{Comment permettre à un ingénieur des données de poser une question en français ou en anglais sur des documents dispersés et d’obtenir une réponse dont il peut vérifier les sources ?\par\emph{Formulation interrogative proposée à partir du rapport.}}
+
+\zone{2.2 Justification et intérêt}{à qui s'adresse la solution ? quel problème concret résout-elle ?}{Un étudiant peut chercher en français comment annuler une transaction alors que la documentation explique en anglais la commande ROLLBACK. DataLoom rapproche la question du passage pertinent et permet de vérifier la réponse dans la documentation de la version concernée.}
+
+% =====================================================
+\partie{3}{Schéma synoptique}
+
+\textit{Insérez le schéma synoptique global de votre solution (dessin à la main, image insérée ou figure \LaTeX/TikZ). Il doit faire apparaître le trajet de la donnée, de la source jusqu'à l'utilisateur final.}
+
+\zone{3.1 Schéma synoptique}{blocs, flèches orientées et nom des technologies}{\centering\begin{tikzpicture}[every node/.style={draw=navy,rounded corners,align=center,font=\small,text width=5.8cm,minimum height=1cm}]
+\node (a) at (0,0) {1. Sources publiques et internes};
+\node (b) at (7,0) {2. Extraction et découpage\\Beautiful Soup, PyMuPDF, LlamaIndex};
+\node (c) at (7,-1.8) {3. Index local\\E5 multilingue et FAISS};
+\node (d) at (0,-1.8) {4. Recherche et génération\\Python, LangChain et Groq};
+\node (e) at (0,-3.8) {5. Interface web et API Python\\Docker Compose};
+\node (f) at (7,-3.8) {6. Évaluation hors ligne\\questions annotées et réponses relues};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);\draw[<->] (d)--node[right,draw=none,text width=2cm,font=\scriptsize]{question / réponse}(e);\draw[->,dashed] (d.south east)--(f.north west);\draw[->,dashed] (c)--(f);
+\end{tikzpicture}}
+
+\textbf{3.2 Contenu du schéma} (cocher ce qui est représenté) :\\
+$\boxtimes$ Source(s) de données \quad
+$\boxtimes$ Prétraitement / nettoyage \quad
+\case Entraînement du modèle \quad
+$\boxtimes$ Évaluation \quad
+$\boxtimes$ Modèle déployé \quad
+$\boxtimes$ API / back-end \quad
+$\boxtimes$ Interface utilisateur \quad
+$\boxtimes$ Environnement de déploiement (conteneur, cloud, etc.)
+
+\vspace{6pt}
+\textbf{3.3 Légende des blocs}
+
+\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{0.9cm}|X|X|X|}
+\hline
+\rowcolor{lightnavy}
+\textbf{N°} & \textbf{Nom du bloc} & \textbf{Rôle} & \textbf{Technologie / outil} \\ \hline
+1 & Corpus & Fournir les documents & HTML, PDF, Markdown \\[6pt] \hline
+2 & Préparation & Extraire et découper & Beautiful Soup, PyMuPDF, LlamaIndex \\[6pt] \hline
+3 & Indexation & Encoder et stocker les passages & E5-small, FAISS \\[6pt] \hline
+4 & Pipeline RAG & Retrouver les preuves et rédiger & LangChain, Groq \\[6pt] \hline
+5 & Application & Saisir, lire et consulter les sources & HTTP Python, HTML/CSS/JS, Docker \\[6pt] \hline
+6 & Évaluation & Mesurer recherche et réponses & Jeux annotés, scripts Python \\[6pt] \hline
+\end{tabularx}
+
+% =====================================================
+\partie{4}{Description du jeu de données (dataset)}
+
+\begin{tabularx}{\linewidth}{|L{5.2cm}|X|}
+\hline
+Nom du dataset & Corpus documentaire bilingue DataLoom \\[8pt] \hline
+Source (URL ou producteur) & Documentations Apache, PostgreSQL, Python et Microsoft, article scientifique et guide interne. Provenance détaillée dans le manifeste. \\[8pt] \hline
+Licence et droits d'usage & Licences par source : Apache 2.0, CC BY 4.0, PostgreSQL et PSF. Conditions de la traduction PostgreSQL à vérifier avant redistribution. \\[8pt] \hline
+Type de données & 16 pages HTML, un PDF et un guide Markdown. \\[8pt] \hline
+Nombre d'échantillons & 18 documents, soit 1\,029 passages indexés. \\[8pt] \hline
+Nombre de variables (features) & Texte et métadonnées de provenance ; représentation vectorielle à 384 dimensions par passage. \\[8pt] \hline
+Variable cible et classes & Recherche documentaire : identifiant du document attendu pour les questions annotées. \\[14pt] \hline
+Répartition entraînement / validation / test & Modèles préentraînés. Évaluation de recherche sur 41 questions, dont 19 interlangues. \\[8pt] \hline
+Taille sur disque & 6\,800\,397 octets pour le dossier des sources brutes. \\[8pt] \hline
+Données personnelles ou sensibles ? & $\boxtimes$ Non \quad \case Oui, précisez : \\[8pt] \hline
+\end{tabularx}
+
+\vspace{6pt}
+\zone{4.1 Description du contenu}{nature des données, période, unités, exemple d'un échantillon}{Collecte documentée en décembre 2026. Chaque passage conserve son document et sa provenance. Exemple : le tutoriel PostgreSQL 17 sur les transactions explique quand utiliser ROLLBACK.}
+
+\zone{4.2 Prétraitement appliqué}{nettoyage, valeurs manquantes, normalisation, augmentation, encodage}{Extraction du texte utile, retrait des menus HTML, conservation de la provenance et découpage en segments de 250 jetons avec un chevauchement de 40. Les vecteurs sont normalisés avant indexation.}
+
+\zone{4.3 Qualité, biais et limites du dataset}{déséquilibre des classes, représentativité, erreurs d'étiquetage}{La couverture dépend des outils, langues et versions sélectionnés. Le jeu de recherche indique le document attendu : retrouver ce document ne garantit pas que le passage contient la preuve.}
+
+% =====================================================
+\partie{5}{Ce que réalise l'application}
+
+\zone{5.1 Résumé de l'application}{8 à 10 lignes : entrée, traitement, sortie, utilisateur visé}{Un étudiant ou ingénieur ouvre l’interface DataLoom.\\
+Il pose sa question en français ou en anglais.\\
+Le serveur encode la question avec E5 multilingue.\\
+FAISS recherche les passages les plus proches.\\
+Les identifiants techniques exacts aident à classer les résultats.\\
+LangChain transmet la question et les passages au modèle servi par Groq.\\
+Le serveur contrôle que les références citées existent parmi les passages fournis.\\
+L’utilisateur lit la réponse, ouvre sa source ou demande un résumé du document.}
+
+\textbf{5.2 Fiche technique}
+
+\begin{tabularx}{\linewidth}{|L{5.2cm}|X|}
+\hline
+Modèle(s) utilisé(s) & E5-small multilingue pour la recherche ; openai/gpt-oss-120b via Groq pour la génération. \\[8pt] \hline
+Bibliothèques et frameworks & LlamaIndex, Sentence Transformers, FAISS, LangChain, Beautiful Soup, PyMuPDF. \\[8pt] \hline
+Langage(s) de programmation & Python ; JavaScript, HTML et CSS pour le web. \\[8pt] \hline
+Métrique(s) d'évaluation & Hit@1 et Hit@5 par document ; présence et pertinence des citations ; taux de réponses entièrement correctes. \\[8pt] \hline
+Résultats obtenus (valeurs chiffrées) & 39/41 au Hit@1 et au Hit@5 (95,1\,\%). Sur 12 nouvelles questions identiques entre variantes : 11/12 entièrement correctes sans vérificateur, 8/12 avec. \\[14pt] \hline
+Mode de déploiement & Docker Compose local ; intégration continue GitHub Actions. \\[8pt] \hline
+Environnement requis (OS, RAM, GPU) & Docker et Compose ; CPU pour la recherche, accès réseau et clé Groq pour générer. Minimum de RAM non mesuré. \\[8pt] \hline
+\end{tabularx}
+
+\vspace{6pt}
+\zone{5.3 Fonctionnalités démontrables}{liste de ce qui sera montré pendant la présentation}{Poser en français une question sur ROLLBACK et ouvrir le tutoriel PostgreSQL cité. Rechercher le paramètre Spark shuffle.partitions (valeur attendue : 200). Montrer le résumé d’une source et le cas sans passage retenu avec le seuil de démonstration.}
+
+% =====================================================
+\partie{6}{Liens à remettre}
+
+\textit{Chaque lien doit être complet (commençant par \texttt{https://}) et accessible sans connexion.}
+
+\begin{tabularx}{\linewidth}{|L{4.4cm}|X|}
+\hline
+Lien du dépôt GitHub & \url{https://github.com/achraf-oubakouz/DE-RAG} \\[18pt] \hline
+Branche ou tag à évaluer & \texttt{main} \\[8pt] \hline
+Lien Drive public des vidéos & À fournir par le binôme \\[18pt] \hline
+Lien Drive Démo de l'application & À fournir par le binôme \\[18pt] \hline
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{Autres liens} (à reporter aussi dans le planning de présentation) :
+
+\begin{tabularx}{\linewidth}{|L{4.4cm}|X|}
+\hline
+Lien Drive des exécutables & Distribution via Docker Compose ; lien Drive à fournir si demandé. \\[12pt] \hline
+Lien d'installation de l'application & \url{https://github.com/achraf-oubakouz/DE-RAG/blob/main/README.md} \\[12pt] \hline
+Lien du rapport & Lien de partage à fournir \\[12pt] \hline
+Lien de la présentation & Lien de partage à fournir \\[12pt] \hline
+\end{tabularx}
+
+\vspace{6pt}
+\textbf{Liste de vérification avant remise} :
+\begin{itemize}[leftmargin=14pt,itemsep=1pt,topsep=2pt,label=$\square$]
+  \item Tous les liens s'ouvrent en navigation privée, sans demande d'autorisation.
+  \item[$\boxtimes$] Le dépôt GitHub contient un \texttt{README} avec les étapes d'installation et d'exécution.
+  \item[$\boxtimes$] Le dépôt GitHub contient le code source, le fichier des dépendances et la description du dataset (ou le lien pour l'obtenir).
+  \item Les vidéos sont lisibles, avec un son audible, et montrent l'application en fonctionnement.
+  \item Le dossier de démonstration permet de lancer l'application sans modifier le code.
+\end{itemize}
+
+% =====================================================
+\partie{7}{Bilan de l'expérience}
+
+\textbf{7.1 Atteinte des objectifs}
+
+\begin{tabularx}{\linewidth}{|X|c|c|c|}
+\hline
+\rowcolor{lightnavy}
+\textbf{Objectif ou fonctionnalité du cahier des charges} & \textbf{Atteint} & \textbf{Partiel} & \textbf{Non atteint} \\ \hline
+Interroger un corpus bilingue & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+Indexer les documents publics et internes & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+Afficher les sources et résumer un document & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+Déployer et lancer la démonstration & $\boxtimes$ & $\square$ & $\square$ \\ \hline
+Garantir la fidélité des réponses aux passages & $\square$ & $\boxtimes$ & $\square$ \\ \hline
+\end{tabularx}
+
+\vspace{8pt}
+\textbf{7.2 Répartition du travail}
+
+\begin{tabularx}{\linewidth}{|p{4.5cm}|X|c|}
+\hline
+\rowcolor{lightnavy}
+\textbf{Membre} & \textbf{Tâches réalisées} & \textbf{Part (\%)} \\ \hline
+Achraf Oubakouz & Corpus, pipeline initial, Docker, CI, première interface et vérificateur. & À confirmer \\ \hline
+Hala Sadoumi & Interface, Groq, LangChain, LlamaIndex, résumés et évaluation. & À confirmer \\ \hline
+
+
+\end{tabularx}
+
+\vspace{8pt}
+\zone{7.3 Difficultés rencontrées et solutions}{techniques, organisationnelles, données}{Le passage pertinent pouvait être tronqué lors de l’encodage. Le découpage en jetons a porté la part moyenne de texte encodé de 48 à 100\,\%. Les noms de paramètres Spark ont motivé l’ajout de la correspondance exacte.}
+
+\zone{7.4 Ce qui a bien fonctionné}{choix techniques, méthode de travail, outils}{Le même pipeline alimente la CLI et l’interface web. Les questions annotées ont permis de comparer les modèles sur des exemples identiques et Docker a facilité la reproduction de la démonstration.}
+
+\zone{7.5 Compétences acquises}{techniques et transversales}{Constituer un corpus traçable, construire un index vectoriel, relier les réponses aux sources, comparer deux variantes sur les mêmes questions et déployer l’application en conteneur.}
+
+\zone{7.6 Limites de la solution et pistes d'amélioration}{ce que vous feriez avec plus de temps}{La génération dépend de Groq et la qualité varie selon la question. Nous annoterions les passages exacts, élargirions les tests bilingues et mesurerions l’abstention sur davantage de questions hors corpus.}
+
+\zone{7.7 Ce que vous feriez différemment}{si vous recommenciez le projet}{Nous constituerions dès le début un jeu de questions indépendant des réglages et ferions relire les changements par l’autre membre avant intégration.}
+
+\Needspace{5cm}
+\textbf{7.8 Auto-évaluation} (entourer ou cocher, de 1 = très faible à 5 = excellent) :
+
+\begin{tabularx}{\linewidth}{|X|c|c|c|c|c|}
+\hline
+\rowcolor{lightnavy}
+\textbf{Critère (notes proposées, à valider)} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+Qualité technique du projet & $\square$ & $\square$ & $\square$ & $\boxtimes$ & $\square$ \\ \hline
+Qualité des données et de l'évaluation & $\square$ & $\square$ & $\square$ & $\boxtimes$ & $\square$ \\ \hline
+Travail d'équipe & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
+Respect des délais & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
+Satisfaction globale & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
+\end{tabularx}
+
+\vspace{8pt}
+\zone{7.9 Commentaires libres}{sur le module, le projet ou l'encadrement}{Retrouver le bon document et donner une réponse entièrement correcte sont deux résultats distincts. Cette distinction a guidé notre décision de garder le vérificateur facultatif.}
+
+% =====================================================
+\partie{8}{Déclaration}
+
+\textbf{Sources et outils d'IA générative utilisés} (le cas échéant, préciser pour quelles tâches) :
+
+\zone{8.1 Déclaration d'usage}{outils, tâches concernées, vérification effectuée}{Groq sert le modèle de génération pour les réponses et les résumés. Un assistant d’IA a aidé au développement, à l’analyse des essais et à la préparation du questionnaire. Contrôles du projet : tests automatisés, comparaison aux passages sources et revue des réponses.}
+
+\case Nous certifions que les informations de ce questionnaire sont exactes et que le travail présenté est celui de notre groupe.
+
+\vspace{14pt}
+\begin{tabularx}{\linewidth}{XXX}
+\textbf{Date :} \dotfill & \textbf{Nom du représentant :} \dotfill & \textbf{Signature :} \dotfill \\
+\end{tabularx}
+
+\end{document}
