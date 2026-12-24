@@ -84,7 +84,7 @@ questions dans le navigateur (rouvrir une réponse ne consomme aucune requête),
 vérificateur facultatif des affirmations (`--verify`).
 
 ## Architecture
-
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/achraf-oubakouz/de-rag?utm_source=readme&utm_medium=badge)
 ### Indexation (à la construction de l'image)
 
 ```mermaid
@@ -366,5 +366,5 @@ tests/               tests unitaires (modèle de chat simulé)
 
 | Membre | Contributions principales (historique Git) |
 |---|---|
-| Achraf Oubakouz | Corpus et manifeste, ingestion et découpage initiaux, embeddings et index FAISS, recherche et génération initiale, Docker, Compose et CI, première interface, vérificateur et évaluation du vérificateur |
-| Hala Sadoumi | Refonte de l'interface, passage à Groq, historique, LangChain et LlamaIndex, base interne, résumés, évaluation de la recherche et des citations |
+| Achraf Oubakouz |  |
+| Hala Sadoumi |  |
