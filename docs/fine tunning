@@ -1,0 +1,19 @@
+I couldn't train the model yet: the laptop never had enough free RAM. The code is ready and tested.
+
+**The memory problem.** Training needs about 3 GB of free RAM and the machine never had more than 1.0–1.8 GB. My first attempt may have caused the Claude Code crash, so I added a safety stop: the script now ends itself before memory runs out, and it did stop cleanly on the second try. Chrome alone uses about 1.1 GB. The Ollama app I started by accident earlier is still running (0.3 GB); stopping it was blocked. Closing Chrome and Ollama before training should be enough.
+
+**What I built** (62 tests pass: the 46 existing plus 16 new, none of them calling Groq):
+- **[local_llm.py](src/de_rag_assistant/local_llm.py)**: our model runs on the CPU and plugs into the existing LangChain chain. `LLM_PROVIDER=local` switches to it. Retrieval, prompt and citation checks don't change, and in local mode no Groq key is needed.
+- **[finetuning.py](src/de_rag_assistant/finetuning.py)**: two steps.
+  - **`build`** makes the training examples by distillation. gpt-oss-120b (the "teacher") writes a question about a passage, our own FAISS search finds the passages, then the teacher answers with the app's exact prompt. Only answers that pass our citation checks are kept. About 12 % of the examples teach the model to say "not enough evidence"; those are made locally, at no cost. Every call is cached, and if the Groq limit is hit it saves and resumes another day.
+  - **`train`** trains LoRA on Qwen2.5-0.5B: about 1.7 % of the weights, learning only from the answer part of each example. It then merges everything into one standalone model in `models/` (ignored by git).
+- **Evaluation**: the same citation evaluation runs with the local model, with results saved under a name such as `--name base` or `--name finetuned`. Answers our checks reject now count as failures instead of stopping the run. This will give the comparison for the report: base model, then fine-tuned model, then Groq.
+- **Compose** now has `LLM_PROVIDER`, `LOCAL_MODEL` and a read-only mount of `./models`.
+
+**Two things I found that you should know:**
+- `.env.example` was deleted in your commit `4b45c43` "model", but the README still tells people to copy it.
+- [data/eval/questions.jsonl](data/eval/questions.jsonl) starts with a stray `+`, which breaks reading the first question. I didn't touch either one.
+
+**The Groq cost of `build`.** Each training example costs 2 Groq requests, so about 600 requests for 300 examples. On the free tier that likely means spreading it over 2–3 days, which the cache handles. I can also aim for 150 examples (about 300 requests).
+
+How many training examples should `build` make with Groq: 300 (about 600 requests over 2–3 days) or 150 (about 300 requests)?

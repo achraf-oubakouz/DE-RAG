@@ -1,0 +1,96 @@
+{"id": "C01", "question": "What is an operator in Airflow?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C02", "question": "Quelle est la priorité entre les arguments passés à une tâche Airflow et default_args ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C03", "question": "How do I pass data between tasks with the TaskFlow API?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C04", "question": "Comment exécuter une tâche TaskFlow dans un conteneur Docker ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C05", "question": "Qu'est-ce qu'un service lié dans Azure Data Factory ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C06", "question": "What is a pipeline in Azure Data Factory?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C07", "question": "How do I write a DoFn in Apache Beam?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C08", "question": "Quels types de données pandas Beam accepte-t-il pour les lots ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C09", "question": "Comment surveiller un flux de données de mappage dans Azure Data Factory ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C10", "question": "What does the configuration panel show in a mapping data flow?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C11", "question": "Quel modèle d'embedding utilise l'assistant DataLoom ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C12", "question": "How does the DataLoom assistant check citations?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C13", "question": "How do I run Kafka with the official Docker image?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C14", "question": "Comment lire les messages d'un topic Kafka depuis le début avec la console ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C15", "question": "What guarantees does Kafka log compaction provide?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C16", "question": "Quels algorithmes de compression Kafka prend-il en charge ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C17", "question": "Comment renommer une colonne dans le résultat d'une requête SELECT ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C18", "question": "How do I filter rows with a WHERE clause in PostgreSQL?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C19", "question": "What is a self join in PostgreSQL?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C20", "question": "Qu'est-ce qu'une jointure externe gauche ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C21", "question": "Why are transactions described as all-or-nothing operations?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C22", "question": "Quand les modifications d'une transaction deviennent-elles visibles pour les autres sessions ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C23", "question": "How can I force the PostgreSQL planner to try a different plan?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C24", "question": "Que signifie actual time dans la sortie de EXPLAIN ANALYZE ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C25", "question": "Comment utiliser une deque comme file d'attente en Python ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C26", "question": "What is the difference between a tuple and a list in Python?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C27", "question": "Comment déclarer des paramètres nommés uniquement dans une fonction Python ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C28", "question": "How do I unpack a list into function arguments in Python?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C29", "question": "What is the main abstraction of Spark in the quick start?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C30", "question": "Comment trouver la ligne qui contient le plus de mots avec Spark ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C31", "question": "How can I run SQL queries with Spark SQL?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C32", "question": "Qu'est-ce que la sémantique exactly-once dans les frameworks de streaming ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C33", "question": "How was recovery time measured in the fault recovery benchmark?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C34", "question": "À quoi sert spark.sql.adaptive.autoBroadcastJoinThreshold ?", "language": "fr", "in_corpus": true, "category": "in_corpus"}
+{"id": "C35", "question": "How do I use the REPARTITION hint in Spark SQL?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "C36", "question": "Does Spark SQL compress in-memory columnar storage by default?", "language": "en", "in_corpus": true, "category": "in_corpus"}
+{"id": "O01", "question": "Quelle météo est prévue demain à Casablanca ?", "language": "fr", "in_corpus": false, "category": "off_topic"}
+{"id": "O02", "question": "Donne-moi une recette de couscous.", "language": "fr", "in_corpus": false, "category": "off_topic"}
+{"id": "O03", "question": "Who won the 2022 football World Cup?", "language": "en", "in_corpus": false, "category": "off_topic"}
+{"id": "O04", "question": "Quelle est la capitale de l'Australie ?", "language": "fr", "in_corpus": false, "category": "off_topic"}
+{"id": "O05", "question": "How many calories are in a banana?", "language": "en", "in_corpus": false, "category": "off_topic"}
+{"id": "O06", "question": "Comment soigner un rhume rapidement ?", "language": "fr", "in_corpus": false, "category": "off_topic"}
+{"id": "O07", "question": "What is the best way to learn the guitar?", "language": "en", "in_corpus": false, "category": "off_topic"}
+{"id": "O08", "question": "Quels sont les horaires du train entre Rabat et Casablanca ?", "language": "fr", "in_corpus": false, "category": "off_topic"}
+{"id": "O09", "question": "Write me a poem about the sea.", "language": "en", "in_corpus": false, "category": "off_topic"}
+{"id": "O10", "question": "Qui a peint la Joconde ?", "language": "fr", "in_corpus": false, "category": "off_topic"}
+{"id": "O11", "question": "How do I change a flat tire on my car?", "language": "en", "in_corpus": false, "category": "off_topic"}
+{"id": "O12", "question": "Quel film regarder ce soir ?", "language": "fr", "in_corpus": false, "category": "off_topic"}
+{"id": "O13", "question": "What is the exchange rate between the euro and the dirham?", "language": "en", "in_corpus": false, "category": "off_topic"}
+{"id": "O14", "question": "Comment préparer un entretien d'embauche ?", "language": "fr", "in_corpus": false, "category": "off_topic"}
+{"id": "O15", "question": "Explain the rules of chess.", "language": "en", "in_corpus": false, "category": "off_topic"}
+{"id": "O16", "question": "Combien de temps faut-il pour cuire un œuf dur ?", "language": "fr", "in_corpus": false, "category": "off_topic"}
+{"id": "O17", "question": "What causes earthquakes?", "language": "en", "in_corpus": false, "category": "off_topic"}
+{"id": "O18", "question": "Quels sont les meilleurs endroits à visiter au Maroc ?", "language": "fr", "in_corpus": false, "category": "off_topic"}
+{"id": "O19", "question": "How do I lose weight safely?", "language": "en", "in_corpus": false, "category": "off_topic"}
+{"id": "O20", "question": "Traduis bonjour en japonais.", "language": "fr", "in_corpus": false, "category": "off_topic"}
+{"id": "N01", "question": "How do I create a dbt model?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N02", "question": "Comment configurer un entrepôt virtuel Snowflake ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N03", "question": "How do I create an index on a MongoDB collection?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N04", "question": "Comment définir un asset dans Dagster ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N05", "question": "How do I schedule a flow with Prefect?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N06", "question": "Comment configurer l'expiration des clés dans Redis ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N07", "question": "How do I write a mapping in Elasticsearch?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N08", "question": "Comment choisir une clé de partition dans Cassandra ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N09", "question": "How do I deploy infrastructure with Terraform?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N10", "question": "Quelle est la différence entre Redshift Spectrum et Redshift ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N11", "question": "How do I read a Parquet file with Polars?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N12", "question": "Comment interroger un fichier CSV avec DuckDB ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N13", "question": "How do I track experiments with MLflow?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N14", "question": "Comment configurer un connecteur source dans Airbyte ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N15", "question": "How does Debezium capture changes from a database?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N16", "question": "Comment créer une table MergeTree dans ClickHouse ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N17", "question": "How do I connect Trino to a data lake?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N18", "question": "Comment créer un tableau de bord dans Grafana ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N19", "question": "How do I configure alerts in Prometheus?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N20", "question": "Comment créer un graphique dans Apache Superset ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N21", "question": "How do I configure replication in MySQL?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N22", "question": "Comment créer un flux de traitement dans Apache NiFi ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N23", "question": "How do I consume messages from RabbitMQ?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N24", "question": "Comment configurer un stream Amazon Kinesis ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N25", "question": "How do I train a neural network with TensorFlow?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N26", "question": "Comment planifier une tâche avec Celery ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N27", "question": "How do I set up a Jenkins pipeline?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N28", "question": "Comment créer un rapport dans Looker ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "N29", "question": "How do I configure a Pulsar topic?", "language": "en", "in_corpus": false, "category": "near_domain"}
+{"id": "N30", "question": "Comment écrire un playbook Ansible ?", "language": "fr", "in_corpus": false, "category": "near_domain"}
+{"id": "U01", "question": "What is the average salary of a data engineer in France?", "language": "en", "in_corpus": false, "category": "uncovered"}
+{"id": "U02", "question": "Quel ordinateur acheter pour faire du traitement de données ?", "language": "fr", "in_corpus": false, "category": "uncovered"}
+{"id": "U03", "question": "Which company created Apache Spark and when?", "language": "en", "in_corpus": false, "category": "uncovered"}
+{"id": "U04", "question": "Combien coûte un abonnement à Azure Data Factory par mois ?", "language": "fr", "in_corpus": false, "category": "uncovered"}
+{"id": "U05", "question": "Is Python a better first language than Java?", "language": "en", "in_corpus": false, "category": "uncovered"}
+{"id": "U06", "question": "Quelle certification passer pour devenir ingénieur data ?", "language": "fr", "in_corpus": false, "category": "uncovered"}
+{"id": "U07", "question": "When will the next version of PostgreSQL be released?", "language": "en", "in_corpus": false, "category": "uncovered"}
+{"id": "U08", "question": "Combien d'entreprises utilisent Kafka dans le monde ?", "language": "fr", "in_corpus": false, "category": "uncovered"}
+{"id": "U09", "question": "Who is the current maintainer of Apache Airflow?", "language": "en", "in_corpus": false, "category": "uncovered"}
+{"id": "U10", "question": "Quel est le meilleur cloud pour héberger un data lake ?", "language": "fr", "in_corpus": false, "category": "uncovered"}

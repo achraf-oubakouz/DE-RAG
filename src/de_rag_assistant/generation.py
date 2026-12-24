@@ -57,6 +57,14 @@ _ABSTENTIONS = {
     "INSUFFICIENT_EVIDENCE_EN": "The supplied sources do not establish the answer.",
     "INSUFFICIENT_EVIDENCE_FR": "Les sources fournies ne permettent pas de répondre.",
 }
+_OUT_OF_SCOPE = {
+    "fr": ("Cette question semble sortir du corpus documentaire (Spark, Kafka, Airflow, "
+           "PostgreSQL, Python, Azure Data Factory, Beam et le guide interne) : je ne peux "
+           "pas y répondre à partir des sources disponibles."),
+    "en": ("This question seems to fall outside the document corpus (Spark, Kafka, Airflow, "
+           "PostgreSQL, Python, Azure Data Factory, Beam and the internal guide): I cannot "
+           "answer it from the available sources."),
+}
 
 
 class GenerationError(RuntimeError):
@@ -162,6 +170,8 @@ class GeneratedAnswer:
     answer: str
     citations: list[Citation]
     retrieved_sources: list[SearchResult]
+    out_of_scope: bool = False
+    scope_probability: float | None = None
 
 
 def _build_prompt(query: str, sources: list[SearchResult]) -> str:
@@ -238,6 +248,15 @@ def _parse_answer(
     return GeneratedAnswer(answer=answer, citations=citations, retrieved_sources=sources)
 
 
+def _load_scope_detector(backend: Any) -> Any:
+    """Détecteur hors corpus entraîné, s'il existe ; désactivable par DE_RAG_SCOPE=off."""
+    if os.getenv("DE_RAG_SCOPE", "on").strip().lower() == "off" or not hasattr(backend, "chunks"):
+        return None
+    from de_rag_assistant.scope import ScopeDetector
+
+    return ScopeDetector.load(backend.chunks)
+
+
 class AnswerGenerator:
     """Chaîne RAG LangChain : retriever FAISS -> prompt -> ChatGroq -> texte vérifié."""
 
@@ -246,14 +265,17 @@ class AnswerGenerator:
         retriever: _Retriever | None = None,
         llm: BaseChatModel | None = None,
         model_name: str | None = None,
+        scope_detector: Any = "auto",
     ) -> None:
         if llm is None:
             llm = create_chat_model(model_name)
-        self._retriever = CorpusRetriever(
-            backend=retriever if retriever is not None else Retriever()
-        )
+        backend = retriever if retriever is not None else Retriever()
+        self._retriever = CorpusRetriever(backend=backend)
         self._chain = _PROMPT | llm | StrOutputParser()
         self._llm = llm
+        if scope_detector == "auto":
+            scope_detector = _load_scope_detector(backend)
+        self._scope = scope_detector
 
     def answer(
         self,
@@ -269,6 +291,15 @@ class AnswerGenerator:
         sources = [document_to_result(document) for document in retriever.invoke(query)]
         if not sources:
             return GeneratedAnswer(answer=_NO_RESULTS_MESSAGE, citations=[], retrieved_sources=[])
+        if self._scope is not None:
+            # Question hors corpus : réponse immédiate, sans requête au LLM.
+            decision = self._scope.decide(query, sources)
+            if decision.out_of_scope:
+                from de_rag_assistant.scope import guess_language
+
+                message = _OUT_OF_SCOPE["en" if guess_language(query) == "en" else "fr"]
+                return GeneratedAnswer(answer=message, citations=[], retrieved_sources=sources,
+                                       out_of_scope=True, scope_probability=decision.probability)
 
         request = {
             "system_instruction": _SYSTEM_INSTRUCTION,
@@ -306,6 +337,7 @@ def main() -> None:
     output = {
         "answer": answer.answer,
         "citations": [asdict(citation) for citation in answer.citations],
+        "out_of_scope": answer.out_of_scope,
     }
     print(json.dumps(output, ensure_ascii=False, indent=2))
 

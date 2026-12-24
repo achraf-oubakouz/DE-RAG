@@ -4,6 +4,7 @@ const submit = form.querySelector("button");
 const statusLine = document.querySelector("#status");
 const article = document.querySelector("article");
 const answer = document.querySelector("#answer");
+const answerLabel = document.querySelector("#answer-label");
 const sources = document.querySelector("#sources");
 const characterCount = document.querySelector("#character-count");
 const submitLabel = submit.querySelector("span");
@@ -50,6 +51,7 @@ function addToHistory(text, result) {
     question: text,
     answer: result.answer,
     citations: result.citations,
+    out_of_scope: Boolean(result.out_of_scope),
     askedAt: new Date().toISOString(),
   };
   history = [entry, ...history.filter(e => e.question !== text)].slice(0, HISTORY_LIMIT);
@@ -233,6 +235,11 @@ function renderSources(section, citations, withSummaries) {
 
 function showAnswer(result) {
   const citations = new Map(result.citations.map(c => [c.source_id, c]));
+  // Question jugée hors corpus par le détecteur : réponse donnée sans appel au LLM.
+  answerLabel.classList.toggle("is-out", Boolean(result.out_of_scope));
+  answerLabel.querySelector("span").textContent = result.out_of_scope
+    ? "HORS CORPUS · SANS APPEL AU LLM"
+    : "SOURCES VÉRIFIABLES";
   renderText(answer, result.answer, citations);
   renderSources(sources, citations, true);
   summaryCard.hidden = true;

@@ -77,6 +77,7 @@ Pour l'arrêter : `docker compose stop ui`.
 | Qualité du découpage | `SentenceSplitter` de LlamaIndex, 250 jetons du modèle d'embeddings ; aucun segment tronqué |
 | Choix de l'embedding | `intfloat/multilingual-e5-small`, retenu après comparaison de six configurations |
 | Évaluation de la pertinence des citations | 41 questions annotées, métriques de recherche, citations notées par un cross-encoder, relecture manuelle |
+| Partie apprentissage automatique | Détecteur de questions hors corpus (régression logistique, scikit-learn) : une question hors corpus reçoit une réponse immédiate, sans appel au LLM |
 
 Autres fonctions : abstention quand le corpus ne répond pas, historique des
 questions dans le navigateur (rouvrir une réponse ne consomme aucune requête),
@@ -104,7 +105,9 @@ flowchart LR
     U[Utilisateur] -->|question| W[Interface web / CLI]
     W --> R[Retriever LangChain]
     R -->|query: + question| F[(Index FAISS)]
-    F -->|5 passages + provenance| P[Prompt LangChain<br/>passages = données non fiables]
+    F -->|5 passages + provenance| D{Détecteur<br/>hors corpus}
+    D -->|hors corpus| H[Réponse immédiate<br/>sans appel au LLM]
+    D -->|dans le corpus| P[Prompt LangChain<br/>passages = données non fiables]
     P --> G[ChatGroq<br/>openai/gpt-oss-120b]
     G --> V{Contrôle des citations}
     V -->|citations valides| W
@@ -121,7 +124,10 @@ flowchart LR
    Un segment contenant un identifiant technique de la question
    (`spark.sql.shuffle.partitions`) est remonté en tête.
 3. Si aucun segment n'est retrouvé, l'assistant s'abstient sans appeler le
-   modèle.
+   modèle. Le détecteur hors corpus (régression logistique sur 12 signaux tirés
+   des scores et du vocabulaire) décide ensuite si la question relève du
+   corpus ; sinon, l'assistant répond aussitôt qu'elle en sort, sans requête
+   Groq, et l'interface affiche « HORS CORPUS · SANS APPEL AU LLM ».
 4. Le prompt présente les passages numérotés [S1] à [S5] comme des données non
    fiables ; `ChatGroq` rédige la réponse dans la langue de la question.
 5. Le code normalise les marqueurs (`【S1】`, `[**S1**]` → `[S1]`) et rejette la
@@ -135,6 +141,8 @@ Rôle des bibliothèques :
 - **LangChain** : retriever sur l'index FAISS, prompts et chaînes `ChatGroq`
   pour les réponses et les résumés.
 - **FAISS** : base vectorielle locale, recherche exacte par similarité cosinus.
+- **scikit-learn** : détecteur de questions hors corpus, entraîné à la
+  construction de l'image.
 
 ## Utilisation
 
@@ -175,6 +183,7 @@ licence.
 | `GROQ_API_KEY` | Clé de l'API Groq ; sans elle, seule la recherche locale fonctionne | aucune |
 | `GROQ_MODEL` | Modèle de génération | `openai/gpt-oss-120b` |
 | `DE_RAG_CACHE_DIR` | Dossier du cache des résumés | `data/cache` (volume `summaries-cache` dans Docker) |
+| `DE_RAG_SCOPE` | `off` désactive le détecteur de questions hors corpus | activé |
 
 La clé se place dans `.env` (voir [`.env.example`](.env.example)). Ce fichier
 est ignoré par Git et n'est pas copié dans l'image : ne jamais le commiter.
@@ -200,6 +209,19 @@ leur document ; calcul local, sans LLM) :
 | Citations vers un document attendu | 97 % |
 | Citations jugées pertinentes par le cross-encoder | 81 % |
 
+**Détection des questions hors corpus** (137 questions étiquetées, validation
+croisée à 5 plis répétée 10 fois, calcul local) :
+
+| Approche | Exactitude équilibrée | Vraies questions refusées | AUC |
+|---|---|---|---|
+| Seuil sur le meilleur score | 85,7 % | 17,5 % | 0,857 |
+| Règle manuelle (nom inconnu ou score faible) | 90,4 % | 17,5 % | 0,904 |
+| **Régression logistique (retenue)** | **95,7 %** | **4,4 %** | **0,984** |
+
+Au seuil de production (0,6), 95 % des questions hors sujet et 97 % des
+questions sur des outils absents du corpus sont bloquées avant tout appel au
+LLM, pour 3,9 % de vraies questions refusées.
+
 **Vérificateur** : sur 12 questions inédites, 11/12 réponses entièrement
 correctes sans vérification contre 8/12 avec ; il reste donc désactivé par
 défaut.
@@ -209,6 +231,7 @@ Reproduire :
 ```powershell
 uv run python -m de_rag_assistant.evaluation retrieval          # local, aucune requête au LLM
 uv run python -m de_rag_assistant.evaluation citations --max-questions 12
+uv run python -m de_rag_assistant.scope evaluate                # détecteur hors corpus, local
 ```
 
 Les réponses générées pour l'évaluation sont en cache
@@ -221,8 +244,9 @@ requête.
 uv run python -m unittest discover -s tests
 ```
 
-46 tests couvrent l'extraction, le découpage, l'indexation, la recherche, la
-génération, les résumés, la vérification et l'évaluation. Ils utilisent un
+60 tests couvrent l'extraction, le découpage, l'indexation, la recherche, la
+génération, les résumés, la vérification, l'évaluation et le détecteur hors
+corpus. Ils utilisent un
 modèle de chat simulé : **aucun test n'appelle Groq**.
 
 La CI GitHub Actions ([`deployment.yml`](.github/workflows/deployment.yml))
@@ -235,7 +259,8 @@ Groq).
 ## Sécurité et garde-fous
 
 - **Réponses limitées au corpus** : le modèle ne reçoit que les passages
-  retrouvés et doit s'abstenir s'ils ne suffisent pas.
+  retrouvés et doit s'abstenir s'ils ne suffisent pas ; une question détectée
+  hors corpus n'est pas envoyée au modèle.
 - **Citations contrôlées** : une réponse qui cite un passage non fourni est
   rejetée ; une réponse vide aussi.
 - **Injection de consignes** : le contenu des documents est présenté au modèle
@@ -331,6 +356,7 @@ src/de_rag_assistant/
   summarization.py   résumé d'un document (sélection MMR, cache)
   verification.py    vérificateur facultatif des affirmations
   evaluation.py      évaluation de la recherche et des citations
+  scope.py           détecteur de questions hors corpus (scikit-learn)
   demo.py            démonstration de la CI
 web/                 serveur HTTP et interface (HTML, CSS, JavaScript)
 tests/               tests unitaires (modèle de chat simulé)

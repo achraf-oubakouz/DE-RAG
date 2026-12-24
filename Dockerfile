@@ -13,6 +13,9 @@ COPY data/manifest.csv data/
 COPY data/raw data/raw
 ENV HF_HOME=/opt/huggingface
 RUN python -m de_rag_assistant.ingestion && python -m de_rag_assistant.chunking && python -m de_rag_assistant.indexing
+# Détecteur de questions hors corpus : entraîné sur les questions étiquetées, à côté de l'index.
+COPY data/eval/questions.jsonl data/eval/scope_questions.jsonl data/eval/
+RUN python -m de_rag_assistant.scope train
 ENV HF_HUB_OFFLINE=1
 COPY tests tests
 COPY web web

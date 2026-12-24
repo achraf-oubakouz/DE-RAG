@@ -150,7 +150,8 @@ class Handler(BaseHTTPRequestHandler):
             self.log_error("Génération interrompue (%s)", type(exc).__name__)
             self.json_reply(502, {"error": "La réponse est indisponible. Réessayez dans un instant."})
             return
-        self.json_reply(200, {"answer": result.answer, "citations": [asdict(c) for c in result.citations]})
+        self.json_reply(200, {"answer": result.answer, "citations": [asdict(c) for c in result.citations],
+                              "out_of_scope": result.out_of_scope})
 
 
 if __name__ == "__main__":

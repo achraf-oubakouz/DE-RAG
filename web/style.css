@@ -943,6 +943,14 @@ textarea::placeholder {
   flex-basis: 5px;
 }
 
+.answer-label.is-out {
+  color: #b4531b;
+}
+
+.answer-label.is-out i {
+  background: #d9692a;
+}
+
 .answer-body {
   padding: 18px 20px 19px;
   color: #55566a;

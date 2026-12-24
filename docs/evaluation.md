@@ -1,8 +1,9 @@
 # Évaluation : découpage, embeddings et pertinence des citations
 
-Ce document justifie les trois choix clés du pipeline RAG avec des mesures
-reproductibles : la qualité du découpage, le choix du modèle d'embeddings et la
-pertinence des citations. Toutes les commandes sont dans le README ; les
+Ce document justifie les choix clés du pipeline RAG avec des mesures
+reproductibles : la qualité du découpage, le choix du modèle d'embeddings, la
+pertinence des citations et la détection des questions hors corpus
+(apprentissage supervisé). Toutes les commandes sont dans le README ; les
 résultats bruts sont dans `data/eval/results/`.
 
 ## Jeu d'évaluation
@@ -218,12 +219,122 @@ avec une latence médiane supplémentaire de 2,3 secondes par réponse vérifié
 Ces deux petits échantillons ne suffisent pas à estimer le taux de réussite
 général. L’option `--verify` reste disponible dans la CLI pour les essais.
 
+## 4. Détection des questions hors corpus (apprentissage supervisé)
+
+### Problème
+
+La recherche renvoie toujours les cinq passages « les plus proches », même pour
+une question sans rapport avec le corpus. Dans l'interface, aucun seuil n'était
+appliqué : chaque question partait vers Groq, qui seul décidait de s'abstenir.
+Cela coûtait une requête et dépendait du bon jugement du LLM.
+
+Un simple seuil sur le score ne suffit pas, car les scores cosinus d'E5 sont
+très resserrés :
+
+| Question | Nature | Meilleur score |
+|---|---|---:|
+| « Qu'est-ce qu'un DAG dans Airflow ? » | dans le corpus | 0,910 |
+| « Comment annuler une transaction PostgreSQL ? » | dans le corpus | 0,873 |
+| « Comment configurer un entrepôt Snowflake ? » | piège : data, absent du corpus | 0,851 |
+| « Donne-moi une recette de couscous » | hors sujet | 0,834 |
+
+### Données
+
+137 questions étiquetées ([`scope_questions.jsonl`](../data/eval/scope_questions.jsonl)
+et les 41 questions d'évaluation) :
+
+| Catégorie | Nombre | Exemple |
+|---|---:|---|
+| Dans le corpus | 77 | « How do I use the REPARTITION hint in Spark SQL? » |
+| Hors sujet | 20 | « Quelle est la capitale de l'Australie ? » |
+| Piège : outil de data absent du corpus | 30 | « How do I create an index on a MongoDB collection? » |
+| Non couvert : vocabulaire du corpus, réponse absente | 10 | « Combien coûte un abonnement à Azure Data Factory ? » |
+
+Les outils des questions pièges ont été choisis après vérification dans le
+texte du corpus : Flink (80 occurrences), Docker (31) ou Kubernetes (14)
+ont été écartés, car le corpus en parle.
+
+### Signaux (12 variables)
+
+Calculés à partir des cinq passages retrouvés et du vocabulaire du corpus,
+sans aucun appel au LLM :
+
+- **Scores** : meilleur score, score moyen, écart entre le 1er et le 2e
+  passage, écart entre le 1er et le 5e.
+- **Dispersion** : part des passages issus du même document que le premier,
+  nombre de documents distincts.
+- **Vocabulaire** : part et nombre de mots de la question absents du corpus ;
+  **noms propres ou techniques absents** (Jenkins, MongoDB) ; recouvrement
+  lexical avec le 1er passage et avec les cinq.
+- **Langue** : la question et le meilleur passage sont-ils dans la même langue ?
+
+La distinction entre noms propres et mots ordinaires a été ajoutée après
+l'analyse des erreurs. Les vraies questions refusées à tort étaient surtout
+interlingues : « jointure » est absent d'un document anglais sans que la
+question sorte du corpus. Cet ajout a fait passer l'exactitude équilibrée de la
+régression logistique de 89,8 % à 95,7 %.
+
+### Comparaison
+
+Validation croisée stratifiée à 5 plis, répétée 10 fois : chaque question est
+prédite par un modèle qui ne l'a pas vue. Les deux références sont ajustées
+dans les mêmes plis.
+
+| Approche | Exactitude équilibrée | Précision hors corpus | Rappel hors corpus | Vraies questions refusées | AUC |
+|---|---:|---:|---:|---:|---:|
+| Seuil sur le meilleur score | 85,7 % | 79,8 % | 88,8 % | 17,5 % | 0,857 |
+| Règle manuelle (nom inconnu ou score faible) | 90,4 % | 81,4 % | 98,3 % | 17,5 % | 0,904 |
+| **Régression logistique** | **95,7 %** | **94,4 %** | **95,8 %** | **4,4 %** | **0,984** |
+| SVM (noyau RBF) | 91,9 % | 91,4 % | 90,3 % | 6,6 % | 0,972 |
+| Forêt aléatoire | 91,2 % | 89,0 % | 91,2 % | 8,8 % | 0,959 |
+| Gradient boosting | 92,2 % | 89,7 % | 92,7 % | 8,3 % | 0,958 |
+
+Les variables les plus influentes de la régression logistique (coefficients sur
+variables standardisées) sont les noms inconnus du corpus (+2,25 vers « hors
+corpus »), puis le score moyen (−1,47) et le meilleur score (−1,31).
+
+### Choix pour la production
+
+- **Modèle** : la régression logistique, la meilleure sur toutes les mesures
+  et la plus simple à expliquer, avec un poids lisible par variable.
+- **Seuil de décision : 0,6 au lieu de 0,5.** Refuser à tort une vraie question
+  coûte plus cher qu'une requête Groq dépensée pour rien. À ce seuil, la
+  validation croisée donne 3,9 % de vraies questions refusées, et 95 % des
+  questions hors sujet, 97 % des pièges et 80 % des questions non couvertes
+  bloquées.
+- **Test sur 10 questions nouvelles**, absentes des deux jeux : 10 bonnes
+  décisions. Les 5 questions du corpus passent (probabilité 0,00 à 0,17). Les
+  5 autres sont bloquées : météo à Paris, gâteau au chocolat (0,63, le cas le
+  plus serré), Kubeflow, Delta Live Tables sur Databricks, GraphQL.
+
+Le modèle est entraîné à la construction de l'image Docker
+(`python -m de_rag_assistant.scope train`) et enregistré à côté de l'index.
+Une question jugée hors corpus reçoit une réponse immédiate, sans requête au
+LLM, et l'interface l'indique (« HORS CORPUS · SANS APPEL AU LLM »).
+
+### Limites
+
+- **Petit jeu de données** : 137 questions écrites par nous ; la validation
+  croisée limite le surapprentissage, mais pas le biais de nos formulations.
+- **Seuil choisi sur les mêmes données** que la validation croisée : les taux
+  au seuil 0,6 sont légèrement optimistes.
+- **Questions interlingues** : les trois vraies questions encore refusées sont
+  posées dans une autre langue que leur document (« Qu'est-ce qu'une jointure
+  externe gauche ? »), la même faiblesse que la recherche.
+- **Questions non couvertes** (le vocabulaire du corpus, sans la réponse) : la
+  catégorie la plus difficile, 80 % bloquées. Celles qui passent atteignent le
+  LLM, qui peut encore s'abstenir.
+
+[Résultats détaillés](../data/eval/results/scope.json)
+
 ## Reproduire
 
 ```powershell
 uv run python -m de_rag_assistant.evaluation retrieval            # local, sans LLM
 uv run python -m de_rag_assistant.evaluation retrieval --only 3   # une seule configuration
 uv run python -m de_rag_assistant.evaluation citations --max-questions 12
+uv run python -m de_rag_assistant.scope evaluate                  # détecteur hors corpus, local
+uv run python -m de_rag_assistant.scope train                     # entraîne le modèle retenu
 ```
 
 Machine de mesure : Windows 11, 8 Go de RAM, CPU, sans GPU.

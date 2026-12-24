@@ -87,6 +87,11 @@ class Retriever:
         self._loaded_index = load_faiss_index(index_dir)
         self._model = SentenceTransformer(self._loaded_index.model_name, device="cpu")
 
+    @property
+    def chunks(self) -> list[dict[str, Any]]:
+        """Passages indexés, avec leur texte et leurs métadonnées."""
+        return self._loaded_index.chunks
+
     def search(
         self,
         query: str,
